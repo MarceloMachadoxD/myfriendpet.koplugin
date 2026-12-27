@@ -1,0 +1,47 @@
+; COPIE este arquivo, tire o "_" do nome (ex.: unicornio.txt) e desenhe!
+; Linhas começando com ";" são comentários.
+;
+;   #  preto          =  cinza escuro    -  cinza claro
+;   o  branco         .  transparente
+;
+; Tamanho livre até 64x64. Só [normal] é obrigatória.
+; Outras poses: [feliz] [triste] [dormindo] [comendo]
+; Repita uma pose para animar. Uma linha em branco encerra o desenho.
+
+nome: Meu Monstrinho
+; Linha evolutiva: nome do arquivo (sem .txt) da próxima forma.
+; evolui_com = páginas lidas nesta forma. Sem evolui_para (forma final),
+; é quanto falta para aparecer um novo monstrinho.
+; evolui_para: unicornio2
+; evolui_com: 80
+; Modo Cuidado: idade em dias, e a forma para quem foi mal cuidado
+; evolui_dias: 3
+; evolui_mal: gosma
+
+[normal]
+................
+.....######.....
+...##------##...
+..#----------#..
+..#--#----#--#..
+..#--#----#--#..
+..#----------#..
+..#---####---#..
+..#----------#..
+...##########...
+....##....##....
+................
+
+[normal]
+................
+................
+.....######.....
+...##------##...
+..#----------#..
+..#--#----#--#..
+..#--#----#--#..
+..#----------#..
+..#---####---#..
+..#----------#..
+...##########...
+...###....###...
