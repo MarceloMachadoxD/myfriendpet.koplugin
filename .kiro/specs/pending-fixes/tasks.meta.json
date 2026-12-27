@@ -1,0 +1,273 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the `.busted` file at the plugin root": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414331521
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414339300
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414402005
+      }
+    ],
+    "1.2 Create `spec/helpers/gerador.lua`": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414332124
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414341267
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414402448
+      }
+    ],
+    "2.1 Set `Game.HORAS_ATE_PARTIR` to 96": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414332297
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414342709
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414403247
+      }
+    ],
+    "2.2 Inject the random source": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414332418
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414407753
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414429108
+      }
+    ],
+    "2.3 Return the `mudou` flag from the actions": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414332553
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414432571
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414464567
+      }
+    ],
+    "2.4 Add the missing `-- Retorna ...` comments in Brazilian Portuguese": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414332676
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414468106
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414488054
+      }
+    ],
+    "3. Checkpoint - the game module loads under busted": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414332799
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414493934
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414571177
+      }
+    ],
+    "4.1 Write the example tests": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414332922
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414574972
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414604883
+      }
+    ],
+    "5.1 Pass `mudou` through `View:agir` in `mfp_view.lua`": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414333034
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414469278
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414488455
+      }
+    ],
+    "5.2 Update `main.lua`": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414333156
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414492326
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414570842
+      }
+    ],
+    "6.1 Create `.gitignore`": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414333279
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414344589
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414403733
+      }
+    ],
+    "6.2 Update the documentation": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414333391
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414346452
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414404165
+      }
+    ],
+    "7. Checkpoint - tests and checks pass": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414333513
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414608735
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414665294
+      }
+    ],
+    "8. Create the initial commit": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414333636
+      },
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414669483
+      }
+    ],
+    "1. Set up the busted test infrastructure": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414402559
+      }
+    ],
+    "6. Add the repository files and update the documentation": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414404280
+      }
+    ],
+    "2. Update `mfp_game.lua`": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414488151
+      }
+    ],
+    "5. Adapt the shell modules": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414570958
+      }
+    ],
+    "4. Write the game tests in `spec/mfp_game_spec.lua`": [
+      {
+        "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798414604985
+      }
+    ]
+  }
+}
