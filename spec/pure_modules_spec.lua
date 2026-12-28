@@ -8,6 +8,7 @@ local NEW_SPECS = {
     "spec/mfp_game_check_spec.lua",
     "spec/mfp_game_sequence_spec.lua",
     "spec/mfp_game_time_spec.lua",
+    "spec/mfp_game_light_spec.lua",
     "spec/mfp_pages_spec.lua",
     "spec/mfp_wakeup_spec.lua",
     "spec/mfp_frame_spec.lua",
