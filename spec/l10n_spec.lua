@@ -4,7 +4,7 @@
 
 local I18n = require("mfp_i18n")
 
-local SOURCES = { "main.lua", "mfp_view.lua", "mfp_album.lua", "mfp_game.lua", "mfp_monsters.lua" }
+local SOURCES = { "main.lua", "mfp_view.lua", "mfp_album.lua", "mfp_game.lua", "mfp_monsters.lua", "mfp_starter.lua" }
 local POT = "l10n/templates/koreader.pot"
 local PO = "l10n/pt_BR/koreader.po"
 

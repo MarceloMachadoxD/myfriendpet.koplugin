@@ -33,6 +33,21 @@ msgid ""
 "The current one starts over next time (the album is kept)."
 msgstr ""
 
+#: mfp_starter.lua
+msgid "Choose your first monster"
+msgstr ""
+
+#: main.lua
+msgid ""
+"Start a new game?\n"
+"The album, the current monster, treats and pages will be erased. This cannot "
+"be undone."
+msgstr ""
+
+#: main.lua
+msgid "Erase and start over"
+msgstr ""
+
 #: main.lua
 msgid "Switch"
 msgstr ""
@@ -107,6 +122,10 @@ msgstr ""
 
 #: main.lua
 msgid "Switch monster"
+msgstr ""
+
+#: main.lua
+msgid "New game"
 msgstr ""
 
 #: main.lua

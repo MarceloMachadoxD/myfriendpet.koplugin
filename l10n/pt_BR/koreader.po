@@ -39,6 +39,24 @@ msgstr ""
 "Trocar para %s?\n"
 "O atual recomeça do zero na próxima vez (o álbum fica)."
 
+#: mfp_starter.lua
+msgid "Choose your first monster"
+msgstr "Escolha seu primeiro monstrinho"
+
+#: main.lua
+msgid ""
+"Start a new game?\n"
+"The album, the current monster, treats and pages will be erased. This cannot "
+"be undone."
+msgstr ""
+"Começar um novo jogo?\n"
+"O álbum, o monstrinho atual, os petiscos e as páginas serão apagados. Isso "
+"não pode ser desfeito."
+
+#: main.lua
+msgid "Erase and start over"
+msgstr "Apagar e recomeçar"
+
 #: main.lua
 msgid "Switch"
 msgstr "Trocar"
@@ -114,6 +132,10 @@ msgstr "Álbum"
 #: main.lua
 msgid "Switch monster"
 msgstr "Trocar de monstrinho"
+
+#: main.lua
+msgid "New game"
+msgstr "Novo jogo"
 
 #: main.lua
 msgid "Care Mode (time and affection)"
