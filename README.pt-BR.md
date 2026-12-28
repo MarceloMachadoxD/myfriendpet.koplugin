@@ -59,7 +59,7 @@ Desenhe no Piskel, Aseprite etc. e exporte uma **tira horizontal de quadros quad
 |---|---|---|---|---|---|
 | normal | normal (animação) | feliz | dormindo | triste | comendo |
 
-Veja os exemplos `monsters/tucanito.png` e `monsters/tucano.png` (6 quadros de 16x16 cada), com os metadados em `tucanito.txt` e `tucano.txt`.
+Veja os exemplos `monsters/tuquito.png` (um quadro só, 12x12), `tucanito.png` e `tucano.png` (6 quadros de 16x16 cada). Os metadados ficam nos `.txt` com o mesmo nome. Uma pose sem quadro mostra um ícone pequeno ao lado do monstro.
 Só o quadro 1 é obrigatório. O nome do arquivo vira o id do monstro (`unicornio.png` → Unicornio).
 As cores são convertidas em 4 tons (preto, cinza escuro, cinza claro, branco). O maior lado é 64 pixels.
 

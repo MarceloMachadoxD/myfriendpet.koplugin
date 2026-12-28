@@ -58,7 +58,7 @@ Draw in Piskel, Aseprite, etc. and export a **horizontal strip of square frames*
 |---|---|---|---|---|---|
 | normal | normal (animation) | happy | sleeping | sad | eating |
 
-See the examples `monsters/tucanito.png` and `monsters/tucano.png` (6 frames of 16x16 each), with their metadata in `tucanito.txt` and `tucano.txt`.
+See the examples `monsters/tuquito.png` (a single frame, 12x12), and `tucanito.png` and `tucano.png` (6 frames of 16x16 each). Their metadata is in the `.txt` files with the same names. A pose without a frame shows a small icon next to the monster.
 Only frame 1 is required. The file name becomes the monster id (`unicorn.png` → Unicorn).
 Colors are converted to 4 tones (black, dark gray, light gray, white). The largest side is 64 pixels.
 
