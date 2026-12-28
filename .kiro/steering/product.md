@@ -1,7 +1,7 @@
 # Product
 ## Goal
 MyFriend.PET is a KOReader plugin. It gives the reader a pixel-art monster that grows with the pages they read. The monster gets hungry, sleepy and dirty over time, but never dies.
-The user opens it from Tools > MyFriend.PET, or from a gesture bound to the "MyFriend.PET" action. Optionally it is shown as the sleep screen.
+The user opens it from Tools > MyFriend.PET, or from a gesture bound to the "MyFriend.PET" action. Optionally it is shown as the sleep screen: the user selects "MyFriend.PET" in Screen > Sleep screen > Wallpaper. It works with or without RandomImage installed.
 ## User
 A KOReader reader on any supported device (Kobo, Kindle, PocketBook, Android) who wants a light companion game tied to reading. The 1-bit/e-ink display is the main target, so everything is drawn in 4 gray tones. The plugin was tested only on the Kindle 10th generation (2019, 6"). Other devices are untested.
 ## Languages
@@ -14,7 +14,7 @@ A KOReader reader on any supported device (Kobo, Kindle, PocketBook, Android) wh
 - Reading drives the game. 5 pages read give 1 treat. Flipping faster than 5 s per page, going back, or skipping pages does not count.
 - Two modes: reading mode (default, evolution by pages) and Care Mode (evolution by days and care). Do not mix their rules.
 - The monster never dies. In Care Mode it may leave after about 4 days without food, and the album keeps what was discovered.
-- Battery first. The lock-screen refresh wake-up (1, 2 or 4 h, default off) stops when the battery is below 20%.
+- Battery first. The lock-screen refresh wake-up (1, 2 or 4 h, default off) runs only while MyFriend.PET is the selected wallpaper. It stops when the battery is below 20%.
 - No network. The plugin never requires or enables Wi-Fi.
 - User monster files in `koreader/myfriendpet/` are never modified or deleted by the plugin.
 - If anything fails, log it in English and keep KOReader running. A failed sleep-screen render falls back to the normal sleep screen.
