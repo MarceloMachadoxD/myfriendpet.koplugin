@@ -149,6 +149,7 @@ end
 
 -- Returns message, pose and changed. Refuses if hygiene is already 95 or more.
 function Game.clean(s)
+    if s.sleeping then return N_("Shh... sleeping."), nil, false end
     if s.hygiene >= 95 then return N_("Already sparkling."), nil, false end
     s.hygiene = 100
     return N_("Bath done!"), "happy", true
