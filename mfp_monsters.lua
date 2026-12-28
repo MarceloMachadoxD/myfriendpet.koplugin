@@ -7,6 +7,8 @@ local RenderImage = require("ui/renderimage")
 local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
 local Format = require("mfp_format")
+local Frame = require("mfp_frame")
+local Game = require("mfp_game")
 
 local Monsters = {}
 
@@ -16,33 +18,13 @@ local COLORS = {
     ["-"] = Blitbuffer.COLOR_LIGHT_GRAY,
     ["o"] = Blitbuffer.COLOR_WHITE,
 }
-local TRANSPARENT = { ["."] = true, [" "] = true }
 -- Frame order in a PNG strip.
 local PNG_ORDER = { "normal", "normal", "happy", "sleeping", "sad", "eating" }
 local MAX_SIDE = Format.MAX_SIDE
 
--- Returns a frame { w, h, blocks } from a list of row strings. Each block is a
--- horizontal run { x, y, w, color }, ready to paint.
+-- Returns a frame { w, h, blocks } from a list of row strings (see mfp_frame).
 local function buildFrame(rows)
-    local frame = { w = 0, h = #rows, blocks = {} }
-    assert(#rows <= MAX_SIDE, "frame taller than " .. MAX_SIDE .. " rows")
-    for y, row in ipairs(rows) do
-        assert(#row <= MAX_SIDE, "row longer than " .. MAX_SIDE .. " characters")
-        frame.w = math.max(frame.w, #row)
-        local x = 1
-        while x <= #row do
-            local c = row:sub(x, x)
-            local last = x
-            while row:sub(last + 1, last + 1) == c do last = last + 1 end
-            if COLORS[c] then
-                table.insert(frame.blocks, { x = x - 1, y = y - 1, w = last - x + 1, color = COLORS[c] })
-            else
-                assert(TRANSPARENT[c], "invalid character: '" .. c .. "'")
-            end
-            x = last + 1
-        end
-    end
-    return frame
+    return Frame.buildFrame(rows, COLORS)
 end
 
 -- Returns meta and poses (frames already built) read from a .txt file.
@@ -62,10 +44,7 @@ end
 -- of the four gray tones.
 local function pixelToChar(color)
     local c = color:getColorRGB32()
-    if c.alpha < 128 then return "." end
-    local tone = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
-    if tone < 64 then return "#" elseif tone < 160 then return "=" elseif tone < 232 then return "-" end
-    return "o"
+    return Frame.toneChar(c.r, c.g, c.b, c.alpha)
 end
 
 -- Reads a horizontal strip of square frames (side = image height).
@@ -105,7 +84,7 @@ end
 local function loadOne(id, files)
     local meta, poses = {}, {}
     if files.txt then meta, poses = readTxt(files.txt) end
-    if not next(poses) and files.png then poses = readPng(files.png) end
+    if Frame.needsPng(poses, files) then poses = readPng(files.png) end
     assert(poses.normal, "missing the [normal] pose")
     local m = {
         id = id,
@@ -127,22 +106,15 @@ end
 -- Reads the folders in the given order; the last one wins when an id repeats.
 -- Returns { by_id, ids, errors, starters, families }. Never writes to the folders.
 function Monsters.load(folders)
-    local files = {}
+    local listings = {}
     for _, folder in ipairs(folders) do
         if lfs.attributes(folder, "mode") == "directory" then
-            local here = {}
-            for name in lfs.dir(folder) do
-                -- Names starting with "_" are templates, not monsters.
-                local id, ext = name:match("^([^_%.].*)%.(%a+)$")
-                ext = ext and ext:lower()
-                if ext == "txt" or ext == "png" then
-                    here[id] = here[id] or {}
-                    here[id][ext] = folder .. "/" .. name
-                end
-            end
-            for id, f in pairs(here) do files[id] = f end
+            local names = {}
+            for name in lfs.dir(folder) do table.insert(names, name) end
+            table.insert(listings, { folder = folder, names = names })
         end
     end
+    local files = Frame.pickFiles(listings)
 
     local catalog = { by_id = {}, ids = {}, errors = {} }
     for id, f in pairs(files) do
@@ -159,6 +131,9 @@ function Monsters.load(folders)
     table.sort(catalog.ids)
     catalog.starters = Monsters.starters(catalog)
     catalog.families = Monsters.families(catalog)
+    for _, message in ipairs(Game.brokenLinks(catalog)) do
+        logger.warn("MyFriend.PET: " .. message)
+    end
     return catalog
 end
 
