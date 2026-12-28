@@ -5,6 +5,12 @@ O MyFriendPet é um monstrinho em pixel art que vive no seu leitor. Ele sente fo
 você cuida dele: dá comida, brinca, limpa e coloca para dormir. Ele nunca morre. Ele cresce com as páginas que você
 lê ou, se preferir, com tempo e carinho. Os desenhos usam 4 tons de cinza, feitos para e-ink.
 
+<p align="center">
+  <img src="docs/images/pet-screen.jpg" width="360" alt="A tela do MyFriendPet em um Kindle: um gato em pixel art dormindo, as barras de Barriga, Alegria, Energia e Higiene, os dias até a próxima forma e os botões Alimentar, Brincar, Limpar, Acordar e Álbum">
+  <br>
+  <em>A tela do pet: o monstrinho, as quatro necessidades e os botões de cuidado. A captura usa a interface em inglês.</em>
+</p>
+
 O plugin foi testado somente no **Kindle de 10ª geração (2019, tela de 6")**. Ele pode funcionar em outros aparelhos, mas isso não foi verificado.
 
 ## Instalar
@@ -40,7 +46,7 @@ Selecione **MyFriendPet** em **Tela → Tela de descanso → Papel de parede** (
 Wallpaper). Ao dormir, o aparelho mostra o monstrinho como ele está naquele momento (imagem parada, sem botões).
 Selecione outro papel de parede para voltar a ele.
 Funciona onde o KOReader controla a tela de descanso, como Kobo e Kindle sem anúncios.
-Também funciona com o plugin RandomImage instalado: o MyFriendPet é mais uma escolha na mesma lista.
+Também funciona com o plugin [RandomImage](https://github.com/MarceloMachadoxD/randomimage.koplugin) instalado: o MyFriendPet é mais uma escolha na mesma lista.
 
 ### Atualizar com a tela bloqueada
 Com o MyFriendPet como papel de parede, **MyFriendPet → Atualizar com a tela bloqueada** fica disponível. O
@@ -177,6 +183,14 @@ Outros plugins do KOReader podem ler o monstrinho por `require("pluginshare").my
 para desenvolvedores. É somente leitura: ler nunca altera o save, não grava arquivo e não usa a rede.
 Funciona com ou sem o MyFriendPet como papel de parede selecionado.
 
+Exemplo: o [RandomImage](https://github.com/MarceloMachadoxD/randomimage.koplugin) 1.1.0 ou mais novo lê esse status e desenha o pet sobre a tela de descanso aleatória: o monstrinho, as quatro necessidades, a dica de evolução (`Evo 29%`) e a bateria.
+
+<p align="center">
+  <img src="docs/images/sleep-strip.jpg" width="360" alt="Tela de descanso de um Kindle com uma foto aleatória e, embaixo, a barra de status do RandomImage mostrando o gato do MyFriendPet, as quatro necessidades, a dica Evo 29 por cento e a bateria">
+  <br>
+  <em>O RandomImage lendo o status do pet. A captura usa a interface em inglês.</em>
+</p>
+
 `Plugin_Share.myfriendpet` é uma tabela com `version` e `getStatus`. Ela só existe depois que o MyFriendPet
 iniciou, então uma entrada nula, um `getStatus` nulo e um resultado nulo significam "sem status". Confira se
 `version` é 1 e trate um valor maior como sem status. Chame de forma defensiva:
@@ -230,7 +244,7 @@ Adicionar um campo mantém `version`. Remover um campo, ou mudar o significado, 
 
 ## Licença
 MyFriendPet usa a mesma licença do KOReader, a **GNU AGPL, versão 3** (`AGPL-3.0-only`). O texto completo
-está no arquivo `COPYING`. Os monstrinhos que acompanham o plugin são desenhos originais, sob a mesma licença.
+está no arquivo [`COPYING`](COPYING). Os monstrinhos que acompanham o plugin são desenhos originais, sob a mesma licença.
 Se for compartilhar o plugin com desenhos seus, evite personagens de jogos, animes ou filmes.
 
 ### Créditos

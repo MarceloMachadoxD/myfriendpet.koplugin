@@ -5,6 +5,12 @@ MyFriendPet is a pixel-art monster that lives in your reader. It gets hungry, sl
 and you look after it: feed it, play with it, clean it and put it to sleep. It never dies. It grows with the pages
 you read, or with time and affection if you prefer. The drawings use 4 gray tones, made for e-ink.
 
+<p align="center">
+  <img src="docs/images/pet-screen.jpg" width="360" alt="The MyFriendPet screen on a Kindle: a pixel-art cat asleep, the bars for Belly, Happiness, Energy and Hygiene, the days until the next form, and the Feed, Play, Clean, Wake up and Album buttons">
+  <br>
+  <em>The pet screen: the monster, its four needs and the care buttons.</em>
+</p>
+
 The plugin was tested only on the **10th generation Kindle (2019, 6" screen)**. It may work on other devices, but that has not been verified.
 
 ## Install
@@ -39,7 +45,7 @@ values. The entry is disabled while there is no monster.
 Select **MyFriendPet** under **Screen → Sleep screen → Wallpaper**. When the device sleeps, it shows the monster
 as it is at that moment (a still image, no buttons). Select any other wallpaper to go back to it.
 It works where KOReader controls the sleep screen, such as Kobo and Kindle without ads.
-It also works with the RandomImage plugin installed: MyFriendPet is one more choice in the same list.
+It also works with the [RandomImage](https://github.com/MarceloMachadoxD/randomimage.koplugin) plugin installed: MyFriendPet is one more choice in the same list.
 
 ### Refresh while locked
 Once MyFriendPet is the wallpaper, **MyFriendPet → Refresh while locked** becomes available. The device wakes
@@ -173,6 +179,14 @@ Other KOReader plugins can read the pet through `require("pluginshare").myfriend
 for developers. It is read-only: reading never changes the save, never writes a file and never uses the network.
 It works whether or not MyFriendPet is the selected wallpaper.
 
+Example: [RandomImage](https://github.com/MarceloMachadoxD/randomimage.koplugin) 1.1.0 or later reads this status and draws the pet over its random sleep screen: the monster, the four needs, the evolution hint (`Evo 29%`) and the battery.
+
+<p align="center">
+  <img src="docs/images/sleep-strip.jpg" width="360" alt="A Kindle sleep screen with a random photo and, at the bottom, the RandomImage status strip showing the MyFriendPet cat, its four needs, the hint Evo 29 percent, and the battery">
+  <br>
+  <em>RandomImage reading the pet status.</em>
+</p>
+
 `Plugin_Share.myfriendpet` is a table with `version` and `getStatus`. It exists only after MyFriendPet has
 initialized, so a nil entry, a nil `getStatus` and a nil result all mean "no status". Check that `version` is 1 and
 treat a greater value as no status. Call it defensively:
@@ -225,7 +239,7 @@ Adding a field keeps `version`. Removing a field, or changing the meaning, type 
 
 ## License
 MyFriendPet uses the same license as KOReader, the **GNU AGPL, version 3** (`AGPL-3.0-only`). The full text
-is in the `COPYING` file. The monsters that ship with the plugin are original drawings under the same license.
+is in the [`COPYING`](COPYING) file. The monsters that ship with the plugin are original drawings under the same license.
 If you share the plugin with your own drawings, avoid characters from games, anime or movies.
 
 ### Credits
