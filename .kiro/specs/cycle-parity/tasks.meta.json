@@ -1,0 +1,147 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Write `.kiro/specs/cycle-parity/audit.md`": [
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426677610
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426685762
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426861383
+      }
+    ],
+    "1.2 Fix clear defects and deviations in `main.lua` and the `mfp_*` modules": [
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426677734
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426863420
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426891600
+      }
+    ],
+    "2.1 Add `MyFriendPet:takeLightPhoto` and use it in `redrawLockScreen`": [
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426677867
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426893327
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426919193
+      }
+    ],
+    "2.2 Confirm the failure path": [
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426677967
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426921460
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426957387
+      }
+    ],
+    "3.1 Create `spec/mfp_game_light_spec.lua`": [
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426678079
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426922965
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426956888
+      }
+    ],
+    "4.1 Run the checks and update the steering file": [
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426678191
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426959746
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798427041655
+      }
+    ],
+    "5.1 Create local commits, no push": [
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426678302
+      },
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798427043232
+      }
+    ],
+    "1. Audit the cycle and fix clear defects": [
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426891724
+      }
+    ],
+    "3. Add tests for the pure parts": [
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426956988
+      }
+    ],
+    "2. Add the light redraw path": [
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798426957500
+      }
+    ],
+    "4. Checkpoint": [
+      {
+        "executionId": "400ebb49-5819-45b7-a03a-6932ab2cc62a",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798427041783
+      }
+    ]
+  }
+}

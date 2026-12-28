@@ -133,7 +133,7 @@ Add the pure modules `mfp_settings`, `mfp_cycle` and `mfp_scheduler`, change `mf
   - Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 9.2, 9.12_
 
-- [-] 9. Commit locally (no push)
+- [x] 9. Commit locally (no push)
   - One logical change per commit, following `commits.md` (kernel style, English, lowercase after the colon): `mfp_settings` with its spec, `mfp_wakeup` with its spec, `mfp_cycle` with its spec, `mfp_scheduler` with its spec, `spec` guards and `.luacov`, `main` wiring and menu, `l10n`, `docs`, `steering`
   - Do not commit generated files, `dist/`, personal saves or local paths; do not push
   - _Requirements: 9.13_
