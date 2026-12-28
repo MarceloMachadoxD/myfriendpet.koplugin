@@ -1,0 +1,17 @@
+name: Ovo de Tucano
+evolves_to: tuquito
+evolves_with: 10
+evolves_days: 1
+[normal]
+............
+....####....
+...#oooo#...
+..#oo==oo#..
+..#oooooo#..
+.#oo-ooooo#.
+.#ooooo==oo#
+.#oooooooo#.
+..#oo==ooo#.
+..#oooooo#..
+...######...
+............
