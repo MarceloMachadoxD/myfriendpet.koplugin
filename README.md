@@ -1,74 +1,127 @@
-# MyFriend.PET para KOReader
+# MyFriend.PET for KOReader
+Leia em português: [README.pt-BR.md](README.pt-BR.md)
 
-## Instalar
-Copie a pasta `myfriendpet.koplugin` para `koreader/plugins/` e reinicie o KOReader.
+The plugin was tested only on the **10th generation Kindle (2019, 6" screen)**. It may work on other devices, but that has not been verified.
+
+## Install
+Copy the `myfriendpet.koplugin` folder to `koreader/plugins/` and restart KOReader.
 - Kobo: `.adds/koreader/plugins/`
-- Kindle e PocketBook: `koreader/plugins` ou `applications/koreader/plugins`, conforme o aparelho
+- Kindle and PocketBook: `koreader/plugins` or `applications/koreader/plugins`, depending on the device
 - Android: `/sdcard/koreader/plugins/`
 
-Abra em **menu superior → Ferramentas → MyFriend.PET** (pode estar na segunda página ou em "Mais ferramentas").
-Também dá para associar a um gesto (ação "MyFriend.PET").
+Open it from **top menu → Tools → MyFriend.PET** (it may be on the second page or under "More tools").
+You can also bind it to a gesture (action "MyFriend.PET").
 
-## Jogar
-- A bateria do aparelho aparece no canto superior esquerdo (na tela de descanso, o valor é o da última atualização).
-- A cada 5 páginas lidas você ganha 1 petisco.
-- Virar rápido demais (menos de 5 s), voltar ou saltar páginas não conta.
-- Ele sente fome, sono e se suja com o tempo, mas nunca morre.
+## Language
+The plugin follows the language set in KOReader. English is the base language. Brazilian Portuguese (pt-BR) is
+included as a translation. For any other language the plugin shows English. Changing the KOReader language
+takes effect the next time the plugin builds a screen or menu.
 
-## Famílias e álbum
-Há seis famílias de três formas, mais a Gosminha. No modo leitura, a primeira forma evolui com 30 páginas,
-a segunda com 80 e, depois de 100 páginas na última, ela vai para o álbum e aparece um monstrinho de outra
-família. No Modo Cuidado os prazos são 1, 3 e 3 dias (os dois últimos exigem bom cuidado para avançar).
-O que ainda não foi descoberto aparece como sombra no álbum. Famílias que você criar entram no sorteio.
+## How to play
+- The device battery shows in the top left corner (on the rest screen, the value is from the last update).
+- Every 5 pages read give you 1 treat.
+- Flipping too fast (less than 5 s per page), going back or skipping pages does not count.
+- The monster gets hungry, sleepy and dirty over time, but never dies.
 
-## Modo Cuidado
-Marque **MyFriend.PET → Modo Cuidado**. A comida passa a ser à vontade, a evolução depende da idade e do
-cuidado (média de 50% ou mais, que cuidar uma vez por dia garante, dá a forma boa; menos que isso, a `evolui_mal`) e ele vai embora depois de
-uns 4 dias sem comer. Desmarcado, vale o modo leitura descrito acima.
+## Families and album
+There are six families of three forms, plus Gosma. In reading mode, the first form evolves after 30 pages,
+the second after 80 and, after 100 pages in the last form, it goes to the album and a monster from another
+family shows up. In Care Mode the waiting times are 1, 3 and 3 days (the last two need good care to advance).
+Monsters you have not found yet show as shadows in the album. Families you create join the draw.
 
-## Tela de descanso
-Marque **MyFriend.PET → Mostrar na tela de descanso**. Ao dormir, o aparelho mostra o monstrinho como ele
-está naquele momento (imagem parada, sem botões). Desmarque para voltar à sua tela de descanso anterior.
-Funciona onde o KOReader controla a tela de descanso, como Kobo e Kindle sem anúncios.
-Em Android e PocketBook a opção fica desativada.
+## Care Mode
+Check **MyFriend.PET → Care Mode (time and affection)**. Food becomes unlimited, evolution depends on age and
+care (an average of 50% or more, which caring once a day guarantees, gives the good form; less than that gives
+the form named in `evolves_bad`), and the monster leaves after about 4 days without eating. When unchecked,
+the reading mode described above applies.
 
-Em **Atualizar com a tela bloqueada** escolha 1, 2 ou 4 horas (padrão: desligado). O aparelho acorda,
-redesenha o monstrinho e volta a dormir. Para com a bateria abaixo de 20%.
-O horário aparece na tela como "Atualizado às".
+## Sleep screen
+Check **MyFriend.PET → Show on sleep screen**. When the device sleeps, it shows the monster as it is at that
+moment (a still image, no buttons). Uncheck it to go back to your previous sleep screen.
+It works where KOReader controls the sleep screen, such as Kobo and Kindle without ads.
+On Android and PocketBook the option is disabled.
 
-## Criar um monstrinho
-Coloque o arquivo em `koreader/myfriendpet/` (criada no primeiro uso; sobrevive a atualizações do plugin).
-Ele entra no álbum como sombra e pode aparecer como novo monstrinho.
+Under **Refresh while locked** choose every hour, every 2 hours or every 4 hours (default: off). The device wakes up,
+redraws the monster and goes back to sleep. It stops when the battery is below 20%.
+The time shows on the screen as "Updated at".
 
-### Jeito 1: PNG
-Desenhe no Piskel, Aseprite etc. e exporte uma **tira horizontal de quadros quadrados**, sem ampliar
-(ex.: 5 quadros de 16x16 = 80x16), com fundo transparente:
+## Create a monster
+Put the file in `koreader/myfriendpet/` (created on first use; it survives plugin updates).
+It joins the album as a shadow and can show up as a new monster. The plugin never modifies or deletes
+files in this folder.
+
+### Way 1: PNG
+Draw in Piskel, Aseprite, etc. and export a **horizontal strip of square frames**, without scaling
+(for example 5 frames of 16x16 = 80x16), with a transparent background:
 
 | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|
-| normal | normal (animação) | feliz | dormindo | triste | comendo |
+| normal | normal (animation) | happy | sleeping | sad | eating |
 
-Só o quadro 1 é obrigatório. O nome do arquivo vira o nome do monstro (`unicornio.png` → Unicornio).
-As cores são convertidas em 4 tons (preto, cinza escuro, cinza claro, branco).
+Only frame 1 is required. The file name becomes the monster id (`unicorn.png` → Unicorn).
+Colors are converted to 4 tones (black, dark gray, light gray, white). The largest side is 64 pixels.
 
-### Jeito 2: texto
-Copie `monstros/_modelo.txt`, renomeie sem o `_` e desenhe com `#`, `=`, `-`, `o` e `.`.
+### Way 2: text
+Copy `monsters/_template.txt`, rename it without the `_` and draw with `#`, `=`, `-`, `o` and `.`.
+Name and evolution go at the top of the `.txt` itself (see the template). The monsters that ship with the plugin use this way.
 
-### Nome e evolução de um PNG
-Crie um `.txt` com o mesmo nome do PNG, só com:
+Drawing characters: `#` black, `=` dark gray, `-` light gray, `o` white, `.` (or a space) transparent.
+A drawing can be up to 64x64. Files whose name starts with `_` are templates and are not loaded as monsters.
 
-    nome: Unicórnio
-    evolui_para: unicornio2
-    evolui_com: 200
-    evolui_dias: 3
-    evolui_mal: gosma
+Poses are headers in square brackets: `[normal]` (required), `[happy]`, `[sad]`, `[sleeping]` and `[eating]`.
+Repeat a pose to animate it. A blank line ends a drawing.
 
-`evolui_para` é o nome do arquivo (sem extensão) da próxima forma.
+Metadata keys, at the top of the file:
 
-## Ajustar o jogo
-Velocidade da fome, sono etc. e páginas por petisco: `mfp_game.lua`.
+| Key | Meaning |
+|---|---|
+| `name` | Display name |
+| `evolves_to` | File name (without extension) of the next form |
+| `evolves_with` | Pages read in this form before it evolves. Without `evolves_to` (final form), it is how many pages are left until a new monster shows up |
+| `evolves_days` | Care Mode: age in days before it evolves |
+| `evolves_bad` | Care Mode: form taken by a poorly cared-for monster |
 
-## Licença
-MyFriend.PET usa a mesma licença do KOReader, a **GNU AGPL, versão 3** (`AGPL-3.0-only`). O texto completo
-está no arquivo `COPYING`. Os monstrinhos que acompanham o plugin são desenhos originais, sob a mesma licença.
-Se for compartilhar o plugin com desenhos seus, evite personagens de jogos, animes ou filmes.
+An unknown key, an unknown pose, an invalid character or a frame larger than 64x64 makes the monster
+fail to load. The error is logged and listed under "Monsters with errors:", and the plugin keeps running.
+
+### Name and evolution of a PNG
+Create a `.txt` with the same name as the PNG, containing only the metadata keys:
+
+    name: Unicorn
+    evolves_to: unicorn2
+    evolves_with: 200
+    evolves_days: 3
+    evolves_bad: gosma
+
+`evolves_to` is the file name (without extension) of the next form. When both a `.txt` drawing and a PNG
+exist with the same name, the `.txt` drawing wins.
+
+## Add a translation
+Translations live in `l10n/`:
+
+    l10n/templates/koreader.pot    template with every English string
+    l10n/pt_BR/koreader.po         Brazilian Portuguese translation
+
+English text is the key. To add a language, copy `koreader.pot` to `l10n/<lang>/koreader.po` and fill in each
+`msgstr`. Keep the same placeholders (`%s`, `%d`, `%%`) in the same order as in the `msgid`. An empty `msgstr`
+falls back to English. The file must be UTF-8. Supported syntax is `msgid`, `msgstr`, multi-line strings,
+comments and the `\n`, `\t`, `\r`, `\"` and `\\` escapes. Entries marked `fuzzy` are skipped.
+The plugin currently maps only the Brazilian Portuguese codes (`pt_BR`, `pt-BR`) to `l10n/pt_BR/`, so a new
+language also needs a small mapping in `mfp_i18n.lua`.
+
+## Compatibility
+Tested only on the 10th generation Kindle. Kobo, PocketBook and Android were not tested. The lock-screen wake-up
+depends on the device RTC and only works on a real device, not in the KOReader emulator.
+
+## Tune the game
+Hunger and sleep speed, dirt rate and pages per treat: `mfp_game.lua`.
+
+## Release
+`scripts/release.ps1` runs the tests (`busted`, unless `-SkipTests` is given) and builds a zip with one root
+folder `myfriendpet.koplugin`, plus a `.sha256` file. The zip holds `_meta.lua`, `main.lua`, `COPYING`,
+`README.md`, `README.pt-BR.md`, every `mfp_*.lua`, `monsters/` and `l10n/`. Tests, scripts and steering files are left out.
+
+## License
+MyFriend.PET uses the same license as KOReader, the **GNU AGPL, version 3** (`AGPL-3.0-only`). The full text
+is in the `COPYING` file. The monsters that ship with the plugin are original drawings under the same license.
+If you share the plugin with your own drawings, avoid characters from games, anime or movies.
