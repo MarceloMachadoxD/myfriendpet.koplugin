@@ -2,7 +2,7 @@
 -- Copyright (C) 2026 autores do MyFriend.PET
 -- Module boundaries: pure modules stay free of KOReader requires and ship in the release.
 local PURE = { "mfp_game", "mfp_i18n", "mfp_format", "mfp_pages", "mfp_wakeup", "mfp_frame",
-    "mfp_menu_patch" }
+    "mfp_menu_patch", "mfp_settings", "mfp_cycle", "mfp_scheduler" }
 
 local NEW_SPECS = {
     "spec/mfp_game_check_spec.lua",
@@ -18,6 +18,17 @@ local NEW_SPECS = {
     "spec/mfp_menu_patch_calltype_spec.lua",
     "spec/mfp_wakeup_gate_spec.lua",
     "spec/removed_identifiers_spec.lua",
+    "spec/mfp_settings_spec.lua",
+    "spec/mfp_settings_interval_spec.lua",
+    "spec/mfp_settings_storage_spec.lua",
+    "spec/mfp_settings_option_spec.lua",
+    "spec/mfp_settings_battery_spec.lua",
+    "spec/mfp_cycle_spec.lua",
+    "spec/mfp_cycle_order_spec.lua",
+    "spec/mfp_cycle_suspend_spec.lua",
+    "spec/mfp_scheduler_spec.lua",
+    "spec/mfp_scheduler_hold_spec.lua",
+    "spec/mfp_scheduler_alarm_spec.lua",
     "spec/pure_modules_spec.lua",
     "spec/helpers/catalog.lua",
     "spec/helpers/frame_painter.lua",
