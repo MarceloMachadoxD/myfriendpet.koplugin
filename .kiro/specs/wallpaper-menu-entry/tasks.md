@@ -74,12 +74,12 @@ Add the pure module `mfp_menu_patch.lua` with its tests, wire it into `main.lua`
     - `product.md`, `reference.md` (Wallpaper entry via `dofile` patch, setup wrapper and temporary Harmless_Type), `structure.md` (new module, remove the old key, add `mfp_menu_patch` to the pure list), `tech.md` (settings keys, spec list, coverage line, manual checklist: select MyFriend.PET in the Wallpaper list with and without RandomImage installed, lock the device, check the monster shows; select another wallpaper and check normal behavior)
     - _Requirements: 5.2, 5.4_
 
-- [ ] 5. Final checkpoint - Verify and commit
+- [x] 5. Final checkpoint - Verify and commit
   - [x] 5.1 Run the checks
     - `busted` passes, including `language_scan_spec` and `l10n_spec`; `scripts/release.ps1 -SkipTests` builds a zip that contains `mfp_menu_patch.lua`
     - _Requirements: 4.7, 5.1_
 
-  - [-] 5.2 Commit locally (no push)
+  - [x] 5.2 Commit locally (no push)
     - One logical change per commit, following `commits.md`: `mfp_menu_patch` module with `spec`, `main` wiring, `l10n`, `docs`, `steering`
     - Ensure all tests pass, ask the user if questions arise.
 
