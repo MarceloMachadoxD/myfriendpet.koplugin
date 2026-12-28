@@ -24,15 +24,15 @@ describe("Wake-up gate", function()
                 t = nil
             end
             local a = {
-                image_on_screen = bool(),
-                option_on = MenuPatch.isSelected(t),
-                manager = bool(),
-                pending = bool(),
-                interval = rng(-10, 10) * 600,
+                supported = bool(),
+                selected = MenuPatch.isSelected(t),
+                interval = rng(-10, 10) * 60,
                 battery = rng(10) == 1 and nil or rng(0, 100),
+                threshold = rng(0, 100),
+                charging = bool(),
             }
-            local others = a.image_on_screen and a.manager and not a.pending
-                and a.interval > 0 and a.battery ~= nil and a.battery >= Wakeup.MIN_BATTERY
+            local others = a.supported and a.interval > 0 and a.battery ~= nil
+                and (a.charging or a.battery >= a.threshold)
             local expected = t == "myfriendpet" and others and true or false
             assert.are.equal(expected, Wakeup.shouldSchedule(a))
         end)
@@ -41,13 +41,24 @@ describe("Wake-up gate", function()
     it("never schedules for a type other than ours, even with every other condition good", function()
         for _, t in ipairs(OTHER_TYPES) do
             assert.is_false(Wakeup.shouldSchedule({
-                image_on_screen = true,
-                option_on = MenuPatch.isSelected(t),
-                interval = 3600,
+                supported = true,
+                selected = MenuPatch.isSelected(t),
+                interval = 60,
                 battery = 80,
-                pending = false,
-                manager = true,
+                threshold = 20,
+                charging = false,
             }), t)
         end
+    end)
+
+    it("schedules for our type with every other condition good", function()
+        assert.is_true(Wakeup.shouldSchedule({
+            supported = true,
+            selected = MenuPatch.isSelected(MenuPatch.TYPE),
+            interval = 60,
+            battery = 80,
+            threshold = 20,
+            charging = false,
+        }))
     end)
 end)
