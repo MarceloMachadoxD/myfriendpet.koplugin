@@ -1,7 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
 -- Copyright (C) 2026 autores do MyFriend.PET
 -- Module boundaries: pure modules stay free of KOReader requires and ship in the release.
-local PURE = { "mfp_game", "mfp_i18n", "mfp_format", "mfp_pages", "mfp_wakeup", "mfp_frame" }
+local PURE = { "mfp_game", "mfp_i18n", "mfp_format", "mfp_pages", "mfp_wakeup", "mfp_frame",
+    "mfp_menu_patch" }
 
 local NEW_SPECS = {
     "spec/mfp_game_check_spec.lua",
@@ -10,6 +11,13 @@ local NEW_SPECS = {
     "spec/mfp_pages_spec.lua",
     "spec/mfp_wakeup_spec.lua",
     "spec/mfp_frame_spec.lua",
+    "spec/mfp_menu_patch_type_spec.lua",
+    "spec/mfp_menu_patch_inject_spec.lua",
+    "spec/mfp_menu_patch_idempotent_spec.lua",
+    "spec/mfp_menu_patch_unexpected_spec.lua",
+    "spec/mfp_menu_patch_calltype_spec.lua",
+    "spec/mfp_wakeup_gate_spec.lua",
+    "spec/removed_identifiers_spec.lua",
     "spec/pure_modules_spec.lua",
     "spec/helpers/catalog.lua",
     "spec/helpers/frame_painter.lua",

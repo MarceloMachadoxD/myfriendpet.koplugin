@@ -3,7 +3,7 @@ return {
   reportfile = "luacov.report.out",
   include = {
     "mfp_game$", "mfp_i18n$", "mfp_format$",
-    "mfp_pages$", "mfp_wakeup$", "mfp_frame$",
+    "mfp_pages$", "mfp_wakeup$", "mfp_frame$", "mfp_menu_patch$",
   },
   exclude = { "spec/" },
 }
