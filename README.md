@@ -56,6 +56,9 @@ The custom interval must be a whole number of **5 minutes or more**. The Kindle 
 minute after locking, and KOReader drops an alarm that is already in the past by then. Intervals under
 60 minutes show a warning, because frequent refreshes drain the battery. A stored value that is not valid counts as Off.
 
+Refresh while locked works well with Care Mode. Each refresh counts the time that has passed, so a hungry or dirty
+monster looks sad on the lock screen. The monster only leaves when you open MyFriend.PET, never during a refresh.
+
 **Stop below battery level** sets the battery percentage under which the refresh stops (0 to 100, default 20%).
 
 While the device is charging, the timer alarm of the device does not fire. The plugin then uses a software timer

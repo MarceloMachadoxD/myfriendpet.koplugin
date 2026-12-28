@@ -58,6 +58,10 @@ cerca de um minuto depois de bloquear, e o KOReader descarta um alarme que já e
 Intervalos abaixo de 60 minutos mostram um aviso, porque atualizações frequentes gastam a bateria. Um valor salvo que
 não seja válido conta como Desligado.
 
+Atualizar com a tela bloqueada combina com o Modo Cuidado. Cada atualização conta o tempo que passou, então um
+monstrinho com fome ou sujo aparece triste na tela de bloqueio. Ele só vai embora quando você abre o MyFriend.PET,
+nunca durante uma atualização.
+
 **Parar abaixo do nível de bateria** define a porcentagem de bateria abaixo da qual a atualização para (0 a 100,
 padrão 20%).
 
