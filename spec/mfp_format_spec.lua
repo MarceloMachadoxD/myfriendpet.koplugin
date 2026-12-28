@@ -88,7 +88,13 @@ describe("bundled monsters", function()
             end)
             assert.is_true(ok, tostring(meta))
             assert.is_table(meta)
-            assert.is_not_nil(poses.normal, name .. " has no [normal] pose")
+            -- A metadata-only .txt takes its drawing from a PNG with the same name.
+            local png = io.open("monsters/" .. name:gsub("%.txt$", ".png"), "rb")
+            if png then
+                png:close()
+            else
+                assert.is_not_nil(poses.normal, name .. " has no [normal] pose")
+            end
         end)
     end
 end)
