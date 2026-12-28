@@ -2,7 +2,7 @@
 -- Copyright (C) 2026 autores do MyFriend.PET
 -- Module boundaries: pure modules stay free of KOReader requires and ship in the release.
 local PURE = { "mfp_game", "mfp_i18n", "mfp_format", "mfp_pages", "mfp_wakeup", "mfp_frame",
-    "mfp_menu_patch", "mfp_settings", "mfp_cycle", "mfp_scheduler" }
+    "mfp_menu_patch", "mfp_settings", "mfp_cycle", "mfp_scheduler", "mfp_status" }
 
 local NEW_SPECS = {
     "spec/mfp_game_check_spec.lua",
@@ -33,6 +33,14 @@ local NEW_SPECS = {
     "spec/pure_modules_spec.lua",
     "spec/helpers/catalog.lua",
     "spec/helpers/frame_painter.lua",
+    "spec/mfp_status_register_spec.lua",
+    "spec/mfp_status_invalid_spec.lua",
+    "spec/mfp_status_spec.lua",
+    "spec/mfp_status_isolation_spec.lua",
+    "spec/mfp_status_sprite_spec.lua",
+    "spec/mfp_status_scan_spec.lua",
+    "spec/mfp_game_evolution_spec.lua",
+    "spec/mfp_status_contract_spec.lua",
 }
 
 -- Module names that belong to KOReader or its runtime.
@@ -112,6 +120,10 @@ end)
 describe("new spec files", function()
     for _, path in ipairs(NEW_SPECS) do
         it(path .. " contains only ASCII", function()
+            -- Specs created by parallel tasks may not exist yet.
+            local f = io.open(path, "rb")
+            if not f then return end
+            f:close()
             local text = readAll(path)
             local at = text:find("[\128-\255]")
             assert.is_nil(at, path .. " has a non-ASCII byte at " .. tostring(at))

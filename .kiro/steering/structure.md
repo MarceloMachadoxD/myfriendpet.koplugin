@@ -14,7 +14,8 @@ myfriendpet.koplugin/
   mfp_scheduler.lua RTC task, charging timer and auto-suspend hold; KOReader objects injected, no KOReader require
   mfp_menu_patch.lua pure Wallpaper menu injection and screensaver_type decisions
   mfp_frame.lua     pure frame building, tone mapping, monster file choice and pose icons
-  mfp_monsters.lua  loads monsters from .txt (character drawing) and .png (frame strip), builds families; Blitbuffer and PNG decoding only
+  mfp_status.lua    pure read-only pet status for other plugins: Status.build, Status.register, Status.FIELDS
+  mfp_monsters.lua  loads monsters from .txt (character drawing) and .png (frame strip), builds families; Blitbuffer and PNG decoding only. Each .txt-drawn monster keeps its raw drawing as `m.rows` (`{ pose = { frame, ... } }`, each frame a list of row strings); PNG-drawn monsters have `rows = nil`
   mfp_starter.lua   starter chooser screen (Menu listing every Starter; calls on_pick only on a tap)
   mfp_view.lua      full-screen monster widget
   mfp_album.lua     album widget (one family per row, shadows for undiscovered)
@@ -28,12 +29,15 @@ myfriendpet.koplugin/
   .kiro/steering/   product.md, tech.md, structure.md, reference.md, comments.md, commits.md
 ```
 ## Pure modules versus shell modules
-- Pure (no KOReader requires, tested with busted): `mfp_game`, `mfp_i18n`, `mfp_format`, `mfp_pages`, `mfp_wakeup`, `mfp_frame`, `mfp_menu_patch`, `mfp_settings`, `mfp_cycle`, `mfp_scheduler` (KOReader objects are injected).
+- Pure (no KOReader requires, tested with busted): `mfp_game`, `mfp_i18n`, `mfp_format`, `mfp_pages`, `mfp_wakeup`, `mfp_frame`, `mfp_menu_patch`, `mfp_settings`, `mfp_cycle`, `mfp_scheduler` (KOReader objects are injected), `mfp_status`.
 - Shell (touch KOReader, tested on emulator and device): `main`, `mfp_view`, `mfp_album`, `mfp_monsters`, `mfp_starter`.
 - No monster is created automatically. `main` calls `mfp_starter` when the Save has no monster (and from "New game"), and the pick goes through `Game.start`, the only creation path. `Game.hasSave` tells whether a Save holds a monster. Both live in `mfp_game`. Without a monster, page counting, the sleep screen and the wake-up stay inactive.
 - Keep decisions and rules in `mfp_game`. Keep widgets thin and make them call `mfp_game`.
 - `mfp_format` exists because `mfp_monsters` requires `Blitbuffer`. Keep parsing in `mfp_format`. Frame logic (blocks, tones, file choice, pose icons) lives in `mfp_frame`.
 - `main` calls `mfp_pages`, `mfp_wakeup`, `mfp_menu_patch`, `mfp_settings`, `mfp_scheduler` and `mfp_cycle` for its decisions and applies the result. It builds the scheduler once and owns the redraw step and the menu.
+- `main` reads the Save and the monster catalog, calls `mfp_status` and registers `getStatus`. `mfp_status` never saves, flushes or runs `Game.check`.
+- `Plugin_Share.myfriendpet` (`version`, `getStatus`) is a public contract with other plugins. New fields keep `version`. Removing a field, or changing the meaning, type or range of one, raises `Status.VERSION`.
+- A change to a Status field updates `Status.FIELDS`, both README sections ("Status for other plugins" in README.md and its counterpart in README.pt-BR.md) and the Status tests in the same commit.
 - Shell modules translate with `tr`. `mfp_game` returns English source strings marked with `N_`.
 ## Naming
 - Code identifiers, comments, constants, log messages and error messages are in English. Match the surrounding names.

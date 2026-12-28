@@ -20,9 +20,12 @@
   - `mfp_settings_spec.lua`, `mfp_cycle_spec.lua`, `mfp_scheduler_spec.lua`: interval and threshold rules, the wake cycle, and the scheduler with fake injected KOReader objects.
   - `mfp_frame_spec.lua`: frame building, tone mapping, file choice and pose icons (`mfp_frame`).
   - `mfp_menu_patch_*_spec.lua`: Wallpaper list lookup, injection (one item, idempotent, other items untouched), unexpected structures, temporary `screensaver_type` restore. `mfp_wakeup_gate_spec.lua`: the wake-up gate follows the type. `removed_identifiers_spec.lua`: the old toggle is gone.
+  - `mfp_status_spec.lua`, `mfp_status_invalid_spec.lua`, `mfp_status_isolation_spec.lua`, `mfp_status_register_spec.lua`, `mfp_status_sprite_spec.lua`, `mfp_status_scan_spec.lua`: the shared Status (projection, invalid saves, read-only and isolation, registration in `pluginshare`, sprite and pose icon, text scans of `mfp_status.lua` and `main.lua`). `mfp_status_contract_spec.lua`: `Status.FIELDS` against a generated Status and both README sections.
+  - `mfp_game_evolution_spec.lua`: `Game.formDue` and `Game.evolution` against `Game.check`.
   - `pure_modules_spec.lua`: pure modules have no KOReader `require`, carry the header, the release script keeps the `mfp_*.lua` glob, new specs are ASCII.
   - `helpers/generator.lua`: the seeded generator. `helpers/catalog.lua`: test Catalog builder. `helpers/frame_painter.lua`: paints frame blocks back into rows.
-- `.busted` at the plugin root sets `lpath` so the pure modules (`mfp_game`, `mfp_i18n`, `mfp_format`, `mfp_pages`, `mfp_wakeup`, `mfp_frame`, `mfp_menu_patch`) load without KOReader.
+- `.busted` at the plugin root sets `lpath` so the pure modules (`mfp_game`, `mfp_i18n`, `mfp_format`, `mfp_pages`, `mfp_wakeup`, `mfp_frame`, `mfp_menu_patch`, `mfp_status`) load without KOReader.
+- A change to `Game.mood`, `Game.update`, `Game.formDue`, `Game.evolution` or `Frame.ICONS` changes what `getStatus` returns. Run the Status specs (`mfp_status_*_spec`, `mfp_game_evolution_spec`) and check the contract (`Status.FIELDS`, both README sections) before committing.
 - Run the tests on a PC from the plugin root with `busted`. Set `MFP_SEED=<number>` to repeat a failing run. A failed property prints its seed.
 - Pure modules take time (`os.time()` passed by the caller), the random source (`rand` in `mfp_game`), the file reader and the language as injected parameters.
 - Shell and UI modules (`main`, `mfp_view`, `mfp_album`, `mfp_starter`, `mfp_monsters` PNG loading) are tested on the KOReader emulator and on a real device. The RTC wake-up only works on a device.
@@ -68,12 +71,21 @@
   - A Catalog with no Starters shows "No valid monsters.". A read-only save file logs a warning and KOReader keeps running. User monster files are unchanged.
   - Run in English and in Portuguese (Brazil): no text from the other language shows.
 - Save-on-action checks on the emulator: feed, play, clean and put the monster to sleep, then kill the emulator without closing the monster and confirm `myfriendpet.lua` has the new state. Repeat an action the game rejects (feeding a full monster, any action on a sleeping one) and confirm no flush happens. Make `config:flush()` fail (read-only settings file) and confirm KOReader keeps running and logs a warning.
+- Shared status (`Plugin_Share.myfriendpet`), on the emulator and a device:
+  0. Cost and freshness. On a Kindle, time the first `getStatus()` call with the bundled monsters and with a few user PNG monsters, then time a second call: it must be much faster and log no `Monsters.load` warning. Turn a counted page in a book with the pet not yet opened this session: the next `getStatus()` still reads the Save on disk. Open the pet, turn pages, call again: the in-memory pages show. Add a `.txt` monster, open the pet, call again: the new monster is known.
+  1. From a test plugin or the Lua console, `require("pluginshare").myfriendpet.getStatus()` returns a table with the contract fields.
+  2. With no `pet` in `myfriendpet.lua`, it returns nil and the file is not created.
+  3. Compare the file before and after several calls: modification time and `updated_at` do not change. Let two hours pass: the returned needs fall, the saved ones do not.
+  4. With RandomImage as the wallpaper and `screensaver_type` not `myfriendpet`, the call still returns a Status.
+  5. Pre-create `pluginshare.myfriendpet = { other = 1 }` in a test plugin loaded before MyFriend.PET: after init, `other` is still there and `version` and `getStatus` are set.
+  6. Open a PNG-only monster (`tuquito`, `tucanito`, `tucano`): `sprite` is nil. Open `tucovo`: `sprite` is set and its blocks paint the same drawing as the monster view. Make `tucovo` hungry and put it to sleep: `sprite.icon` holds the `sad` and `sleeping` icons, as in the monster view. Open a monster with every pose drawn: `icon` is nil.
+  7. In English and in Portuguese (Brazil): `phrase` is in the KOReader language.
 - Release: `scripts/release.ps1` builds the zip (runs `busted` unless `-SkipTests`). Check that it holds both READMEs, `monsters/` and `l10n/`.
 ## Coverage
 - Optional. Install with `luarocks install luacov` (add `--local` without admin rights). Plain `busted` works without it.
 - Run `busted --coverage`, then `luacov`. Read the summary table at the end of `luacov.report.out`. `.luacov` limits it to the pure modules. Both output files are git-ignored.
 - Target: 90% line coverage in each pure module.
-- Last measured (luacov 0.17.0): `mfp_cycle` 96.67%, `mfp_format` 100%, `mfp_frame` 100%, `mfp_game` 95.39%, `mfp_i18n` 96.59%, `mfp_menu_patch` 100%, `mfp_pages` 100%, `mfp_scheduler` 99.28%, `mfp_settings` 92.19%, `mfp_wakeup` 100%. All are above the target, so no uncovered lines are listed.
+- Last measured (luacov 0.17.0): `mfp_cycle` 100%, `mfp_format` 100%, `mfp_frame` 100%, `mfp_game` 96.26%, `mfp_i18n` 96.59%, `mfp_menu_patch` 100%, `mfp_pages` 100%, `mfp_scheduler` 99.28%, `mfp_settings` 93.75%, `mfp_status` 100%, `mfp_wakeup` 100%. `Game.formDue` and `Game.evolution` have every line covered. All are above the target. The uncovered `mfp_game` lines are in `Game.complete` (filling fields of old saves) and one default line of `Game.update`.
 ## Balance
 - All game numbers (hunger, sleep, dirt rates, pages per treat) live in `mfp_game.lua`. Tune them there, not in the UI modules.
 ## License and originality

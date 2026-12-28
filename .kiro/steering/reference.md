@@ -20,5 +20,7 @@ The RTC alarm does not fire while charging. When charging, the scheduler uses a 
 The threshold is `myfriendpet_min_battery` (0 to 100, default 20). No wake-up is scheduled when `Device:getPowerDevice():getCapacity()` is below it and the device is not charging. An unknown level never schedules.
 ## Persistence
 `LuaSettings:open(...)`, `saveSetting`, `flush`. Save state on `onFlushSettings`, `onSuspend` and `onCloseDocument`, and flush to disk after meaningful changes (treat earned, evolution, switch).
+## Shared status
+`main.lua` registers `require("pluginshare").myfriendpet` in `init` through `mfp_status.register`. It sets only `version` and `getStatus` and keeps any table another plugin already put there. `getStatus()` returns a new table on every call, or nil when there is no pet, and never writes the Save: it copies the saved state, projects it to the current time with `Game.update` and `Game.mood`, and does not run `Game.check`. The state comes from memory when loaded, otherwise from `myfriendpet.lua`. The catalog is loaded once and replaced only by `reload()`. A consumer treats a nil entry, a nil `getStatus` or a nil result as "no status" and ignores unknown fields. It does not depend on `screensaver_type`.
 ## Where the references live
 - KOReader source: https://github.com/koreader/koreader (`frontend/ui/screensaver.lua`, `frontend/device/wakeupmgr.lua`, `frontend/dispatcher.lua`, `plugins/` for examples).

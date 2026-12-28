@@ -201,6 +201,20 @@ function Game.describeNotice(notice)
     return N_("%s left and left a note."), { notice.from }
 end
 
+-- Returns due (true when the form time or pages have been reached), progress (0 to 1) and
+-- remaining (pages in reading mode, seconds in Care Mode, never below 0). Reads only.
+function Game.formDue(s, def, care_mode, now)
+    local have, need
+    if care_mode then
+        have, need = now - (s.form_since or s.born_at), def.evolves_days * 86400
+    else
+        have, need = s.form_pages, def.evolves_with
+    end
+    local progress = 1
+    if need > 0 then progress = math.max(0, math.min(1, have / need)) end
+    return have >= need, progress, math.max(0, need - have)
+end
+
 -- Applies departure, evolution and capture. What happened is stored in s.notice
 -- as { kind, from, to } (data, so the text follows the language at display time).
 -- Reading mode counts pages in the current form. Care Mode counts days in the form and care.
@@ -214,11 +228,7 @@ function Game.check(s, catalog, care_mode, now, rand)
     end
     local current = catalog.by_id[s.monster]
     if not current or (care_mode and s.departed) then return end
-    if care_mode then
-        if now - (s.form_since or s.born_at) < current.evolves_days * 86400 then return end
-    elseif s.form_pages < current.evolves_with then
-        return
-    end
+    if not Game.formDue(s, current, care_mode, now) then return end
 
     local good = not care_mode or Game.care(s) >= Game.GOOD_CARE_MIN
     local target = current.evolves_to
@@ -239,6 +249,44 @@ function Game.check(s, catalog, care_mode, now, rand)
     Game.switch(s, new.id, now)
     s.notice = { kind = "captured", from = current.id, to = new.id }
     return true
+end
+
+-- Returns { ready, progress, kind, unit, remaining } forecasting what Game.check would do now,
+-- or nil when the monster is not in catalog.by_id or it departed in Care Mode. Read only: it
+-- never calls rand and never sets notice. progress is an integer 0..100, kind is "evolve" (has a
+-- next form) or "new_monster" (end of the family), unit is "pages" or "days", and remaining is
+-- whole pages or days rounded up, never below 0. ready is false when the pet would depart
+-- instead, and in the capture case unless every starter exists in catalog.by_id (the draw is
+-- not run, so the forecast is conservative).
+function Game.evolution(s, catalog, care_mode, now)
+    local current = catalog.by_id[s.monster]
+    if not current or (care_mode and s.departed) then return nil end
+    local due, progress, left = Game.formDue(s, current, care_mode, now)
+    local out = {
+        ready = false,
+        progress = math.floor(progress * 100),
+        kind = current.evolves_to and "evolve" or "new_monster",
+        unit = care_mode and "days" or "pages",
+        remaining = math.ceil(left / (care_mode and 86400 or 1)),
+    }
+    if due then out.progress = 100 end
+    if not due then return out end
+    if care_mode and (s.neglect_hours or 0) >= Game.HOURS_UNTIL_DEPARTURE then return out end
+
+    local good = not care_mode or Game.care(s) >= Game.GOOD_CARE_MIN
+    local target = current.evolves_to
+    if not good then target = current.evolves_bad end
+    if target and catalog.by_id[target] then
+        out.ready = true
+    elseif not current.evolves_to and good then
+        local starters = catalog.starters
+        local all = starters ~= nil and #starters > 0
+        for _, id in ipairs(starters or {}) do
+            if not catalog.by_id[id] then all = false end
+        end
+        out.ready = all
+    end
+    return out
 end
 
 -- Returns a list of English messages, one per id in evolves_to or evolves_bad that

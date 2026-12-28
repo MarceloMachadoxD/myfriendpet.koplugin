@@ -37,7 +37,7 @@ local function readTxt(path)
             table.insert(poses[pose], buildFrame(rows))
         end
     end
-    return meta, poses
+    return meta, poses, rawPoses
 end
 
 -- Returns the character that stands for a pixel: '.' for transparent, or one
@@ -82,9 +82,10 @@ end
 -- Returns one monster built from its files ({ txt = path, png = path }).
 -- The .txt drawing wins; a PNG only supplies the drawing when the .txt has none.
 local function loadOne(id, files)
-    local meta, poses = {}, {}
-    if files.txt then meta, poses = readTxt(files.txt) end
-    if Frame.needsPng(poses, files) then poses = readPng(files.png) end
+    local meta, poses, rawPoses = {}, {}, nil
+    if files.txt then meta, poses, rawPoses = readTxt(files.txt) end
+    local fromPng = Frame.needsPng(poses, files)
+    if fromPng then poses = readPng(files.png) end
     assert(poses.normal, "missing the [normal] pose")
     local m = {
         id = id,
@@ -95,6 +96,8 @@ local function loadOne(id, files)
         evolves_days = tonumber(meta.evolves_days) or 3,
         poses = poses, w = 1, h = 1,
     }
+    -- rows feeds the shared pet status (sprite). PNG-drawn monsters have none.
+    if not fromPng then m.rows = rawPoses end
     for _, frames in pairs(poses) do
         for _, f in ipairs(frames) do
             m.w, m.h = math.max(m.w, f.w), math.max(m.h, f.h)

@@ -25,6 +25,7 @@ local Settings = require("mfp_settings")
 local Wakeup = require("mfp_wakeup")
 local Album = require("mfp_album")
 local Starter = require("mfp_starter")
+local Status = require("mfp_status")
 local View = require("mfp_view")
 
 local tr = I18n.tr
@@ -34,6 +35,8 @@ local KEY_CARE_MODE = "myfriendpet_care_mode"
 
 -- Shared between the file manager and the reader.
 local config, pet, catalog
+local plugin_dir  -- set by init, used by getStatus to load the catalog
+local getStatus   -- defined after loadConfig
 
 local function careMode() return G_reader_settings:isTrue(KEY_CARE_MODE) end
 
@@ -380,6 +383,11 @@ function MyFriendPet:init()
         active = self
         scheduler:refresh()
     end)
+    plugin_dir = self.path
+    guard("status", function()
+        local ok, err = Status.register(require("pluginshare"), getStatus)
+        if ok == false then warn("status: register failed: " .. tostring(err)) end
+    end)
     lfs.mkdir(USER_FOLDER)
     Dispatcher:registerAction("myfriendpet_open",
         { category = "none", event = "OpenMyFriendPet", title = "MyFriend.PET", general = true })
@@ -406,6 +414,34 @@ local function loadConfig()
         config = LuaSettings:open(DataStorage:getSettingsDir() .. "/myfriendpet.lua")
     end
     return config
+end
+
+-- Read-only status for other plugins (published in pluginshare). Returns a new
+-- table, or nil when there is no pet or on failure. The in-memory state wins
+-- over the file. The catalog is loaded once and kept; reload() replaces it.
+function getStatus()
+    local ok, result, reason = pcall(function()
+        local saved = pet or loadConfig():readSetting("pet")
+        if not catalog then
+            catalog = Monsters.load({ plugin_dir .. "/monsters", USER_FOLDER })
+        end
+        return Status.build{
+            saved = saved,
+            now = os.time(),
+            care_mode = careMode(),
+            catalog = catalog,
+            translate = tr,
+        }
+    end)
+    if not ok then
+        warn("status: " .. tostring(result))
+        return nil
+    end
+    if result == nil then
+        if reason ~= nil and reason ~= "no pet" then warn("status: " .. tostring(reason)) end
+        return nil
+    end
+    return result
 end
 
 -- Returns true when a valid pet is in memory or in the config file.

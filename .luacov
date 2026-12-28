@@ -5,6 +5,7 @@ return {
     "mfp_game$", "mfp_i18n$", "mfp_format$",
     "mfp_pages$", "mfp_wakeup$", "mfp_frame$", "mfp_menu_patch$",
     "mfp_settings$", "mfp_cycle$", "mfp_scheduler$",
+    "mfp_status$",
   },
   exclude = { "spec/" },
 }

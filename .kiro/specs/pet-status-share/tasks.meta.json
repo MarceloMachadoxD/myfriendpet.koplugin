@@ -1,0 +1,463 @@
+{
+  "pbtResults": {
+    "1.3 Write property test for Property 1 in `spec/mfp_status_register_spec.lua`": {
+      "status": "passed",
+      "lastRunTimestamp": 1798474530498
+    },
+    "1.6 Write property test for Property 4 in `spec/mfp_status_spec.lua`": {
+      "status": "passed",
+      "lastRunTimestamp": 1798474599294
+    },
+    "1.7 Write property test for Property 5 in `spec/mfp_status_isolation_spec.lua`": {
+      "status": "passed",
+      "lastRunTimestamp": 1798474599501
+    },
+    "1.9 Write property test for Property 7 in `spec/mfp_status_sprite_spec.lua`": {
+      "status": "passed",
+      "lastRunTimestamp": 1798474623280
+    },
+    "1.10 Write property test for Property 8 in `spec/mfp_status_sprite_spec.lua`": {
+      "status": "passed",
+      "lastRunTimestamp": 1798474687473
+    },
+    "1.14 Write property test for Property 9 in `spec/mfp_game_evolution_spec.lua`": {
+      "status": "passed",
+      "lastRunTimestamp": 1798474792020
+    },
+    "1.15 Write property test for Property 10 in `spec/mfp_status_isolation_spec.lua`": {
+      "status": "passed",
+      "lastRunTimestamp": 1798474839096
+    }
+  },
+  "executionHistory": {
+    "1.1 Implement `Status.build(opts)`, `Status.register(share, getStatus)`, `Status.GRAY` and `Status.VERSION` in `mfp_status.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473866404
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473876285
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474204612
+      }
+    ],
+    "1.2 Add `mfp_status` to `PURE` in `spec/pure_modules_spec.lua` and the new spec files to `NEW_SPECS`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473866580
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474214895
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474564893
+      }
+    ],
+    "1.3 Write property test for Property 1 in `spec/mfp_status_register_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473866716
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474216707
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474565416
+      }
+    ],
+    "1.4 Write property test for Property 2 in `spec/mfp_status_invalid_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473866827
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474219111
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474566221
+      }
+    ],
+    "1.5 Write property test for Property 3 in `spec/mfp_status_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473866942
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474221415
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474566968
+      }
+    ],
+    "1.6 Write property test for Property 4 in `spec/mfp_status_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473867083
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474572089
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474631477
+      }
+    ],
+    "1.7 Write property test for Property 5 in `spec/mfp_status_isolation_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473867184
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474574024
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474632210
+      }
+    ],
+    "1.8 Write property test for Property 6 in `spec/mfp_status_isolation_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473867295
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474637257
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474696206
+      }
+    ],
+    "1.9 Write property test for Property 7 in `spec/mfp_status_sprite_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473867408
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474576524
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474632817
+      }
+    ],
+    "1.10 Write property test for Property 8 in `spec/mfp_status_sprite_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473867562
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474639501
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474696792
+      }
+    ],
+    "1.11 Write text-scan examples in `spec/mfp_status_scan_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473867676
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474808764
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474846584
+      }
+    ],
+    "1.12 Extract `Game.formDue` from `Game.check` in `mfp_game.lua` with no behavior change": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473867797
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473878530
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474205307
+      }
+    ],
+    "1.13 Call `Game.evolution` from `Status.build` and add the `evolution` field in its own `pcall`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473867908
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474701412
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474803526
+      }
+    ],
+    "1.14 Write property test for Property 9 in `spec/mfp_game_evolution_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473868024
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474704433
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474804028
+      }
+    ],
+    "1.15 Write property test for Property 10 in `spec/mfp_status_isolation_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473868144
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474810827
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474847078
+      }
+    ],
+    "1.16 Implement `Game.evolution` in `mfp_game.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473868258
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474211890
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474564066
+      }
+    ],
+    "2. Checkpoint: pure module": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473868372
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474851087
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474865677
+      }
+    ],
+    "3. Keep the drawing rows of .txt monsters": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473868490
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473880162
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474205652
+      }
+    ],
+    "4.1 Add the `getStatus()` wrapper and the registration": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473868615
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474871350
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474907713
+      }
+    ],
+    "4.2 Add a text scan of `main.lua` to `spec/mfp_status_scan_spec.lua` and run `busted`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473868737
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474911962
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798475697391
+      }
+    ],
+    "5.1 Add the section \"Status for other plugins\" to `README.md` and \"Status para outros plugins\" to `README.pt-BR.md`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473869170
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474916362
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798475698071
+      }
+    ],
+    "5.2 Update steering files": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473869293
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474919415
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798475696746
+      }
+    ],
+    "5.3 Write the contract spec `spec/mfp_status_contract_spec.lua`": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473869405
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798475702653
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798475781144
+      }
+    ],
+    "6. Final checkpoint": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798473869538
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798475785143
+      },
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798475802021
+      }
+    ],
+    "1. Create the pure module mfp_status": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798474847201
+      }
+    ],
+    "4. Register the status in main.lua": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798475697512
+      }
+    ],
+    "5. Documentation": [
+      {
+        "executionId": "154039d9-1897-47e5-a4d2-5f7ca7b6c624",
+        "chatSessionId": "sess_e86aab33-fe7b-4441-be47-604fe35230db",
+        "timestamp": 1798475781277
+      }
+    ]
+  }
+}

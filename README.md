@@ -168,6 +168,61 @@ Hunger and sleep speed, dirt rate and pages per treat are in `mfp_game.lua`.
 folder `myfriendpet.koplugin`, plus a `.sha256` file. The zip holds `_meta.lua`, `main.lua`, `COPYING`,
 `README.md`, `README.pt-BR.md`, every `mfp_*.lua`, `monsters/` and `l10n/`. Tests, scripts and steering files are left out.
 
+## Status for other plugins
+Other KOReader plugins can read the pet through `require("pluginshare").myfriendpet`. This is a public contract
+for developers. It is read-only: reading never changes the save, never writes a file and never uses the network.
+It works whether or not MyFriend.PET is the selected wallpaper.
+
+`Plugin_Share.myfriendpet` is a table with `version` and `getStatus`. It exists only after MyFriend.PET has
+initialized, so a nil entry, a nil `getStatus` and a nil result all mean "no status". Check that `version` is 1 and
+treat a greater value as no status. Call it defensively:
+
+    local share = require("pluginshare").myfriendpet
+    local status = share and share.getStatus and share.getStatus()
+    if not status or status.version ~= 1 then return end -- no status
+
+`getStatus()` returns a new table on every call, so changing it affects nothing. It returns nil when there is no
+pet yet or the state cannot be read. Ignore fields you do not know.
+
+### Fields
+- `version`: contract version, 1.
+- `monster`: monster id. `name`: display name (the id when the monster is not loaded).
+- `needs`: `fullness`, `happiness`, `energy` and `hygiene`, as integers from 0 to 100, projected up to now.
+  Floor is used, so 29.9 shows as 29.
+- `energy`, `fullness`, `happiness`, `hygiene`: the four values inside `needs`.
+- `sleeping`: true while the monster sleeps.
+- `departed`: Care Mode only, and false otherwise. It reports only the flag the game already saved. A departure
+  the game has not applied yet is not reported.
+- `pose`: `sleeping`, `sad`, `happy` or `normal`.
+- `phrase`: the mood phrase, translated to the KOReader language.
+- `needs_care`: true when `pose` is `sad`.
+- `evolution`: forecast of the next form change, or nil when the monster is not loaded or has departed (Care Mode).
+  It holds:
+  - `ready`: a forecast. It is true when a change is due and would happen now. The change itself only happens in
+    the game flow (a counted page or opening the pet), never through this call. It can stay false after the
+    time has passed, for example in Care Mode when the family has no form for poor care.
+  - `kind`: `evolve` (has a next form) or `new_monster` (end of the family).
+  - `unit`: `pages` (reading mode) or `days` (Care Mode).
+  - `remaining`: whole pages or whole days left (rounded up), never below 0.
+  - `progress`: integer from 0 to 100, 100 when `remaining` is 0.
+- `sprite`: the drawing of the current pose, or nil. It holds `w` and `h` (at most 64) and `blocks`, a list of
+  horizontal runs `{ x, y, w, color }`. `x` and `y` start at 0 and transparent pixels have no block.
+  `color` is a gray tone integer: `#` is 0, `=` is 102, `-` is 204 and `o` is 255. No KOReader object is returned.
+  - `icon`: present only when the monster has no drawing for the pose and a small icon exists for it (`sleeping`,
+    `sad` or `happy`). It has `w`, `h` and `blocks` in the same format. Draw it near the sprite, for example at
+    the top right, as the monster view does. It is nil for `normal` and for monsters that draw every pose.
+  - `blocks`, `h`, `w`: described above. `sprite` is nil for PNG-only monsters (the bundled `tuquito`,
+    `tucanito` and `tucano`), a monster with no `normal` frame, an unknown monster, or when the frame fails
+    to build.
+
+### Freshness
+While the plugin has the pet in memory (it counted a page or you opened the pet in this session), the status uses
+that state. Otherwise it reads the save on disk. Needs and Care Mode days are always projected to the current
+time. Pages are never projected, because only reading advances them.
+
+### Versioning
+Adding a field keeps `version`. Removing a field, or changing the meaning, type or range of a field, raises it.
+
 ## License
 MyFriend.PET uses the same license as KOReader, the **GNU AGPL, version 3** (`AGPL-3.0-only`). The full text
 is in the `COPYING` file. The monsters that ship with the plugin are original drawings under the same license.

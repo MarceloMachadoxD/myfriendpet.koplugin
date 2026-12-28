@@ -172,6 +172,62 @@ A velocidade da fome, do sono, da sujeira e as páginas por petisco ficam em `mf
 pasta raiz `myfriendpet.koplugin`, mais um arquivo `.sha256`. O zip contém `_meta.lua`, `main.lua`, `COPYING`,
 `README.md`, `README.pt-BR.md`, todos os `mfp_*.lua`, `monsters/` e `l10n/`. Testes, scripts e arquivos de steering ficam de fora.
 
+## Status para outros plugins
+Outros plugins do KOReader podem ler o monstrinho por `require("pluginshare").myfriendpet`. É um contrato público
+para desenvolvedores. É somente leitura: ler nunca altera o save, não grava arquivo e não usa a rede.
+Funciona com ou sem o MyFriend.PET como papel de parede selecionado.
+
+`Plugin_Share.myfriendpet` é uma tabela com `version` e `getStatus`. Ela só existe depois que o MyFriend.PET
+iniciou, então uma entrada nula, um `getStatus` nulo e um resultado nulo significam "sem status". Confira se
+`version` é 1 e trate um valor maior como sem status. Chame de forma defensiva:
+
+    local share = require("pluginshare").myfriendpet
+    local status = share and share.getStatus and share.getStatus()
+    if not status or status.version ~= 1 then return end -- sem status
+
+`getStatus()` devolve uma tabela nova a cada chamada, então alterá-la não afeta nada. Devolve nil quando ainda
+não há monstrinho ou o estado não pode ser lido. Ignore campos que você não conhece.
+
+### Campos
+- `version`: versão do contrato, 1.
+- `monster`: id do monstrinho. `name`: nome de exibição (o id quando o monstrinho não está carregado).
+- `needs`: `fullness`, `happiness`, `energy` e `hygiene`, como inteiros de 0 a 100, projetados até agora.
+  Usa arredondamento para baixo, então 29,9 aparece como 29.
+- `energy`, `fullness`, `happiness`, `hygiene`: os quatro valores dentro de `needs`.
+- `sleeping`: verdadeiro enquanto o monstrinho dorme.
+- `departed`: só no Modo Cuidado, e falso nos outros casos. Informa apenas a marca que o jogo já salvou. Uma
+  partida que o jogo ainda não aplicou não é informada.
+- `pose`: `sleeping`, `sad`, `happy` ou `normal`.
+- `phrase`: a frase de humor, traduzida para o idioma do KOReader.
+- `needs_care`: verdadeiro quando `pose` é `sad`.
+- `evolution`: previsão da próxima mudança de forma, ou nil quando o monstrinho não está carregado ou foi embora
+  (Modo Cuidado). Contém:
+  - `ready`: é uma previsão. Fica verdadeiro quando uma mudança está no ponto e aconteceria agora. A mudança em
+    si só acontece no fluxo do jogo (uma página contada ou abrir o monstrinho), nunca por esta chamada. Pode
+    continuar falso depois de passado o tempo, por exemplo no Modo Cuidado quando a família não tem forma para
+    cuidado ruim.
+  - `kind`: `evolve` (tem próxima forma) ou `new_monster` (fim da família).
+  - `unit`: `pages` (modo leitura) ou `days` (Modo Cuidado).
+  - `remaining`: páginas ou dias inteiros que faltam (arredondado para cima), nunca abaixo de 0.
+  - `progress`: inteiro de 0 a 100, igual a 100 quando `remaining` é 0.
+- `sprite`: o desenho da pose atual, ou nil. Tem `w` e `h` (no máximo 64) e `blocks`, uma lista de faixas
+  horizontais `{ x, y, w, color }`. `x` e `y` começam em 0 e pixels transparentes não têm bloco.
+  `color` é um inteiro de tom de cinza: `#` é 0, `=` é 102, `-` é 204 e `o` é 255. Nenhum objeto do KOReader é devolvido.
+  - `icon`: só existe quando o monstrinho não tem desenho para a pose e há um ícone pequeno para ela (`sleeping`,
+    `sad` ou `happy`). Tem `w`, `h` e `blocks` no mesmo formato. Desenhe perto do sprite, por exemplo no
+    canto superior direito, como faz a tela do monstrinho. É nil em `normal` e em monstrinhos que desenham todas as poses.
+  - `blocks`, `h`, `w`: descritos acima. `sprite` é nil para monstrinhos só com PNG (os incluídos `tuquito`,
+    `tucanito` e `tucano`), monstrinho sem quadro `normal`, monstrinho desconhecido, ou quando o quadro
+    falha ao ser montado.
+
+### Atualidade
+Enquanto o plugin tem o monstrinho na memória (contou uma página ou você abriu o monstrinho nesta sessão), o
+status usa esse estado. Senão, lê o save no disco. As necessidades e os dias do Modo Cuidado são sempre
+projetados para a hora atual. As páginas nunca são projetadas, porque só a leitura as faz avançar.
+
+### Versão
+Adicionar um campo mantém `version`. Remover um campo, ou mudar o significado, o tipo ou a faixa de um campo, aumenta `version`.
+
 ## Licença
 MyFriend.PET usa a mesma licença do KOReader, a **GNU AGPL, versão 3** (`AGPL-3.0-only`). O texto completo
 está no arquivo `COPYING`. Os monstrinhos que acompanham o plugin são desenhos originais, sob a mesma licença.
