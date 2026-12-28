@@ -38,6 +38,21 @@ function Game.new(monster, now)
     return s
 end
 
+-- Returns a new state for the picked starter, or nil when id is not in starters.
+-- Reads no previous state and never uses the random source.
+function Game.start(starters, id, now)
+    if type(starters) ~= "table" then return nil end
+    for _, starter in ipairs(starters) do
+        if starter == id then return Game.new(id, now) end
+    end
+    return nil
+end
+
+-- Returns true when saved is a table whose monster is a non-empty string.
+function Game.hasSave(saved)
+    return type(saved) == "table" and type(saved.monster) == "string" and saved.monster ~= ""
+end
+
 -- Switches to another creature and keeps the album, treats and total pages.
 -- Returns nothing: it changes s in place.
 function Game.switch(s, monster, now)
