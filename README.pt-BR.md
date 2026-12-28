@@ -25,6 +25,16 @@ O jogo tem dois modos, e as regras deles nunca se misturam:
 - **Modo Cuidado**: o monstrinho cresce com tempo e carinho. Ative em **MyFriend.PET → Modo Cuidado (tempo e
   carinho)**.
 
+### Escolha seu primeiro monstrinho
+Quando ainda não há monstrinho (na primeira vez que você abre o plugin), o jogo não dá um para você. Ele mostra a
+tela "Escolha seu primeiro monstrinho", uma lista com todos os iniciais disponíveis. Toque em um nome para começar
+com ele. Se fechar a lista sem escolher, nada é criado e a lista aparece de novo na próxima vez que abrir o plugin.
+
+### Novo jogo
+**MyFriend.PET → Novo jogo** recomeça do zero. Depois de uma confirmação, apaga o álbum, o monstrinho atual, os
+petiscos e as páginas, e deixa você escolher um novo inicial na mesma lista. O Modo Cuidado e as configurações de
+atualização mantêm seus valores. O item fica desativado enquanto não há monstrinho.
+
 ## Mostrar o monstrinho na tela de descanso
 Selecione **MyFriend.PET** em **Tela → Tela de descanso → Papel de parede** (em inglês: Screen → Sleep screen →
 Wallpaper). Ao dormir, o aparelho mostra o monstrinho como ele está naquele momento (imagem parada, sem botões).

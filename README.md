@@ -25,6 +25,16 @@ The game has two modes, and their rules are never mixed:
 - **Care Mode**: the monster grows with time and affection. Turn it on under **MyFriend.PET → Care Mode (time and
   affection)**.
 
+### Choose your first monster
+When there is no monster yet (the first time you open the plugin), the game does not give you one. It shows the
+"Choose your first monster" screen, a list with every starter available. Tap a name to begin with that monster.
+If you close the list without picking, nothing is created and the list shows again the next time you open the plugin.
+
+### New game
+**MyFriend.PET → New game** starts over. After a confirmation, it erases the album, the current monster, the treats
+and the pages, and then lets you pick a new starter from the same list. Care Mode and the refresh settings keep their
+values. The entry is disabled while there is no monster.
+
 ## Show the monster on the sleep screen
 Select **MyFriend.PET** under **Screen → Sleep screen → Wallpaper**. When the device sleeps, it shows the monster
 as it is at that moment (a still image, no buttons). Select any other wallpaper to go back to it.
