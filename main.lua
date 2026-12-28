@@ -223,6 +223,18 @@ function MyFriendPet:takePhoto()
     return View.photo(pet, catalog, careMode(), frame)
 end
 
+-- Returns a new monster image from the state already in memory, for the wake
+-- cycle: no catalog reload, no Game.check, no notice, no disk write (state is
+-- saved on suspend, flush and close). Loads once through prepare() only when
+-- the catalog or the pet is missing.
+function MyFriendPet:takeLightPhoto()
+    if not catalog or not pet then
+        if not self:prepare() then return end
+    end
+    Game.update(pet, os.time())
+    return View.photo(pet, catalog, careMode(), frame)
+end
+
 local function makeImage(bb)
     local screen = Device.screen
     return ImageWidget:new{
@@ -239,15 +251,16 @@ end
 -- it is swapped in place (closing the widget would reset screen_saver_mode).
 -- Otherwise only the RTC path (rtc == true) builds a fresh ScreenSaverWidget:
 -- the charging timer runs while the user may be reading, so it paints nothing.
+-- The image comes from takeLightPhoto(): memory only, nothing is written to disk.
 -- Returns true when a new image is on screen; raises on failure.
 local function redrawLockScreen(plugin, rtc)
-    -- Cheap check first: takePhoto() updates the game and writes to disk.
+    -- Cheap check first: skip building an image nobody will see.
     if not rtc and not photoOnScreen() then
         info("charging timer: our image is not on screen, nothing to refresh")
         return false
     end
     frame = frame + 1
-    local new = plugin:takePhoto()
+    local new = plugin:takeLightPhoto()
     if not new then error("no monster image") end
     local screen, container = photoOnScreen()
     local widget
