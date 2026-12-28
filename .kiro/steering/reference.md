@@ -1,7 +1,9 @@
 # Reference: KOReader patterns
 The plugin builds on KOReader's own APIs. These are the patterns it relies on. Rewrite ideas from other plugins; do not copy their code.
 ## Plugin menu and gesture
-It registers in the main menu with `sorting_hint = "tools"` through `self.ui.menu:registerToMainMenu(self)` and `addToMainMenu`. It also registers a `Dispatcher` action (`myfriendpet_abrir`) so the user can bind it to a gesture.
+It registers in the main menu with `sorting_hint = "tools"` through `self.ui.menu:registerToMainMenu(self)` and `addToMainMenu`. It also registers a `Dispatcher` action (`myfriendpet_open`, event `OpenMyFriendPet`) so the user can bind it to a gesture. Menu entries use `text_func` so translated text is read when the menu is drawn.
+## Translation
+English source text is the key. `mfp_i18n` parses `l10n/<lang>/koreader.po` (only pt_BR today) and `tr("English text")` returns the translation, or the source text when the entry or file is missing. The language comes from `G_reader_settings:readSetting("language")`, read on each lookup. The file reader, plugin directory and language are injected so the module runs under busted. `mfp_game` marks strings with `N_` and the shell translates them. Format placeholders are applied after translating. The idea comes from `randomimage.koplugin` (credited in `mfp_i18n.lua`); no code is copied.
 ## Page counting
 `onPageUpdate` compares the new page with the previous one. Only forward steps of 1 or 2 pages count, and at least 5 s must pass since the last counted page.
 ## Screensaver.setup

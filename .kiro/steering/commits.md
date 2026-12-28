@@ -2,9 +2,9 @@
 Kernel-style commits, kept short.
 ## Subject
 - Format: `module: imperative summary`, lowercase after the colon, no period.
-- Module is the file or area: `main`, `mfp_game`, `mfp_monsters`, `mfp_view`, `mfp_album`, `monstros`, `docs`, `steering`.
+- Module is the file or area: `main`, `mfp_game`, `mfp_i18n`, `mfp_format`, `mfp_monsters`, `mfp_view`, `mfp_album`, `monsters`, `l10n`, `spec`, `scripts`, `docs`, `steering`.
 - Up to 72 characters. Use imperative mood: "fix", "add", "drop", not "fixed" or "adds".
-- Write in English, even though the code and the README are in Portuguese.
+- Write in English.
 ## Body
 - Optional for trivial changes. Skip it when the subject says everything.
 - Otherwise leave a blank line, then explain why the change is needed and what was wrong before. The diff already shows what changed.
@@ -14,11 +14,12 @@ Kernel-style commits, kept short.
 - One logical change per commit. Do not mix a fix with a refactor or a formatting change.
 - Do not commit generated files, local paths, personal saves (`myfriendpet.lua`) or secrets.
 - Do not rewrite published history.
-- Adding or editing a monster is its own commit, scoped `monstros`.
+- Adding or editing a monster is its own commit, scoped `monsters`.
+- Adding or editing a translation is its own commit, scoped `l10n`.
 ## Example
 ```
 main: skip wake-up scheduling when the screensaver is not ours
-agendarDespertar() queued an RTC task even when another image was on
+scheduleWakeup() queued an RTC task even when another image was on
 screen, so the Kindle woke up for nothing and drained the battery.
-Check fotoNaTela() before addTask().
+Check imageOnScreen() before addTask().
 ```
