@@ -1,0 +1,378 @@
+{
+  "pbtResults": {
+    "1.5 Write the time, mood, care and reset tests": {
+      "status": "passed",
+      "lastRunTimestamp": 1798418874231
+    },
+    "3.2 Write the `mfp_wakeup` tests": {
+      "status": "passed",
+      "lastRunTimestamp": 1798418954636
+    },
+    "2.2 Write the `mfp_pages` tests": {
+      "status": "passed",
+      "lastRunTimestamp": 1798418960486
+    }
+  },
+  "executionHistory": {
+    "1.1 Add the test Catalog helper": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418713725
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418720659
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418746003
+      }
+    ],
+    "1.2 Write the `Game.check` and safety tests (written before the fix)": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418713900
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418751193
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418807039
+      }
+    ],
+    "1.3 Implement the fixes in `mfp_game.lua`": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418714049
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418808940
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418834802
+      }
+    ],
+    "1.4 Write the action-sequence property test": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418714169
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418839685
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418889883
+      }
+    ],
+    "1.5 Write the time, mood, care and reset tests": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418714285
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418841011
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418890447
+      }
+    ],
+    "2.1 Create `mfp_pages.lua`": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418714419
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418895064
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418928046
+      }
+    ],
+    "2.2 Write the `mfp_pages` tests": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418714540
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418933646
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419001689
+      }
+    ],
+    "3.1 Create `mfp_wakeup.lua`": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418714675
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418897024
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418927556
+      }
+    ],
+    "3.2 Write the `mfp_wakeup` tests": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418714795
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418935128
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419000923
+      }
+    ],
+    "4.1 Create `mfp_frame.lua`": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418714929
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418898263
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418927259
+      }
+    ],
+    "4.2 Write the `mfp_frame` tests": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418715042
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418936915
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419001344
+      }
+    ],
+    "5.1 Use `mfp_pages` in `main.lua`": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418715177
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419006613
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419050679
+      }
+    ],
+    "5.2 Use `mfp_wakeup` in `main.lua`": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418715304
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419055471
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419082850
+      }
+    ],
+    "5.3 Use `mfp_frame` and `Game.brokenLinks` in `mfp_monsters.lua`": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418715420
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419008760
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419051077
+      }
+    ],
+    "6.1 Add `.luacov` and ignore the output files": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418715543
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419087421
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419120918
+      }
+    ],
+    "6.2 Write the module boundary spec": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418715776
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419089357
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419121251
+      }
+    ],
+    "6.3 Update the steering files": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418715908
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419125846
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419232775
+      }
+    ],
+    "7. Checkpoint - verify the whole change": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418716075
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419234338
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419907430
+      }
+    ],
+    "8. Commit locally": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418716197
+      },
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419910509
+      }
+    ],
+    "1. Fix and test `mfp_game` (draw and check safety, brokenLinks)": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798418890580
+      }
+    ],
+    "3. Add the `mfp_wakeup` module": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419001109
+      }
+    ],
+    "4. Add the `mfp_frame` module": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419001495
+      }
+    ],
+    "2. Add the `mfp_pages` module": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419001835
+      }
+    ],
+    "5. Wire the shell modules (no behavior change)": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419083039
+      }
+    ],
+    "6. Set up luacov, source scan and steering": [
+      {
+        "executionId": "285cd48e-fde1-43f3-a31f-c3973f153c67",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798419232984
+      }
+    ]
+  }
+}

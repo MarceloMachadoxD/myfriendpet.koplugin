@@ -1,5 +1,22 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "4.2 Write the property test for the abandon threshold": {
+      "status": "passed",
+      "lastRunTimestamp": 1798416932360
+    },
+    "4.4 Write the property test for stats range": {
+      "status": "passed",
+      "lastRunTimestamp": 1798416932658
+    },
+    "4.3 Write the property test for the injected draw": {
+      "status": "passed",
+      "lastRunTimestamp": 1798416938875
+    },
+    "4.8 Write the property test for mode independence": {
+      "status": "passed",
+      "lastRunTimestamp": 1798416987858
+    }
+  },
   "executionHistory": {
     "1.1 Create the `.busted` file at the plugin root": [
       {
@@ -272,6 +289,102 @@
         "executionId": "9c87d753-830c-4969-a15b-946002aaddf5",
         "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
         "timestamp": 1798414604985
+      }
+    ],
+    "4.2 Write the property test for the abandon threshold": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416913753
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416947247
+      }
+    ],
+    "4.3 Write the property test for the injected draw": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416916374
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416947878
+      }
+    ],
+    "4.4 Write the property test for stats range": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416918423
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416948592
+      }
+    ],
+    "4.5 Write the property test for pages per treat": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416920171
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416949032
+      }
+    ],
+    "4.6 Write the property test for the sleeping monster": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416955807
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416996608
+      }
+    ],
+    "4.7 Write the property test for switching monsters": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416957836
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416997545
+      }
+    ],
+    "4.8 Write the property test for mode independence": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416959722
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416997881
+      }
+    ],
+    "4.9 Write the property test for the changed flag": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416962233
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416998879
       }
     ]
   }

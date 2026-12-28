@@ -46,28 +46,28 @@ Implementation is in Lua for KOReader. The plan first sets up busted, then chang
     - `sortear` without `azar` returns an id from the list
     - The helper prints the seed when a property fails
     - _Requirements: 1.1, 2.4, 3.9_
-  - [ ]* 4.2 Write the property test for the abandon threshold
+  - [x]* 4.2 Write the property test for the abandon threshold
     - **Property 1: Abandon threshold**
     - **Validates: Requirements 1.2, 1.3, 3.7**
-  - [ ]* 4.3 Write the property test for the injected draw
+  - [x]* 4.3 Write the property test for the injected draw
     - **Property 2: Draw uses only the injected source**
     - **Validates: Requirements 2.2, 2.5**
-  - [ ]* 4.4 Write the property test for stats range
+  - [x]* 4.4 Write the property test for stats range
     - **Property 3: Stats stay in range**
     - **Validates: Requirements 3.3**
-  - [ ]* 4.5 Write the property test for pages per treat
+  - [x]* 4.5 Write the property test for pages per treat
     - **Property 4: Pages per treat**
     - **Validates: Requirements 3.4**
-  - [ ]* 4.6 Write the property test for the sleeping monster
+  - [x]* 4.6 Write the property test for the sleeping monster
     - **Property 5: Sleeping monster ignores actions**
     - **Validates: Requirements 3.5**
-  - [ ]* 4.7 Write the property test for switching monsters
+  - [x]* 4.7 Write the property test for switching monsters
     - **Property 6: Switch keeps progress**
     - **Validates: Requirements 3.6**
-  - [ ]* 4.8 Write the property test for mode independence
+  - [x]* 4.8 Write the property test for mode independence
     - **Property 7: Evolution depends only on the active mode**
     - **Validates: Requirements 3.8**
-  - [ ]* 4.9 Write the property test for the changed flag
+  - [x]* 4.9 Write the property test for the changed flag
     - **Property 8: Changed flag matches state change**
     - **Validates: Requirements 6.2**
 

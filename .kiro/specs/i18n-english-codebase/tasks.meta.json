@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "3.3 Write property test for notices": {
+      "status": "passed",
+      "lastRunTimestamp": 1798416843224
+    }
+  },
   "executionHistory": {
     "1.1 Create `mfp_i18n.lua`": [
       {
@@ -317,6 +322,11 @@
         "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
         "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
         "timestamp": 1798416659240
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416760389
       }
     ],
     "1. Add the Translator module": [
@@ -399,6 +409,133 @@
         "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
         "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
         "timestamp": 1798416432309
+      }
+    ],
+    "13. Commit the work": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416760555
+      }
+    ],
+    "1.2 Write property test for the PO round trip": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416807401
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416863600
+      }
+    ],
+    "2.2 Write property test for the monster file round trip": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416809261
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416864290
+      }
+    ],
+    "3.3 Write property test for notices": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416810898
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416864939
+      }
+    ],
+    "7.3 Write the l10n consistency tests": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416813024
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416865560
+      }
+    ],
+    "1.3 Write property test for malformed lines": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416872007
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416902089
+      }
+    ],
+    "2.3 Write unit tests for the Monster_Parser errors": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416874299
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416902410
+      }
+    ],
+    "3.4 Write property test for action results": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416875770
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416903053
+      }
+    ],
+    "1.4 Write property test for the fallback": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416911423
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416946696
+      }
+    ],
+    "1.5 Write property test for language mapping": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416953594
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416999136
+      }
+    ],
+    "1.6 Write unit tests for the Translator": [
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798417003320
+      },
+      {
+        "executionId": "7ecff762-03b2-4bad-bd0f-f3c1cf389319",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798417025637
       }
     ]
   }

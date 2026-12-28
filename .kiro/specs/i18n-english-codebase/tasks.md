@@ -15,24 +15,24 @@ The plugin has never been released, so every rename is direct, with no migration
     - Wrap `readFile` and `parsePo` in `pcall`; cache an empty table and warn once on failure; `tr` never raises and returns non-strings as given
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 4.1, 4.2, 4.3, 4.4, 14.5, 14.6_
 
-  - [ ]* 1.2 Write property test for the PO round trip
+  - [x]* 1.2 Write property test for the PO round trip
     - Create `spec/mfp_i18n_spec.lua` with a test-only `.po` formatter in `spec/helpers/`
     - **Property 1: PO parse round trip**
     - **Validates: Requirements 3.1, 3.5**
 
-  - [ ]* 1.3 Write property test for malformed lines
+  - [x]* 1.3 Write property test for malformed lines
     - **Property 2: Malformed lines do not hide valid entries**
     - **Validates: Requirements 3.4**
 
-  - [ ]* 1.4 Write property test for the fallback
+  - [x]* 1.4 Write property test for the fallback
     - **Property 3: Translator falls back to the Source_String**
     - **Validates: Requirements 3.2, 3.3, 4.2**
 
-  - [ ]* 1.5 Write property test for language mapping
+  - [x]* 1.5 Write property test for language mapping
     - **Property 4: Brazilian Portuguese spellings select the pt_BR file**
     - **Validates: Requirements 4.1**
 
-  - [ ]* 1.6 Write unit tests for the Translator
+  - [x]* 1.6 Write unit tests for the Translator
     - Header entry skipped, `fuzzy` skipped, multi-line `msgstr`, language change between two `tr` calls, a raising reader logs one warning, value `../x` reads no file
     - _Requirements: 3.2, 3.4, 4.3, 4.4_
 
@@ -43,12 +43,12 @@ The plugin has never been released, so every rename is direct, with no migration
     - Raise English errors for unknown keys, unknown poses, invalid characters and frames larger than 64 by 64
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 1.1, 1.2, 1.3_
 
-  - [ ]* 2.2 Write property test for the monster file round trip
+  - [x]* 2.2 Write property test for the monster file round trip
     - Create `spec/mfp_format_spec.lua` with a test-only `.txt` printer in `spec/helpers/`
     - **Property 7: English monster file round trip**
     - **Validates: Requirements 7.1, 7.2**
 
-  - [ ]* 2.3 Write unit tests for the Monster_Parser errors
+  - [x]* 2.3 Write unit tests for the Monster_Parser errors
     - Oversize frame, unknown pose, unknown key and invalid character each raise an English error
     - _Requirements: 7.3_
 
@@ -66,11 +66,11 @@ The plugin has never been released, so every rename is direct, with no migration
     - Keep every game number unchanged; translate spec names and comments to English
     - _Requirements: 1.1, 1.2, 1.6, 1.7, 2.1, 2.5, 3.9, 5.1, 5.3, 5.5, 5.6, 6.1, 9.1, 9.2_
 
-  - [ ]* 3.3 Write property test for notices
+  - [x]* 3.3 Write property test for notices
     - **Property 5: Notices are data and describe themselves**
     - **Validates: Requirements 5.3**
 
-  - [ ]* 3.4 Write property test for action results
+  - [x]* 3.4 Write property test for action results
     - **Property 6: Actions return the agreed shape and rejected actions change nothing**
     - **Validates: Requirements 5.5, 5.6, 2.3**
 
@@ -118,7 +118,7 @@ The plugin has never been released, so every rename is direct, with no migration
     - Translate every Source_String; keep placeholders in the same order; same header comments
     - _Requirements: 10.2, 10.3, 3.8_
 
-  - [ ]* 7.3 Write the l10n consistency tests
+  - [x]* 7.3 Write the l10n consistency tests
     - Create `spec/l10n_spec.lua`: `tr`/`N_` literals in `*.lua` equal the `.pot` set; `.pot` and `pt_BR` have the same set; placeholders match through `I18n.placeholders`; no Source_String contains `(s)`; both files are UTF-8 with SPDX and copyright comments
     - _Requirements: 9.5, 9.6, 10.1, 10.2, 10.3, 3.9_
 
@@ -159,8 +159,8 @@ The plugin has never been released, so every rename is direct, with no migration
 - [x] 12. Final checkpoint - Ensure all tests pass
   - Run `busted` from the plugin root. Ensure all tests pass, ask the user if questions arise. The emulator checklist in `tech.md` (English and Portuguese runs) is manual and stays with the user.
 
-- [ ] 13. Commit the work
-  - [-] 13.1 Create local commits following `.kiro/steering/commits.md`
+- [x] 13. Commit the work
+  - [x] 13.1 Create local commits following `.kiro/steering/commits.md`
     - English subjects `module: imperative summary`, at most 72 characters, no period; one logical change per commit (for example `mfp_i18n`, `mfp_format`, `mfp_game`, `main` with the other Shell_Modules, `monsters`, `l10n`, `docs`, `scripts`, `steering`, `spec`)
     - Stage files by name; do not commit generated files, local paths or `myfriendpet.lua`
     - Do not run `git push`
