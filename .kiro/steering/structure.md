@@ -7,7 +7,10 @@ myfriendpet.koplugin/
   mfp_game.lua      pure game rules: hunger, sleep, evolution, capture, album
   mfp_i18n.lua      pure translator: parses .po text, tr(source)
   mfp_format.lua    pure parser for the monster .txt format
-  mfp_monsters.lua  loads monsters from .txt (character drawing) and .png (frame strip), builds families
+  mfp_pages.lua     pure page counting rule
+  mfp_wakeup.lua    pure wake-up scheduling decision
+  mfp_frame.lua     pure frame building, tone mapping and monster file choice
+  mfp_monsters.lua  loads monsters from .txt (character drawing) and .png (frame strip), builds families; Blitbuffer and PNG decoding only
   mfp_view.lua      full-screen monster widget
   mfp_album.lua     album widget (one family per row, shadows for undiscovered)
   monsters/         bundled monsters (all .txt drawings with their metadata) and _template.txt
@@ -20,10 +23,11 @@ myfriendpet.koplugin/
   .kiro/steering/   product.md, tech.md, structure.md, reference.md, comments.md, commits.md
 ```
 ## Pure modules versus shell modules
-- Pure (no KOReader requires, tested with busted): `mfp_game`, `mfp_i18n`, `mfp_format`.
+- Pure (no KOReader requires, tested with busted): `mfp_game`, `mfp_i18n`, `mfp_format`, `mfp_pages`, `mfp_wakeup`, `mfp_frame`.
 - Shell (touch KOReader, tested on emulator and device): `main`, `mfp_view`, `mfp_album`, `mfp_monsters`.
 - Keep decisions and rules in `mfp_game`. Keep widgets thin and make them call `mfp_game`.
-- `mfp_format` exists because `mfp_monsters` requires `Blitbuffer`. Keep parsing in `mfp_format`.
+- `mfp_format` exists because `mfp_monsters` requires `Blitbuffer`. Keep parsing in `mfp_format`. Frame logic (blocks, tones, file choice) lives in `mfp_frame`.
+- `main` calls `mfp_pages` and `mfp_wakeup` for its decisions and applies the result.
 - Shell modules translate with `tr`. `mfp_game` returns English source strings marked with `N_`.
 ## Naming
 - Code identifiers, comments, constants, log messages and error messages are in English. Match the surrounding names.
