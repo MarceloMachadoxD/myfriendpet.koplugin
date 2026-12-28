@@ -70,7 +70,7 @@ msgid "Care Mode (time and affection)"
 msgstr ""
 
 #: main.lua
-msgid "Show on sleep screen"
+msgid "MyFriend.PET"
 msgstr ""
 
 #: main.lua
