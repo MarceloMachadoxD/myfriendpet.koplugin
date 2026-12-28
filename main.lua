@@ -636,7 +636,8 @@ end
 
 function MyFriendPet:onFlushSettings() self:save(true) end
 function MyFriendPet:onSuspend()
-    self:save(true)
+    -- A failing save must not skip the scheduler refresh below.
+    guard("onSuspend save", function() self:save(true) end)
     guard("onSuspend", function()
         info("onSuspend")
         scheduler:refresh()
