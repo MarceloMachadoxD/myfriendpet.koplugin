@@ -94,7 +94,7 @@ Caracteres do desenho: `#` preto, `=` cinza escuro, `-` cinza claro, `o` branco,
 Um desenho pode ter até 64x64. Arquivos cujo nome começa com `_` são modelos e não são carregados como monstros.
 
 As poses são cabeçalhos entre colchetes, em inglês: `[normal]` (obrigatória), `[happy]` (feliz), `[sad]` (triste),
-`[sleeping]` (dormindo) e `[eating]` (comendo). Repita uma pose para animá-la. Uma linha em branco encerra um desenho.
+`[sleeping]` (dormindo) e `[eating]` (comendo). Repita uma pose para animá-la. Uma linha em branco encerra um desenho. Uma pose que você não desenhar mostra um ícone pequeno ao lado do monstro (veja `monsters/ovotuco.txt`, que desenha só `[normal]`).
 
 Chaves de metadados, no topo do arquivo (em inglês):
 

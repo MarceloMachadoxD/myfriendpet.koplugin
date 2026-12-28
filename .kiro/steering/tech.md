@@ -18,7 +18,7 @@
   - `mfp_pages_spec.lua`: the page counting rule (`mfp_pages`).
   - `mfp_wakeup_spec.lua`: the wake-up scheduling decision (`mfp_wakeup`).
   - `mfp_settings_spec.lua`, `mfp_cycle_spec.lua`, `mfp_scheduler_spec.lua`: interval and threshold rules, the wake cycle, and the scheduler with fake injected KOReader objects.
-  - `mfp_frame_spec.lua`: frame building, tone mapping and file choice (`mfp_frame`).
+  - `mfp_frame_spec.lua`: frame building, tone mapping, file choice and pose icons (`mfp_frame`).
   - `mfp_menu_patch_*_spec.lua`: Wallpaper list lookup, injection (one item, idempotent, other items untouched), unexpected structures, temporary `screensaver_type` restore. `mfp_wakeup_gate_spec.lua`: the wake-up gate follows the type. `removed_identifiers_spec.lua`: the old toggle is gone.
   - `pure_modules_spec.lua`: pure modules have no KOReader `require`, carry the header, the release script keeps the `mfp_*.lua` glob, new specs are ASCII.
   - `helpers/generator.lua`: the seeded generator. `helpers/catalog.lua`: test Catalog builder. `helpers/frame_painter.lua`: paints frame blocks back into rows.
@@ -37,6 +37,7 @@
   - Confirm that only one task is pending after several lock and unlock cycles.
 - Wallpaper entry on the emulator and a device: select MyFriend.PET in the Wallpaper list with RandomImage installed and again without it, lock the device and check that the monster shows. Select another wallpaper (including the RandomImage one) and check that it behaves as usual, that "Refresh while locked" is disabled, and that no wake-up is queued. Check that `screensaver_type` goes back to its previous value after each lock (log has no `MyFriend.PET:` warning).
 - Monster loading on the emulator: add a `.txt` monster whose `evolves_to` or `evolves_bad` names a missing id and confirm the log has one `MyFriend.PET:` warning per broken link, and that KOReader keeps running.
+- Pose icons on the emulator: open `ovotuco` (a `.txt` with only `[normal]`) or `tuquito` (a one-frame PNG), then feed, play, clean and sleep it. Confirm the eating, happy and sleeping icons show at the top right of the drawing, the sad icon shows when it is hungry or dirty, and that `tucano` (all poses drawn) shows no icon.
 - Save-on-action checks on the emulator: feed, play, clean and put the monster to sleep, then kill the emulator without closing the monster and confirm `myfriendpet.lua` has the new state. Repeat an action the game rejects (feeding a full monster, any action on a sleeping one) and confirm no flush happens. Make `config:flush()` fail (read-only settings file) and confirm KOReader keeps running and logs a warning.
 - Release: `scripts/release.ps1` builds the zip (runs `busted` unless `-SkipTests`). Check that it holds both READMEs, `monsters/` and `l10n/`.
 ## Coverage

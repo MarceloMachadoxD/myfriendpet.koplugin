@@ -13,7 +13,7 @@ myfriendpet.koplugin/
   mfp_cycle.lua     pure guarded wake cycle: state, battery, redraw, schedule, user check, suspend
   mfp_scheduler.lua RTC task, charging timer and auto-suspend hold; KOReader objects injected, no KOReader require
   mfp_menu_patch.lua pure Wallpaper menu injection and screensaver_type decisions
-  mfp_frame.lua     pure frame building, tone mapping and monster file choice
+  mfp_frame.lua     pure frame building, tone mapping, monster file choice and pose icons
   mfp_monsters.lua  loads monsters from .txt (character drawing) and .png (frame strip), builds families; Blitbuffer and PNG decoding only
   mfp_view.lua      full-screen monster widget
   mfp_album.lua     album widget (one family per row, shadows for undiscovered)
@@ -30,7 +30,7 @@ myfriendpet.koplugin/
 - Pure (no KOReader requires, tested with busted): `mfp_game`, `mfp_i18n`, `mfp_format`, `mfp_pages`, `mfp_wakeup`, `mfp_frame`, `mfp_menu_patch`, `mfp_settings`, `mfp_cycle`, `mfp_scheduler` (KOReader objects are injected).
 - Shell (touch KOReader, tested on emulator and device): `main`, `mfp_view`, `mfp_album`, `mfp_monsters`.
 - Keep decisions and rules in `mfp_game`. Keep widgets thin and make them call `mfp_game`.
-- `mfp_format` exists because `mfp_monsters` requires `Blitbuffer`. Keep parsing in `mfp_format`. Frame logic (blocks, tones, file choice) lives in `mfp_frame`.
+- `mfp_format` exists because `mfp_monsters` requires `Blitbuffer`. Keep parsing in `mfp_format`. Frame logic (blocks, tones, file choice, pose icons) lives in `mfp_frame`.
 - `main` calls `mfp_pages`, `mfp_wakeup`, `mfp_menu_patch`, `mfp_settings`, `mfp_scheduler` and `mfp_cycle` for its decisions and applies the result. It builds the scheduler once and owns the redraw step and the menu.
 - Shell modules translate with `tr`. `mfp_game` returns English source strings marked with `N_`.
 ## Naming

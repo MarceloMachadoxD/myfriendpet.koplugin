@@ -91,7 +91,7 @@ Drawing characters: `#` black, `=` dark gray, `-` light gray, `o` white, `.` (or
 A drawing can be up to 64x64. Files whose name starts with `_` are templates and are not loaded as monsters.
 
 Poses are headers in square brackets: `[normal]` (required), `[happy]`, `[sad]`, `[sleeping]` and `[eating]`.
-Repeat a pose to animate it. A blank line ends a drawing.
+Repeat a pose to animate it. A blank line ends a drawing. A pose you do not draw shows a small icon next to the monster (see `monsters/ovotuco.txt`, which draws only `[normal]`).
 
 Metadata keys, at the top of the file:
 
