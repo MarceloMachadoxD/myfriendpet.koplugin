@@ -134,7 +134,7 @@ Order of work: tests and fixes for `mfp_game` first, then the three new pure mod
   - Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 9.5, 10.5, 11.1, 11.2_
 
-- [-] 8. Commit locally
+- [x] 8. Commit locally
   - Make one commit per logical change, following `commits.md` (`module: imperative summary`, lowercase, up to 72 characters, English, body wrapped at 72 columns when needed). Stage files by name. Do not push. Do not commit `dist/` output, `luacov.*.out` or `myfriendpet.lua`.
   - Suggested order: `spec: add test catalog helper and game check tests`, `mfp_game: guard draw and capture against empty or unknown starters` (with `brokenLinks`), `spec: add game sequence and time tests`, `mfp_pages: extract page counting rule` (with its spec), `mfp_wakeup: extract wake-up scheduling decision` (with its spec), `mfp_frame: extract frame building and file choice` (with its spec), `main: use mfp_pages and mfp_wakeup`, `mfp_monsters: use mfp_frame and log broken links`, `spec: scan pure modules for koreader requires`, `scripts: add luacov config` (`.luacov`, `.gitignore`), `steering: document new pure modules and coverage`.
   - Run `git status` at the end to confirm a clean tree.
