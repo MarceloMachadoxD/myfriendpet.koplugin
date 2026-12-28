@@ -64,7 +64,9 @@ end
 
 -- Returns the id of a monster not yet discovered; with a complete album, one from another family.
 -- rand(n) returns an integer in 1..n (default math.random); tests inject a fixed source.
+-- Returns nil, without calling rand, when starters is empty.
 function Game.draw(s, starters, rand)
+    if #starters == 0 then return nil end
     rand = rand or math.random
     local new, others = {}, {}
     for _, id in ipairs(starters) do
@@ -216,10 +218,35 @@ function Game.check(s, catalog, care_mode, now, rand)
     end
 
     if current.evolves_to or not good then return end -- not the end of the line yet
-    local new = catalog.by_id[Game.draw(s, catalog.starters, rand)]
+    local picked = Game.draw(s, catalog.starters, rand)
+    local new = picked and catalog.by_id[picked]
+    if not new then return end -- no starters, or a starter missing from the Catalog
     Game.switch(s, new.id, now)
     s.notice = { kind = "captured", from = current.id, to = new.id }
     return true
+end
+
+-- Returns a list of English messages, one per id in evolves_to or evolves_bad that
+-- is missing from catalog.by_id, as "<monster>: <field> '<id>' not found".
+-- Sorted by monster id, then field (evolves_bad before evolves_to). Empty when all links resolve.
+function Game.brokenLinks(catalog)
+    local out = {}
+    for id, def in pairs(catalog.by_id) do
+        for _, field in ipairs({ "evolves_bad", "evolves_to" }) do
+            local target = def[field]
+            if target and not catalog.by_id[target] then
+                table.insert(out, { id = id, field = field,
+                    msg = string.format("%s: %s '%s' not found", id, field, target) })
+            end
+        end
+    end
+    table.sort(out, function(a, b)
+        if a.id ~= b.id then return a.id < b.id end
+        return a.field < b.field
+    end)
+    local msgs = {}
+    for i, e in ipairs(out) do msgs[i] = e.msg end
+    return msgs
 end
 
 return Game
