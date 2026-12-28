@@ -35,6 +35,27 @@
   - Set the battery threshold above the battery level and confirm no wake-up happens. Confirm that charging ignores the threshold.
   - Switch to another wallpaper and confirm the pending alarm is cancelled and "Refresh while locked" is disabled.
   - Confirm that only one task is pending after several lock and unlock cycles.
+  - Log lines of one RTC wake cycle, in the order they appear (each starts with `MyFriend.PET: `; the text in parentheses varies):
+    1. `onSuspend` (the user locks the device)
+    2. `refresh: supported=true selected=true interval=... -> schedule=true`
+    3. `scheduling the next wake-up in N s (charging=false)`
+    4. `RTC alarm callback fired, simulating a resume` (the alarm fired)
+    5. `onResume: scheduled wake-up`
+    6. `old sleep screen closed after N s, running the cycle` (N is 0 to 10)
+    7. `wake cycle started (suspend=true)`
+    8. `refresh: ... -> schedule=true` and `scheduling the next wake-up in N s (charging=false)` (the next alarm is set)
+    9. `wake cycle finished: shown=true rescheduled=true suspended=true`
+    10. About 5 s later, `suspending after the wake cycle`. The Kindle then sleeps and `onSuspend` appears again, starting the next round.
+  - What the last line means when the cycle stopped:
+    - Line 4 is last: the alarm fired but the simulated resume did not reach `onResume`. Look for `toggleSuspend failed`.
+    - Line 5 is last: the poll or the guard failed. Look for `onResume failed` or `runCycle failed`.
+    - Line 6 is last: `runCycle` raised. Look for `runCycle failed: ...`.
+    - Line 7 is last: a step raised outside the guards, or the log was cut by a crash.
+    - A `cycle: redraw failed: ...` line (shown as `MyFriend.PET: MyFriend.PET: cycle: ...`) means the image was not drawn. The cycle still schedules and suspends, so line 9 reads `shown=false`.
+    - Line 9 is last: the settle timer did not run or the device was suspended by another path.
+    - `not suspending: the user is using the device` instead of line 10: the screen saver was closed during the 5 s wait, or the wallpaper changed. This is correct behavior.
+    - `onResume: user wake-up, cancelling the pending alarm` instead of line 5: the user woke the device before the alarm. This is correct behavior.
+  - Charging timer path: `scheduling the next wake-up in N s (charging=true)`, then `charging timer fired`, `wake cycle started (suspend=false)`, and either `charging timer: our image is not on screen, nothing to refresh` or the redraw, then `wake cycle finished: ... suspended=false`. There is no `suspending` line.
 - Wallpaper entry on the emulator and a device: select MyFriend.PET in the Wallpaper list with RandomImage installed and again without it, lock the device and check that the monster shows. Select another wallpaper (including the RandomImage one) and check that it behaves as usual, that "Refresh while locked" is disabled, and that no wake-up is queued. Check that `screensaver_type` goes back to its previous value after each lock (log has no `MyFriend.PET:` warning).
 - Monster loading on the emulator: add a `.txt` monster whose `evolves_to` or `evolves_bad` names a missing id and confirm the log has one `MyFriend.PET:` warning per broken link, and that KOReader keeps running.
 - Pose icons on the emulator: open `ovotuco` (a `.txt` with only `[normal]`) or `tuquito` (a one-frame PNG), then feed, play, clean and sleep it. Confirm the eating, happy and sleeping icons show at the top right of the drawing, the sad icon shows when it is hungry or dirty, and that `tucano` (all poses drawn) shows no icon.
