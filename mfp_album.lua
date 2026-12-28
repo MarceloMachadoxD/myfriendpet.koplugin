@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
 -- Copyright (C) 2026 autores do MyFriend.PET
 
--- Álbum: uma família por linha; o que não foi descoberto aparece como sombra.
+-- Album: one family per row; undiscovered monsters appear as shadows.
 local Blitbuffer = require("ffi/blitbuffer")
 local ButtonTable = require("ui/widget/buttontable")
 local Device = require("device")
@@ -17,97 +17,98 @@ local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local Widget = require("ui/widget/widget")
+local tr = require("mfp_i18n").tr
 local Screen = Device.screen
 
-local Mini = Widget:extend{ quadro = nil, largura = 0, lado = 0, sombra = false }
+local Thumb = Widget:extend{ frame = nil, width = 0, side = 0, shadow = false }
 
-function Mini:getSize() return Geom:new{ w = self.largura, h = self.lado } end
+function Thumb:getSize() return Geom:new{ w = self.width, h = self.side } end
 
-function Mini:paintTo(bb, x, y)
-    local q = self.quadro
-    local e = math.max(1, math.floor(self.lado / math.max(q.w, q.h)))
-    local ox, oy = x + math.floor((self.largura - q.w * e) / 2), y + self.lado - q.h * e
-    for _, b in ipairs(q.blocos) do
-        bb:paintRect(ox + b.x * e, oy + b.y * e, b.w * e, e, self.sombra and Blitbuffer.COLOR_GRAY or b.cor)
+function Thumb:paintTo(bb, x, y)
+    local f = self.frame
+    local e = math.max(1, math.floor(self.side / math.max(f.w, f.h)))
+    local ox, oy = x + math.floor((self.width - f.w * e) / 2), y + self.side - f.h * e
+    for _, b in ipairs(f.blocks) do
+        bb:paintRect(ox + b.x * e, oy + b.y * e, b.w * e, e, self.shadow and Blitbuffer.COLOR_GRAY or b.color)
     end
 end
 
-local Album = InputContainer:extend{ catalogo = nil, pet = nil, pagina = 1, covers_fullscreen = true }
+local Album = InputContainer:extend{ catalog = nil, pet = nil, page = 1, covers_fullscreen = true }
 
 function Album:init()
     if Device:hasKeys() then self.key_events.Close = { { Device.input.group.Back } } end
-    self:montar()
+    self:build()
 end
 
-function Album:montar()
-    local largura, altura = Screen:getWidth(), Screen:getHeight()
-    self.dimen = Geom:new{ x = 0, y = 0, w = largura, h = altura }
-    local total, descobertos = #self.catalogo.ids, 0
-    for _, id in ipairs(self.catalogo.ids) do
-        if self.pet.album[id] then descobertos = descobertos + 1 end
+function Album:build()
+    local width, height = Screen:getWidth(), Screen:getHeight()
+    self.dimen = Geom:new{ x = 0, y = 0, w = width, h = height }
+    local total, discovered = #self.catalog.ids, 0
+    for _, id in ipairs(self.catalog.ids) do
+        if self.pet.album[id] then discovered = discovered + 1 end
     end
-    local titulo = TitleBar:new{
-        width = largura, with_bottom_line = true, show_parent = self,
-        title = string.format("Álbum  %d/%d", descobertos, total),
+    local title = TitleBar:new{
+        width = width, with_bottom_line = true, show_parent = self,
+        title = string.format(tr("Album  %d/%d"), discovered, total),
         close_callback = function() self:onClose() end,
     }
 
-    local fonte = Font:getFace("cfont", 13)
-    local alt_texto = TextWidget:new{ text = "Ág", face = fonte }:getSize().h
-    local lado = 16 * math.max(2, math.floor(math.min(largura / 4 * 0.7, altura / 9) / 16))
-    local alt_linha = lado + alt_texto + Size.padding.large
-    local alt_botoes = Screen:scaleBySize(50)
-    local por_pagina = math.max(1, math.floor((altura - titulo:getSize().h - alt_botoes) / alt_linha))
-    local familias = self.catalogo.familias
-    local paginas = math.max(1, math.ceil(#familias / por_pagina))
-    self.pagina = math.min(self.pagina, paginas)
+    local font = Font:getFace("cfont", 13)
+    local text_height = TextWidget:new{ text = "Ag", face = font }:getSize().h
+    local side = 16 * math.max(2, math.floor(math.min(width / 4 * 0.7, height / 9) / 16))
+    local row_height = side + text_height + Size.padding.large
+    local buttons_height = Screen:scaleBySize(50)
+    local per_page = math.max(1, math.floor((height - title:getSize().h - buttons_height) / row_height))
+    local families = self.catalog.families
+    local pages = math.max(1, math.ceil(#families / per_page))
+    self.page = math.min(self.page, pages)
 
-    local corpo = VerticalGroup:new{ align = "left", titulo }
-    for i = (self.pagina - 1) * por_pagina + 1, math.min(#familias, self.pagina * por_pagina) do
-        local familia = familias[i]
-        local largura_celula = math.floor(largura / math.max(4, #familia))
-        local linha = HorizontalGroup:new{ align = "top" }
-        for _, id in ipairs(familia) do
-            local m = self.catalogo.por_id[id]
-            local visto = self.pet.album[id]
-            local nome = visto and m.nome or "???"
-            if id == self.pet.monstro then nome = "• " .. nome end
-            local texto = TextWidget:new{ text = nome, face = fonte, bold = id == self.pet.monstro,
-                max_width = largura_celula - Size.padding.small }
-            local celula = VerticalGroup:new{
+    local body = VerticalGroup:new{ align = "left", title }
+    for i = (self.page - 1) * per_page + 1, math.min(#families, self.page * per_page) do
+        local family = families[i]
+        local cell_width = math.floor(width / math.max(4, #family))
+        local row = HorizontalGroup:new{ align = "top" }
+        for _, id in ipairs(family) do
+            local m = self.catalog.by_id[id]
+            local seen = self.pet.album[id]
+            local name = seen and m.name or "???"
+            if id == self.pet.monster then name = "• " .. name end
+            local label = TextWidget:new{ text = name, face = font, bold = id == self.pet.monster,
+                max_width = cell_width - Size.padding.small }
+            local cell = VerticalGroup:new{
                 align = "center",
-                Mini:new{ quadro = m.poses.normal[1], largura = largura_celula, lado = lado, sombra = not visto },
-                texto,
+                Thumb:new{ frame = m.poses.normal[1], width = cell_width, side = side, shadow = not seen },
+                label,
             }
-            table.insert(linha, celula)
+            table.insert(row, cell)
         end
-        table.insert(corpo, VerticalSpan:new{ width = Size.padding.large })
-        table.insert(corpo, linha)
+        table.insert(body, VerticalSpan:new{ width = Size.padding.large })
+        table.insert(body, row)
     end
 
-    local tela = FrameContainer:new{
-        width = largura, height = altura, background = Blitbuffer.COLOR_WHITE,
-        bordersize = 0, padding = 0, corpo,
+    local screen = FrameContainer:new{
+        width = width, height = height, background = Blitbuffer.COLOR_WHITE,
+        bordersize = 0, padding = 0, body,
     }
-    if paginas > 1 then
-        local usado = corpo:getSize().h
-        table.insert(corpo, VerticalSpan:new{ width = math.max(0, altura - usado - alt_botoes) })
-        table.insert(corpo, ButtonTable:new{
-            width = largura, show_parent = self,
+    if pages > 1 then
+        local used = body:getSize().h
+        table.insert(body, VerticalSpan:new{ width = math.max(0, height - used - buttons_height) })
+        table.insert(body, ButtonTable:new{
+            width = width, show_parent = self,
             buttons = { {
-                { text = "Anterior", enabled = self.pagina > 1, callback = function() self:virar(-1) end },
-                { text = self.pagina .. "/" .. paginas, callback = function() end },
-                { text = "Próxima", enabled = self.pagina < paginas, callback = function() self:virar(1) end },
+                { text = tr("Previous"), enabled = self.page > 1, callback = function() self:flip(-1) end },
+                { text = self.page .. "/" .. pages, callback = function() end },
+                { text = tr("Next"), enabled = self.page < pages, callback = function() self:flip(1) end },
             } },
         })
-        corpo:resetLayout()
+        body:resetLayout()
     end
-    self[1] = tela
+    self[1] = screen
 end
 
-function Album:virar(passo)
-    self.pagina = self.pagina + passo
-    self:montar()
+function Album:flip(step)
+    self.page = self.page + step
+    self:build()
     UIManager:setDirty(self, "ui")
 end
 

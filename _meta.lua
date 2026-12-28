@@ -3,5 +3,6 @@
 
 return {
     fullname = "MyFriend.PET",
-    description = "Um monstrinho em pixel art que se alimenta das páginas que você lê.",
+    version = "0.1.0",
+    description = "A pixel-art monster that grows with the pages you read.",
 }
