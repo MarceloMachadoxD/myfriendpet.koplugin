@@ -264,11 +264,19 @@ local function redrawLockScreen(plugin, rtc)
     elseif rtc then
         local ScreenSaverWidget = require("ui/widget/screensaverwidget")
         local Blitbuffer = require("ffi/blitbuffer")
-        widget = ScreenSaverWidget:new{
-            widget = makeImage(new),
-            background = Blitbuffer.COLOR_WHITE,
-            covers_fullscreen = true,
-        }
+        -- Nothing owns `new` until the widget exists: free it if the build raises.
+        local built, result = pcall(function()
+            return ScreenSaverWidget:new{
+                widget = makeImage(new),
+                background = Blitbuffer.COLOR_WHITE,
+                covers_fullscreen = true,
+            }
+        end)
+        if not built then
+            pcall(new.free, new)
+            error(result, 0)
+        end
+        widget = result
         widget.modal = true
         widget.dithered = true
         Device.screen_saver_mode = true
