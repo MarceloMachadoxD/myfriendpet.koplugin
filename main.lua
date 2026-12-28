@@ -16,6 +16,7 @@ local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
 local Game = require("mfp_game")
 local I18n = require("mfp_i18n")
+local MenuPatch = require("mfp_menu_patch")
 local Monsters = require("mfp_monsters")
 local Pages = require("mfp_pages")
 local Wakeup = require("mfp_wakeup")
@@ -25,7 +26,6 @@ local View = require("mfp_view")
 local tr = I18n.tr
 
 local USER_FOLDER = DataStorage:getDataDir() .. "/myfriendpet"
-local KEY_SLEEP_SCREEN = "myfriendpet_sleep_screen"
 local KEY_INTERVAL = "myfriendpet_interval" -- minutes; 0 = off
 local KEY_CARE_MODE = "myfriendpet_care_mode"
 
@@ -56,7 +56,7 @@ local function scheduleWakeUp()
     local ok, battery = pcall(function() return Device:getPowerDevice():getCapacity() end)
     if not Wakeup.shouldSchedule{
         image_on_screen = photoOnScreen() ~= nil,
-        option_on = G_reader_settings:isTrue(KEY_SLEEP_SCREEN),
+        option_on = MenuPatch.isSelected(G_reader_settings:readSetting("screensaver_type")),
         interval = interval(),
         battery = ok and battery or nil,
         pending = pending,
@@ -77,16 +77,67 @@ local MyFriendPet = WidgetContainer:extend{
     is_doc_only = false,
 }
 
+-- Radio item for KOReader's Screen > Sleep screen > Wallpaper list.
+local function wallpaperItem()
+    return {
+        text_func = function() return tr("MyFriend.PET") end,
+        radio = true,
+        [MenuPatch.MARK] = true,
+        checked_func = function()
+            return MenuPatch.isSelected(G_reader_settings:readSetting("screensaver_type"))
+        end,
+        callback = function()
+            G_reader_settings:saveSetting("screensaver_type", MenuPatch.TYPE)
+            local ok, err = pcall(function() G_reader_settings:flush() end)
+            if not ok then logger.warn("MyFriend.PET: failed to save the wallpaper choice", err) end
+        end,
+    }
+end
+
+-- Adds our item to the Wallpaper list when KOReader loads screensaver_menu.lua.
+-- dofile is wrapped once and restored right after that file loads. The loaded
+-- menu table is always returned, patched or not.
+local dofilePatched = false
+local function patchWallpaperMenu()
+    if dofilePatched then return end
+    dofilePatched = true
+    local originalDofile = dofile
+    local function patched(path, ...)
+        local results = table.pack(originalDofile(path, ...))
+        if type(path) == "string" and path:match("screensaver_menu%.lua$") then
+            if dofile == patched then dofile = originalDofile end
+            local ok, status = pcall(MenuPatch.inject, results[1], wallpaperItem())
+            if not ok then
+                logger.warn("MyFriend.PET: wallpaper menu patch failed", status)
+            elseif status == "not_found" then
+                logger.warn("MyFriend.PET: wallpaper menu patch failed: Wallpaper list not found")
+            end
+        end
+        return (unpack or table.unpack)(results, 1, results.n)
+    end
+    dofile = patched
+end
+
 -- Replaces what the sleep screen would show with the monster "photo".
 -- If anything fails, the normal sleep screen stays.
 local function installSleepScreen(plugin)
     if Screensaver.myfriendpet then return end
     Screensaver.myfriendpet = true
     local original = Screensaver.setup
-    Screensaver.setup = function(screen, ...)
+    Screensaver.setup = function(screen, event, ...)
         photo = nil
-        original(screen, ...)
-        if not screen.ui or not G_reader_settings:isTrue(KEY_SLEEP_SCREEN) then return end
+        local has = function(key) return G_reader_settings:has(key) end
+        local read = function(key) return G_reader_settings:readSetting(key) end
+        local key = MenuPatch.typeKey(has, event)
+        if not MenuPatch.isSelected(MenuPatch.effectiveType(has, read, event)) then
+            return original(screen, event, ...)
+        end
+        -- KOReader does not know our type, so the original setup runs with a
+        -- harmless one and the previous value is restored right after.
+        local called, err = MenuPatch.callWithType(G_reader_settings, key,
+            MenuPatch.HARMLESS_TYPE, original, screen, event, ...)
+        if not called then logger.warn("MyFriend.PET: original sleep screen setup failed", err) end
+        if not screen.ui then return end
         local ok, new = pcall(plugin.takePhoto, plugin)
         if ok and new then
             if screen.image then screen.image:free() end
@@ -167,6 +218,7 @@ function MyFriendPet:init()
         warn = function(message) logger.warn("MyFriend.PET:", message) end,
     }
     installSleepScreen(self)
+    patchWallpaperMenu()
     lfs.mkdir(USER_FOLDER)
     Dispatcher:registerAction("myfriendpet_open",
         { category = "none", event = "OpenMyFriendPet", title = "MyFriend.PET", general = true })
@@ -311,15 +363,10 @@ function MyFriendPet:addToMainMenu(menu_items)
               checked_func = careMode,
               callback = function() self:toggleCareMode() end },
             {
-                text_func = function() return tr("Show on sleep screen") end,
-                enabled_func = function() return Device:supportsScreensaver() end,
-                checked_func = function() return G_reader_settings:isTrue(KEY_SLEEP_SCREEN) end,
-                callback = function() G_reader_settings:flipNilOrFalse(KEY_SLEEP_SCREEN) end,
-            },
-            {
                 text_func = function() return tr("Refresh while locked") end,
                 enabled_func = function()
-                    return Device.wakeup_mgr ~= nil and G_reader_settings:isTrue(KEY_SLEEP_SCREEN)
+                    return Device.wakeup_mgr ~= nil
+                        and MenuPatch.isSelected(G_reader_settings:readSetting("screensaver_type"))
                 end,
                 sub_item_table = self:intervalItems(),
             },

@@ -9,7 +9,7 @@ Wakeup.MIN_BATTERY = 20
 -- Returns true when a wake-up task should be queued, false otherwise.
 -- args = {
 --   image_on_screen = boolean,    -- the plugin image is what is on screen
---   option_on       = boolean,    -- the sleep-screen option is on
+--   option_on       = boolean,    -- true when screensaver_type == "myfriendpet"
 --   interval        = number,     -- seconds; 0 or less means off
 --   battery         = number|nil, -- percent; nil means unknown, which does not schedule
 --   pending         = boolean,    -- a task of this plugin is already queued
