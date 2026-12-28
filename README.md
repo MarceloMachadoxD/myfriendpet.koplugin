@@ -128,7 +128,7 @@ Drawing characters: `#` black, `=` dark gray, `-` light gray, `o` white, `.` (or
 A drawing can be up to 64x64. Files whose name starts with `_` are templates and are not loaded as monsters.
 
 Poses are headers in square brackets: `[normal]` (required), `[happy]`, `[sad]`, `[sleeping]` and `[eating]`.
-Repeat a pose to animate it. A blank line ends a drawing. See `monsters/ovotuco.txt`, which draws only `[normal]`.
+Repeat a pose to animate it. A blank line ends a drawing. See `monsters/tucovo.txt`, which draws only `[normal]`.
 
 An unknown key, an unknown pose, an invalid character or a frame larger than 64x64 makes the monster
 fail to load. The error is logged and listed under "Monsters with errors:", and the plugin keeps running.

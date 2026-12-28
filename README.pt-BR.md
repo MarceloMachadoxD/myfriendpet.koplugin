@@ -132,7 +132,7 @@ Um desenho pode ter até 64x64. Arquivos cujo nome começa com `_` são modelos 
 
 As poses são cabeçalhos entre colchetes, em inglês: `[normal]` (obrigatória), `[happy]` (feliz), `[sad]` (triste),
 `[sleeping]` (dormindo) e `[eating]` (comendo). Repita uma pose para animá-la. Uma linha em branco encerra um
-desenho. Veja `monsters/ovotuco.txt`, que desenha só `[normal]`.
+desenho. Veja `monsters/tucovo.txt`, que desenha só `[normal]`.
 
 Uma chave desconhecida, uma pose desconhecida, um caractere inválido ou um quadro maior que 64x64 faz o
 monstrinho não carregar. O erro vai para o log e aparece em "Monstrinhos com erro:", e o plugin continua funcionando.
