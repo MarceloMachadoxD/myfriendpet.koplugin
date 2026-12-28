@@ -1,0 +1,327 @@
+{
+  "pbtResults": {
+    "1.2 Write property test for Property 1 in `spec/mfp_game_start_spec.lua`": {
+      "status": "passed",
+      "lastRunTimestamp": 1798469358060
+    },
+    "1.3 Write property test for Property 2 in `spec/mfp_game_start_spec.lua`": {
+      "status": "passed",
+      "lastRunTimestamp": 1798469394301
+    },
+    "1.4 Write property test for Property 3 in `spec/mfp_game_start_spec.lua`": {
+      "status": "passed",
+      "lastRunTimestamp": 1798469524060
+    }
+  },
+  "executionHistory": {
+    "1.1 Implement `Game.start(starters, id, now)` and `Game.hasSave(saved)` in `mfp_game.lua`": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466989040
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466999230
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467058127
+      }
+    ],
+    "2. Checkpoint: pure rules": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466989842
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467100843
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467274513
+      }
+    ],
+    "3. Create the Starter_Screen module": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466989958
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467001410
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467058391
+      }
+    ],
+    "4.1 Remove automatic creation from `prepare()`": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466990062
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467067053
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467096801
+      }
+    ],
+    "4.2 Add `chooseStarter(after)` and use it in `open()` and `openAlbum()`": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466990173
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467103916
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467274225
+      }
+    ],
+    "4.3 Add `newGame()` and the \"New game\" menu entry": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466990273
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467280047
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467423797
+      }
+    ],
+    "4.4 Stop wake-up scheduling without a monster": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466990374
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467429394
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467462930
+      }
+    ],
+    "5.1 Add the new source strings to `l10n/templates/koreader.pot`": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466990488
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467431667
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467463562
+      }
+    ],
+    "5.2 Add pt_BR translations to `l10n/pt_BR/koreader.po` with matching placeholders": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466990587
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467434733
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467464313
+      }
+    ],
+    "5.3 Add `mfp_starter.lua` to `SOURCES` in `spec/l10n_spec.lua`": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466990710
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467436447
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467464912
+      }
+    ],
+    "7.1 Describe the Starter_Screen and \"New game\" (with the album warning) in `README.md` and `README.pt-BR.md`": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466990822
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467472894
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467601021
+      }
+    ],
+    "7.2 Update steering files": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466990934
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467474672
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467601254
+      }
+    ],
+    "8. Final checkpoint": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798466991035
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467605171
+      },
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467703171
+      }
+    ],
+    "1. Add the pure rules to mfp_game": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467058238
+      }
+    ],
+    "4. Rewire main.lua": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467463054
+      }
+    ],
+    "5. Translations": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467465060
+      }
+    ],
+    "7. Documentation": [
+      {
+        "executionId": "fd0ce71f-f6e8-4d3e-a5ea-fff67328c959",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798467601354
+      }
+    ],
+    "1.2 Write property test for Property 1 in `spec/mfp_game_start_spec.lua`": [
+      {
+        "executionId": "292c14d8-c668-4c6c-a7e1-61d62f0a70be",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798468014993
+      },
+      {
+        "executionId": "292c14d8-c668-4c6c-a7e1-61d62f0a70be",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798469367896
+      }
+    ],
+    "6. Write a text-scan example test in `spec/starter_creation_spec.lua`": [
+      {
+        "executionId": "292c14d8-c668-4c6c-a7e1-61d62f0a70be",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798468016579
+      },
+      {
+        "executionId": "292c14d8-c668-4c6c-a7e1-61d62f0a70be",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798469368457
+      }
+    ],
+    "1.3 Write property test for Property 2 in `spec/mfp_game_start_spec.lua`": [
+      {
+        "executionId": "292c14d8-c668-4c6c-a7e1-61d62f0a70be",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798469373684
+      },
+      {
+        "executionId": "292c14d8-c668-4c6c-a7e1-61d62f0a70be",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798469403099
+      }
+    ],
+    "1.4 Write property test for Property 3 in `spec/mfp_game_start_spec.lua`": [
+      {
+        "executionId": "292c14d8-c668-4c6c-a7e1-61d62f0a70be",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798469407877
+      },
+      {
+        "executionId": "292c14d8-c668-4c6c-a7e1-61d62f0a70be",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798469531952
+      }
+    ],
+    "1.5 Write example test for an empty Starter list in `spec/mfp_game_start_spec.lua`": [
+      {
+        "executionId": "292c14d8-c668-4c6c-a7e1-61d62f0a70be",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798469536264
+      },
+      {
+        "executionId": "292c14d8-c668-4c6c-a7e1-61d62f0a70be",
+        "chatSessionId": "sess_f77897bd-fbf0-42e8-95ba-68afd6a91953",
+        "timestamp": 1798469571609
+      }
+    ]
+  }
+}
