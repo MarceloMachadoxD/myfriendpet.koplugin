@@ -205,3 +205,24 @@ describe("Frame.pickFiles", function()
         end)
     end)
 end)
+
+describe("Frame.poseIcon", function()
+    it("gives an icon only for a pose without frames", function()
+        assert.equals(Frame.ICONS.sleeping, Frame.poseIcon({ normal = { {} } }, "sleeping"))
+        assert.equals(Frame.ICONS.sad, Frame.poseIcon({}, "sad"))
+        assert.is_nil(Frame.poseIcon({ sad = { {} } }, "sad"))
+        assert.equals(Frame.ICONS.happy, Frame.poseIcon({ sad = {} }, "happy"))
+    end)
+
+    it("never gives an icon for normal", function()
+        assert.is_nil(Frame.poseIcon({}, "normal"))
+    end)
+
+    it("has a drawable icon, at most 8x8, for every pose", function()
+        for _, pose in ipairs({ "happy", "sad", "sleeping", "eating" }) do
+            local frame = Frame.buildFrame(Frame.ICONS[pose], COLORS)
+            assert.is_true(#frame.blocks > 0, pose)
+            assert.is_true(frame.w <= 8 and frame.h <= 8, pose)
+        end
+    end)
+end)

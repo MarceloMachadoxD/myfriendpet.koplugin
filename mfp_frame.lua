@@ -52,6 +52,22 @@ function Frame.toneChar(r, g, b, alpha)
     return Frame.TONES[#Frame.TONES]
 end
 
+-- Small icons drawn next to the monster when its sprite has no frames for the
+-- current pose. A monster with a single drawing still shows its state this way.
+-- Same characters as a drawing; the shapes stay under 8x8.
+Frame.ICONS = {
+    sleeping = { "#######.", ".....#..", "....#...", "...#....", "..#.....", ".#......", "#######." },
+    sad = { "...#....", "..#o#...", ".#ooo#..", ".#ooo#..", "..###..." },
+    happy = { ".##..##.", "#==##==#", "#======#", "#======#", ".#====#.", "..#==#..", "...##..." },
+    eating = { ".##.....", ".##..##.", ".....##." },
+}
+-- Returns the icon rows for pose, or nil. An icon shows only when the monster
+-- has no frames for that pose (poses maps pose name to a list of frames).
+-- "normal" never has an icon.
+function Frame.poseIcon(poses, pose)
+    if poses[pose] and #poses[pose] > 0 then return nil end
+    return Frame.ICONS[pose]
+end
 -- Returns true when the PNG must be read: the .txt gave no poses and a PNG
 -- exists. poses is the table read from the .txt (empty when there is no .txt).
 function Frame.needsPng(poses, files)
