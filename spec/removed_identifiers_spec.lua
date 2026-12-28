@@ -45,7 +45,41 @@ local REMOVED = {
     "myfriendpet_sleep_screen",
     "KEY_SLEEP_SCREEN",
     "Show on sleep screen",
+    -- Old wake-up code names and menu texts, replaced by the wake-cycle design.
+    "scheduleWakeUp",
+    "cancelWakeUp",
+    "afterFire",
+    "MIN_BATTERY",
+    "KEY_INTERVAL",
+    "Every hour",
+    "Every 2 hours",
+    "Every 4 hours",
 }
+
+-- True when needle appears in line and is not part of a longer identifier
+-- (DEFAULT_MIN_BATTERY must not match MIN_BATTERY).
+local function wholeWord(line, needle)
+    local from = 1
+    while true do
+        local s, e = line:find(needle, from, true)
+        if not s then return false end
+        local before = line:sub(s - 1, s - 1)
+        local after = line:sub(e + 1, e + 1)
+        if not before:find("[%w_]") and not after:find("[%w_]") then
+            return true
+        end
+        from = e + 1
+    end
+end
+
+-- The wakeup spec asserts that these old names are gone, so it must name them.
+local ALLOWED = {
+    ["spec/mfp_wakeup_spec.lua"] = { afterFire = true, MIN_BATTERY = true },
+}
+
+local function allowed(path, needle)
+    return ALLOWED[path] ~= nil and ALLOWED[path][needle] == true
+end
 
 local function readLines(path)
     local f = assert(io.open(path, "rb"))
@@ -66,7 +100,7 @@ describe("removed identifiers scan", function()
             if path ~= SELF then
                 for n, line in ipairs(readLines(path)) do
                     for _, needle in ipairs(REMOVED) do
-                        if line:find(needle, 1, true) then
+                        if wholeWord(line, needle) and not allowed(path, needle) then
                             hits[#hits + 1] = string.format("%s:%d: %s", path, n, needle)
                         end
                     end
