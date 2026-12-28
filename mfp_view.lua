@@ -22,6 +22,7 @@ local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local Widget = require("ui/widget/widget")
+local Frame = require("mfp_frame")
 local Game = require("mfp_game")
 local Monsters = require("mfp_monsters")
 local tr = require("mfp_i18n").tr
@@ -37,7 +38,7 @@ local NOTE = Monsters.buildFrame({
     "############", "##oooooooo##", "#o#oooooo#o#", "#oo#oooo#oo#",
     "#ooo####ooo#", "#oooooooooo#", "#oooooooooo#", "############" })
 
-local Sprite = Widget:extend{ frames = nil, index = 1, scale = 1, cols = 16, rows = 16, dirty = false }
+local Sprite = Widget:extend{ frames = nil, icon = nil, index = 1, scale = 1, cols = 16, rows = 16, dirty = false }
 
 function Sprite:getSize()
     return Geom:new{ w = self.width, h = self.rows * self.scale }
@@ -52,6 +53,14 @@ function Sprite:paintTo(bb, x, y)
     local oy = y + height - frame.h * sc
     for _, b in ipairs(frame.blocks) do
         bb:paintRect(ox + b.x * sc, oy + b.y * sc, b.w * sc, sc, b.color)
+    end
+    if self.icon then
+        -- Top right corner of the drawing, same pixel size as the dirt below.
+        local p = math.max(1, math.floor(self.cols * sc / 32))
+        local sx = math.min(ox + frame.w * sc, x + self.width - self.icon.w * p)
+        for _, b in ipairs(self.icon.blocks) do
+            bb:paintRect(sx + b.x * p, oy + b.y * p, b.w * p, p, b.color)
+        end
     end
     if self.dirty then
         local p = math.max(1, math.floor(self.cols * sc / 32))
@@ -114,9 +123,11 @@ function View:build()
     local mood, phrase = Game.mood(s)
     local pose = self.temp_pose or mood
     local frames = m.poses[pose] or (pose == "eating" and m.poses.happy) or m.poses.normal
+    local icon_rows = Frame.poseIcon(m.poses, pose)
     phrase = tr(phrase)
 
     if departed then
+        icon_rows = nil
         frames, phrase = { NOTE }, string.format(tr("%s left and left a note."), m.name)
     end
 
@@ -232,7 +243,8 @@ function View:build()
     -- The monster takes the remaining space, always at an integer scale.
     local free = height - title_bar:getSize().h - body:getSize().h - 3 * Size.padding.large
     local scale = math.max(1, math.floor(math.min(free / m.h, width * 0.7 / m.w)))
-    self.sprite = Sprite:new{ width = width, frames = frames, index = self.index,
+    self.sprite = Sprite:new{ width = width, frames = frames,
+        icon = icon_rows and Monsters.buildFrame(icon_rows), index = self.index,
         scale = scale, cols = m.w, rows = m.h, dirty = not departed and s.hygiene < 40 }
     local spare = math.max(0, free - m.h * scale)
 
