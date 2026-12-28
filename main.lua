@@ -17,19 +17,17 @@ local logger = require("logger")
 local Game = require("mfp_game")
 local I18n = require("mfp_i18n")
 local Monsters = require("mfp_monsters")
+local Pages = require("mfp_pages")
+local Wakeup = require("mfp_wakeup")
 local Album = require("mfp_album")
 local View = require("mfp_view")
 
 local tr = I18n.tr
 
--- Flipping pages faster than this does not count (prevents farming treats).
-local MIN_SECONDS_PER_PAGE = 5
-
 local USER_FOLDER = DataStorage:getDataDir() .. "/myfriendpet"
 local KEY_SLEEP_SCREEN = "myfriendpet_sleep_screen"
 local KEY_INTERVAL = "myfriendpet_interval" -- minutes; 0 = off
 local KEY_CARE_MODE = "myfriendpet_care_mode"
-local MIN_BATTERY = 20 -- below this (%) the device is not woken up
 
 -- Shared between the file manager and the reader.
 local config, pet, catalog
@@ -40,6 +38,7 @@ local function careMode() return G_reader_settings:isTrue(KEY_CARE_MODE) end
 local photo      -- monster image sent to the sleep screen
 local wakeUp     -- function called by the device alarm
 local frame = 1
+local pending = false -- a wake-up task of this plugin is queued
 
 local function interval() return (G_reader_settings:readSetting(KEY_INTERVAL) or 0) * 60 end
 
@@ -52,14 +51,25 @@ local function photoOnScreen()
 end
 
 local function scheduleWakeUp()
-    if not wakeUp or not Device.wakeup_mgr or interval() <= 0 or not photoOnScreen() then return end
-    if Device:getPowerDevice():getCapacity() < MIN_BATTERY then return end
+    if not wakeUp then return end
+    -- An unknown battery level (the call fails) counts as "do not schedule".
+    local ok, battery = pcall(function() return Device:getPowerDevice():getCapacity() end)
+    if not Wakeup.shouldSchedule{
+        image_on_screen = photoOnScreen() ~= nil,
+        option_on = G_reader_settings:isTrue(KEY_SLEEP_SCREEN),
+        interval = interval(),
+        battery = ok and battery or nil,
+        pending = pending,
+        manager = Device.wakeup_mgr ~= nil,
+    } then return end
     Device.wakeup_mgr:addTask(interval(), wakeUp)
+    pending = true
     logger.info("MyFriend.PET: next wake-up in", interval(), "s")
 end
 
 local function cancelWakeUp()
     if wakeUp and Device.wakeup_mgr then Device.wakeup_mgr:removeTasks(nil, wakeUp) end
+    pending = false
 end
 
 local MyFriendPet = WidgetContainer:extend{
@@ -90,6 +100,8 @@ local function installSleepScreen(plugin)
 
     -- The device woke up by itself: redraw, schedule the next one and sleep again.
     wakeUp = function()
+        -- The firing task is gone (or about to be removed by KOReader): not pending.
+        pending = Wakeup.afterFire().pending
         local screen, container, old = photoOnScreen()
         if not screen then return end
         frame = frame + 1
@@ -328,12 +340,9 @@ end
 function MyFriendPet:onPageUpdate(page)
     local previous = self.previous_page
     self.previous_page = page
-    if not previous or not page then return end
-    local step = page - previous
-    if step < 1 or step > 2 then return end -- going back or skipping does not count
-    local now = os.time()
-    if now - (self.last_count or 0) < MIN_SECONDS_PER_PAGE then return end
-    self.last_count = now
+    local counted
+    counted, self.last_count = Pages.evaluate(previous, page, self.last_count, os.time())
+    if not counted then return end
     if not self:prepare() then return end
     local earned = Game.readPage(pet)
     self:save(earned and true or false)
