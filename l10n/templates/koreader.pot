@@ -1,0 +1,255 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 autores do MyFriend.PET
+#
+# Translation template for MyFriend.PET. Every msgid is an English Source_String
+# used by tr("...") or N_("...") in main.lua, mfp_view.lua, mfp_album.lua and
+# mfp_game.lua.
+msgid ""
+msgstr ""
+"Project-Id-Version: MyFriend.PET\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.lua
+msgid "No valid monsters."
+msgstr ""
+
+#: main.lua
+msgid "Monsters with errors:"
+msgstr ""
+
+#: main.lua
+msgid ""
+"Care Mode on.\n"
+"\n"
+"Food is unlimited. The monster evolves with time, depending on the care it "
+"gets, and leaves if it goes about 4 days without eating."
+msgstr ""
+
+#: main.lua
+msgid ""
+"Switch to %s?\n"
+"The current one starts over next time (the album is kept)."
+msgstr ""
+
+#: main.lua
+msgid "Switch"
+msgstr ""
+
+#: main.lua
+msgid "Off"
+msgstr ""
+
+#: main.lua
+msgid "Every hour"
+msgstr ""
+
+#: main.lua
+msgid "Every 2 hours"
+msgstr ""
+
+#: main.lua
+msgid "Every 4 hours"
+msgstr ""
+
+#: main.lua
+msgid "View my monster"
+msgstr ""
+
+#: main.lua mfp_view.lua
+msgid "Album"
+msgstr ""
+
+#: main.lua
+msgid "Switch monster"
+msgstr ""
+
+#: main.lua
+msgid "Care Mode (time and affection)"
+msgstr ""
+
+#: main.lua
+msgid "Show on sleep screen"
+msgstr ""
+
+#: main.lua
+msgid "Refresh while locked"
+msgstr ""
+
+#: main.lua
+msgid "How to create monsters"
+msgstr ""
+
+#: main.lua
+msgid ""
+"Put .txt or .png files in the folder:\n"
+"%s\n"
+"\n"
+"The template is at:\n"
+"%s"
+msgstr ""
+
+#: mfp_view.lua mfp_game.lua
+msgid "%s left and left a note."
+msgstr ""
+
+#: mfp_view.lua
+msgid "Belly"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Happiness"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Energy"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Hygiene"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Age in days: %d    Care: %d%%"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Days until next form: %d"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Days until new monster: %d"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Needs more care"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Treats: %d    Pages read: %d"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Pages until evolving: %d"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Pages until new monster: %d"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Updated at %s"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Start over"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Feed"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Play"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Clean"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Wake up"
+msgstr ""
+
+#: mfp_view.lua
+msgid "Sleep"
+msgstr ""
+
+#: mfp_album.lua
+msgid "Album  %d/%d"
+msgstr ""
+
+#: mfp_album.lua
+msgid "Previous"
+msgstr ""
+
+#: mfp_album.lua
+msgid "Next"
+msgstr ""
+
+#: mfp_game.lua
+msgid "Shh... sleeping."
+msgstr ""
+
+#: mfp_game.lua
+msgid "Already full."
+msgstr ""
+
+#: mfp_game.lua
+msgid "No treats. Read a few pages!"
+msgstr ""
+
+#: mfp_game.lua
+msgid "Yum yum!"
+msgstr ""
+
+#: mfp_game.lua
+msgid "Too tired to play."
+msgstr ""
+
+#: mfp_game.lua
+msgid "What fun!"
+msgstr ""
+
+#: mfp_game.lua
+msgid "Already sparkling."
+msgstr ""
+
+#: mfp_game.lua
+msgid "Bath done!"
+msgstr ""
+
+#: mfp_game.lua
+msgid "Good night..."
+msgstr ""
+
+#: mfp_game.lua
+msgid "Good morning!"
+msgstr ""
+
+#: mfp_game.lua
+msgid "Zzz..."
+msgstr ""
+
+#: mfp_game.lua
+msgid "I'm hungry..."
+msgstr ""
+
+#: mfp_game.lua
+msgid "I need a bath."
+msgstr ""
+
+#: mfp_game.lua
+msgid "So sleepy..."
+msgstr ""
+
+#: mfp_game.lua
+msgid "Play with me?"
+msgstr ""
+
+#: mfp_game.lua
+msgid "I'm so happy!"
+msgstr ""
+
+#: mfp_game.lua
+msgid "All good here."
+msgstr ""
+
+#: mfp_game.lua
+msgid "%s evolved into %s!"
+msgstr ""
+
+#: mfp_game.lua
+msgid "%s was saved in the album, and a new monster appeared: %s!"
+msgstr ""
