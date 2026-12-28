@@ -97,7 +97,7 @@ Implementation is in Lua for KOReader. The plan first sets up busted, then chang
 - [x] 7. Checkpoint - tests and checks pass
   - Run `busted`, then the emulator checks for requirement 6. Ask the user if questions arise.
 
-- [-] 8. Create the initial commit
+- [x] 8. Create the initial commit
   - Stage files by name and write a subject in the form `module: imperative summary`, in English, up to 72 characters
   - Confirm that `myfriendpet.lua` and other personal files are not staged
   - _Requirements: 5.5_

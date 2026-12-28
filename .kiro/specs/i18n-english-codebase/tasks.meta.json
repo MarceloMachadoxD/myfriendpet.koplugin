@@ -1,0 +1,405 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `mfp_i18n.lua`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415773837
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415780639
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415840277
+      }
+    ],
+    "2.1 Create `mfp_format.lua` with `Format.parseTxt` and `Format.MAX_SIDE`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415773981
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415782070
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415840900
+      }
+    ],
+    "3.1 Rename the generator helper": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415774103
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415783522
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415841189
+      }
+    ],
+    "3.2 Rename `mfp_game.lua` and update `spec/mfp_game_spec.lua`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415774195
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415846620
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415894304
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415774296
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415898152
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415907525
+      }
+    ],
+    "5.1 Update `mfp_monsters.lua`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415774386
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415912772
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415972719
+      }
+    ],
+    "5.2 Update `mfp_view.lua`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415774487
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415914819
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415973295
+      }
+    ],
+    "5.3 Update `mfp_album.lua`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415774602
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415916419
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415973958
+      }
+    ],
+    "5.4 Update `main.lua`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415774709
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416067579
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416142196
+      }
+    ],
+    "6.1 Move `monstros/` to `monsters/` and convert the files": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415774812
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415918124
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416061380
+      }
+    ],
+    "7.1 Create `l10n/templates/koreader.pot`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415774908
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416181040
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416221186
+      }
+    ],
+    "7.2 Create `l10n/pt_BR/koreader.po`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415775009
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416226066
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416258000
+      }
+    ],
+    "8.1 Rewrite `README.md` in English": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415775098
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416263034
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416305339
+      }
+    ],
+    "8.2 Create `README.pt-BR.md` from the previous Portuguese README": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415775201
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416310173
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416375769
+      }
+    ],
+    "9.1 Translate and update `scripts/release.ps1`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415775302
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416265598
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416305582
+      }
+    ],
+    "10.1 Edit `.kiro/steering` files": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415775415
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416312316
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416375214
+      }
+    ],
+    "11.1 Create `spec/language_scan_spec.lua`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415775515
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416380170
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416432169
+      }
+    ],
+    "12. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415775616
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416437173
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416654272
+      }
+    ],
+    "13.1 Create local commits following `.kiro/steering/commits.md`": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415775716
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416659240
+      }
+    ],
+    "1. Add the Translator module": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415840388
+      }
+    ],
+    "2. Add the Monster_Parser module": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415840999
+      }
+    ],
+    "3. Rename the game module and test helper": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798415894417
+      }
+    ],
+    "5. Convert the Shell_Modules": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416142302
+      }
+    ],
+    "6.2 Write unit test that every bundled monster parses": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416150842
+      },
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416176411
+      }
+    ],
+    "6. Rename bundled monsters": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416176677
+      }
+    ],
+    "7. Add translation files": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416258106
+      }
+    ],
+    "9. Update the release script": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416305704
+      }
+    ],
+    "10. Update the steering files": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416375366
+      }
+    ],
+    "8. Write the READMEs": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416375901
+      }
+    ],
+    "11. Add the language scan": [
+      {
+        "executionId": "1a595d27-f2ab-4a61-b326-f0f458550db3",
+        "chatSessionId": "sess_8fcc22d3-e658-43d1-9d6e-ced3bc61ab6e",
+        "timestamp": 1798416432309
+      }
+    ]
+  }
+}
