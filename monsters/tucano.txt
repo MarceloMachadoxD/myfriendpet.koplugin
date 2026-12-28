@@ -1,0 +1,3 @@
+name: Tucano
+evolves_with: 100
+evolves_days: 3

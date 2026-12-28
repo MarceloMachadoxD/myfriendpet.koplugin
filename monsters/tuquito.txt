@@ -1,0 +1,4 @@
+name: Tuquito
+evolves_to: tucanito
+evolves_with: 30
+evolves_days: 1
