@@ -36,12 +36,13 @@ isso dá a forma indicada em `evolves_bad`) e ele vai embora depois de uns 4 dia
 o modo leitura descrito acima.
 
 ## Tela de descanso
-Marque **MyFriend.PET → Mostrar na tela de descanso**. Ao dormir, o aparelho mostra o monstrinho como ele
-está naquele momento (imagem parada, sem botões). Desmarque para voltar à sua tela de descanso anterior.
+Selecione **MyFriend.PET** em **Tela → Tela de descanso → Papel de parede** (em inglês: Screen → Sleep screen →
+Wallpaper). Ao dormir, o aparelho mostra o monstrinho como ele está naquele momento (imagem parada, sem botões).
+Selecione outro papel de parede para voltar a ele.
 Funciona onde o KOReader controla a tela de descanso, como Kobo e Kindle sem anúncios.
-Em Android e PocketBook a opção fica desativada.
+Também funciona com o plugin RandomImage instalado: o MyFriend.PET é mais uma escolha na mesma lista.
 
-Em **Atualizar com a tela bloqueada** escolha a cada hora, a cada 2 horas ou a cada 4 horas (padrão: desligado).
+Com o MyFriend.PET como papel de parede, **MyFriend.PET → Atualizar com a tela bloqueada** fica disponível. Escolha a cada hora, a cada 2 horas ou a cada 4 horas (padrão: desligado).
 O aparelho acorda, redesenha o monstrinho e volta a dormir. Para com a bateria abaixo de 20%.
 O horário aparece na tela como "Atualizado às".
 
@@ -58,6 +59,7 @@ Desenhe no Piskel, Aseprite etc. e exporte uma **tira horizontal de quadros quad
 |---|---|---|---|---|---|
 | normal | normal (animação) | feliz | dormindo | triste | comendo |
 
+Veja os exemplos `monsters/tucanito.png` e `monsters/tucano.png` (6 quadros de 16x16 cada), com os metadados em `tucanito.txt` e `tucano.txt`.
 Só o quadro 1 é obrigatório. O nome do arquivo vira o id do monstro (`unicornio.png` → Unicornio).
 As cores são convertidas em 4 tons (preto, cinza escuro, cinza claro, branco). O maior lado é 64 pixels.
 

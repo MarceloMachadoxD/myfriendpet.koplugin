@@ -36,12 +36,12 @@ the form named in `evolves_bad`), and the monster leaves after about 4 days with
 the reading mode described above applies.
 
 ## Sleep screen
-Check **MyFriend.PET → Show on sleep screen**. When the device sleeps, it shows the monster as it is at that
-moment (a still image, no buttons). Uncheck it to go back to your previous sleep screen.
+Select **MyFriend.PET** under **Screen → Sleep screen → Wallpaper**. When the device sleeps, it shows the monster
+as it is at that moment (a still image, no buttons). Select any other wallpaper to go back to it.
 It works where KOReader controls the sleep screen, such as Kobo and Kindle without ads.
-On Android and PocketBook the option is disabled.
+It also works with the RandomImage plugin installed: MyFriend.PET is one more choice in the same list.
 
-Under **Refresh while locked** choose every hour, every 2 hours or every 4 hours (default: off). The device wakes up,
+Once MyFriend.PET is the wallpaper, **MyFriend.PET → Refresh while locked** becomes available. Choose every hour, every 2 hours or every 4 hours (default: off). The device wakes up,
 redraws the monster and goes back to sleep. It stops when the battery is below 20%.
 The time shows on the screen as "Updated at".
 
@@ -58,6 +58,7 @@ Draw in Piskel, Aseprite, etc. and export a **horizontal strip of square frames*
 |---|---|---|---|---|---|
 | normal | normal (animation) | happy | sleeping | sad | eating |
 
+See the examples `monsters/tucanito.png` and `monsters/tucano.png` (6 frames of 16x16 each), with their metadata in `tucanito.txt` and `tucano.txt`.
 Only frame 1 is required. The file name becomes the monster id (`unicorn.png` → Unicorn).
 Colors are converted to 4 tones (black, dark gray, light gray, white). The largest side is 64 pixels.
 
