@@ -42,9 +42,32 @@ Selecione outro papel de parede para voltar a ele.
 Funciona onde o KOReader controla a tela de descanso, como Kobo e Kindle sem anúncios.
 Também funciona com o plugin RandomImage instalado: o MyFriend.PET é mais uma escolha na mesma lista.
 
-Com o MyFriend.PET como papel de parede, **MyFriend.PET → Atualizar com a tela bloqueada** fica disponível. Escolha a cada hora, a cada 2 horas ou a cada 4 horas (padrão: desligado).
-O aparelho acorda, redesenha o monstrinho e volta a dormir. Para com a bateria abaixo de 20%.
-O horário aparece na tela como "Atualizado às".
+### Atualizar com a tela bloqueada
+Com o MyFriend.PET como papel de parede, **MyFriend.PET → Atualizar com a tela bloqueada** fica disponível. O
+aparelho acorda por um alarme, redesenha o monstrinho e volta a dormir. Opções:
+- Desligado (padrão)
+- 1 hora
+- 3 horas
+- 6 horas
+- 12 horas (recomendado, economiza bateria)
+- 24 horas (recomendado, economiza bateria)
+- Personalizado (minutos)...
+
+O intervalo personalizado deve ser um número inteiro de **5 minutos ou mais**. O Kindle fica pronto para suspender
+cerca de um minuto depois de bloquear, e o KOReader descarta um alarme que já esteja no passado nesse momento.
+Intervalos abaixo de 60 minutos mostram um aviso, porque atualizações frequentes gastam a bateria. Um valor salvo que
+não seja válido conta como Desligado.
+
+**Parar abaixo do nível de bateria** define a porcentagem de bateria abaixo da qual a atualização para (0 a 100,
+padrão 20%).
+
+Com o aparelho carregando, o alarme do relógio do aparelho não dispara. Nesse caso o plugin usa um temporizador
+de software, impede o Kindle de suspender sozinho até ele disparar e ignora o limite de bateria. Ao desligar o
+carregador, volta o alarme normal. Se você acordar o aparelho antes do alarme, o alarme pendente é cancelado e o
+aparelho continua acordado.
+
+Este recurso é **somente para Kindle** por enquanto. Nos outros aparelhos o item mostra "Scheduled wake-ups are not
+available on this device" (ou a tradução) e fica desativado.
 
 ## Criar um monstrinho
 Coloque o arquivo em `koreader/myfriendpet/` (criada no primeiro uso; sobrevive a atualizações do plugin).
@@ -113,7 +136,7 @@ idioma também precisa de um pequeno mapeamento em `mfp_i18n.lua`.
 
 ## Compatibilidade
 Testado somente no Kindle de 10ª geração. Kobo, PocketBook e Android não foram testados. O despertar com a
-tela bloqueada depende do RTC do aparelho e só funciona num aparelho real, não no emulador do KOReader.
+tela bloqueada existe só no Kindle, depende do RTC do aparelho e só funciona num aparelho real, não no emulador do KOReader.
 
 ## Ajustar o jogo
 Velocidade da fome, do sono, da sujeira e páginas por petisco: `mfp_game.lua`.
@@ -127,3 +150,10 @@ pasta raiz `myfriendpet.koplugin`, mais um arquivo `.sha256`. O zip contém `_me
 MyFriend.PET usa a mesma licença do KOReader, a **GNU AGPL, versão 3** (`AGPL-3.0-only`). O texto completo
 está no arquivo `COPYING`. Os monstrinhos que acompanham o plugin são desenhos originais, sob a mesma licença.
 Se for compartilhar o plugin com desenhos seus, evite personagens de jogos, animes ou filmes.
+
+### Créditos
+O ciclo de despertar da tela bloqueada (agendador, ciclo e configuração do intervalo) é adaptado do
+[RandomImage](https://github.com/MarceloMachadoxD/randomimage.koplugin) (Marcelo Machado, AGPL-3.0-or-later).
+O autor detém os direitos autorais dos dois plugins, e o MyFriend.PET continua `AGPL-3.0-only`. A abordagem do
+RandomImage foi inspirada no "Active Sleep" do [WeatherLockscreen](https://github.com/loeffner/WeatherLockscreen),
+de Andreas Loesel (AGPL-3.0). Só essa ideia é reaproveitada, e o código não é copiado dele.

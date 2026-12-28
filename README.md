@@ -41,9 +41,30 @@ as it is at that moment (a still image, no buttons). Select any other wallpaper 
 It works where KOReader controls the sleep screen, such as Kobo and Kindle without ads.
 It also works with the RandomImage plugin installed: MyFriend.PET is one more choice in the same list.
 
-Once MyFriend.PET is the wallpaper, **MyFriend.PET → Refresh while locked** becomes available. Choose every hour, every 2 hours or every 4 hours (default: off). The device wakes up,
-redraws the monster and goes back to sleep. It stops when the battery is below 20%.
-The time shows on the screen as "Updated at".
+### Refresh while locked
+Once MyFriend.PET is the wallpaper, **MyFriend.PET → Refresh while locked** becomes available. The device wakes
+up on a timer, redraws the monster and goes back to sleep. Options:
+- Off (default)
+- 1 hour
+- 3 hours
+- 6 hours
+- 12 hours (recommended, saves battery)
+- 24 hours (recommended, saves battery)
+- Custom (minutes)...
+
+The custom interval must be a whole number of **5 minutes or more**. The Kindle is ready to suspend about one
+minute after locking, and KOReader drops an alarm that is already in the past by then. Intervals under
+60 minutes show a warning, because frequent refreshes drain the battery. A stored value that is not valid counts as Off.
+
+**Stop below battery level** sets the battery percentage under which the refresh stops (0 to 100, default 20%).
+
+While the device is charging, the timer alarm of the device does not fire. The plugin then uses a software timer
+instead, keeps the Kindle from auto-suspending until it fires, and ignores the battery threshold. When you unplug
+the charger, it goes back to the normal alarm. If you wake the device yourself before the alarm, the pending alarm is
+cancelled and the device stays awake.
+
+This feature is **Kindle only** for now. On other devices the item shows "Scheduled wake-ups are not available on
+this device" and stays disabled.
 
 ## Create a monster
 Put the file in `koreader/myfriendpet/` (created on first use; it survives plugin updates).
@@ -112,7 +133,7 @@ language also needs a small mapping in `mfp_i18n.lua`.
 
 ## Compatibility
 Tested only on the 10th generation Kindle. Kobo, PocketBook and Android were not tested. The lock-screen wake-up
-depends on the device RTC and only works on a real device, not in the KOReader emulator.
+is available only on Kindle, depends on the device RTC and only works on a real device, not in the KOReader emulator.
 
 ## Tune the game
 Hunger and sleep speed, dirt rate and pages per treat: `mfp_game.lua`.
@@ -126,3 +147,10 @@ folder `myfriendpet.koplugin`, plus a `.sha256` file. The zip holds `_meta.lua`,
 MyFriend.PET uses the same license as KOReader, the **GNU AGPL, version 3** (`AGPL-3.0-only`). The full text
 is in the `COPYING` file. The monsters that ship with the plugin are original drawings under the same license.
 If you share the plugin with your own drawings, avoid characters from games, anime or movies.
+
+### Credits
+The lock-screen wake cycle (scheduler, cycle and interval settings) is adapted from
+[RandomImage](https://github.com/MarceloMachadoxD/randomimage.koplugin) (Marcelo Machado, AGPL-3.0-or-later).
+The author holds the copyright of both plugins, and MyFriend.PET stays `AGPL-3.0-only`. The approach in
+RandomImage was inspired by "Active Sleep" in [WeatherLockscreen](https://github.com/loeffner/WeatherLockscreen)
+by Andreas Loesel (AGPL-3.0). Only that idea is reused, and the code is not copied from it.
