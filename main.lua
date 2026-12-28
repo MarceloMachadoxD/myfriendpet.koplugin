@@ -24,6 +24,7 @@ local Scheduler = require("mfp_scheduler")
 local Settings = require("mfp_settings")
 local Wakeup = require("mfp_wakeup")
 local Album = require("mfp_album")
+local Starter = require("mfp_starter")
 local View = require("mfp_view")
 
 local tr = I18n.tr
@@ -100,7 +101,10 @@ local function build()
         plugin_share = require("pluginshare"),
         is_charging = function() return powerd():isCharging() == true end,
         battery = function() return powerd():getCapacity() end,
-        selected = wallpaperSelected,
+        -- No wake-up without a save: there is no monster to redraw yet.
+        selected = function()
+            return wallpaperSelected() and active ~= nil and active:hasSave() == true
+        end,
         -- Charging timer: the screen is awake, so refresh without suspending.
         on_timer = function() if runCycle then runCycle(false) end end,
         translate = tr,
@@ -213,6 +217,7 @@ end
 
 function MyFriendPet:openAlbum()
     self:reload()
+    if self:gateStarter(function() self:openAlbum() end) then return end
     if self:prepare() then UIManager:show(Album:new{ catalog = catalog, pet = pet }) end
 end
 
@@ -395,27 +400,77 @@ function MyFriendPet:save(changed)
     if not ok then logger.warn("MyFriend.PET: failed to save the state", err) end
 end
 
+-- Opens the settings file once and returns it.
+local function loadConfig()
+    if not config then
+        config = LuaSettings:open(DataStorage:getSettingsDir() .. "/myfriendpet.lua")
+    end
+    return config
+end
+
+-- Returns true when a valid pet is in memory or in the config file.
+function MyFriendPet:hasSave()
+    if pet then return true end
+    return Game.hasSave(loadConfig():readSetting("pet"))
+end
+
 -- Makes sure catalog and state are loaded, with elapsed time already counted.
+-- Returns false when there is no valid monster or no valid save (never creates a pet).
 function MyFriendPet:prepare()
     if not catalog then self:reload() end
     if #catalog.ids == 0 then return false end
     if not pet then
-        config = LuaSettings:open(DataStorage:getSettingsDir() .. "/myfriendpet.lua")
-        pet = config:readSetting("pet")
-            or Game.new(catalog.by_id.gotinha and "gotinha" or catalog.starters[1], os.time())
+        local saved = loadConfig():readSetting("pet")
+        if not Game.hasSave(saved) then return false end
+        pet = saved
     end
     Game.complete(pet, catalog.families)
     Game.update(pet, os.time())
     return true
 end
 
-function MyFriendPet:open()
-    self:reload() -- lets the user edit drawings without restarting KOReader
-    if not self:prepare() then
+-- Returns true when the player must pick a starter: starters exist and there is no save.
+function MyFriendPet:needsStarter()
+    if self:prepare() then return false end
+    return catalog ~= nil and #catalog.starters > 0
+end
+
+-- Shows the starter chooser. After a valid pick it saves the new game and calls after().
+function MyFriendPet:chooseStarter(after)
+    Starter.show{
+        catalog = catalog,
+        on_pick = function(id)
+            local started = Game.start(catalog.starters, id, os.time())
+            if not started then
+                warn("starter not available: " .. tostring(id))
+                return
+            end
+            pet = started
+            self:save(true)
+            if scheduler then guard("refresh", function() scheduler:refresh() end) end
+            if after then after() end
+        end,
+    }
+end
+
+-- Returns true when the caller must stop: no valid monsters (message shown)
+-- or the starter chooser was opened (it calls after() on a pick).
+function MyFriendPet:gateStarter(after)
+    if #catalog.starters == 0 then
         UIManager:show(InfoMessage:new{ text = tr("No valid monsters.") .. "\n"
             .. table.concat(catalog.errors, "\n") })
-        return
+        return true
     end
+    if self:needsStarter() then
+        self:chooseStarter(after)
+        return true
+    end
+    return false
+end
+
+function MyFriendPet:open()
+    self:reload() -- lets the user edit drawings without restarting KOReader
+    if self:gateStarter(function() self:open() end) then return end
     self:check()
     local view
     view = View:new{
@@ -466,6 +521,24 @@ function MyFriendPet:adopt(id)
             Game.switch(pet, id, os.time())
             self:save(true)
             self:open()
+        end,
+    })
+end
+
+-- Asks for confirmation, erases the saved game and opens the starter chooser.
+-- Care Mode, refresh settings and the user monsters folder are not touched.
+function MyFriendPet:newGame()
+    UIManager:show(ConfirmBox:new{
+        text = tr("Start a new game?\nThe album, the current monster, treats and pages will be erased. This cannot be undone."),
+        ok_text = tr("Erase and start over"),
+        ok_callback = function()
+            local cfg = loadConfig()
+            cfg:delSetting("pet")
+            local ok, err = pcall(function() cfg:flush() end)
+            if not ok then logger.warn("MyFriend.PET: failed to erase the saved game", err) end
+            pet = nil
+            if scheduler then guard("refresh", function() scheduler:refresh() end) end
+            self:chooseStarter(function() self:open() end)
         end,
     })
 end
@@ -613,6 +686,9 @@ function MyFriendPet:addToMainMenu(menu_items)
               callback = function() self:openAlbum() end },
             { text_func = function() return tr("Switch monster") end,
               sub_item_table_func = function() return self:adoptionMenu() end },
+            { text_func = function() return tr("New game") end,
+              enabled_func = function() return self:hasSave() end,
+              callback = function() self:newGame() end },
             { text_func = function() return tr("Care Mode (time and affection)") end,
               checked_func = careMode,
               callback = function() self:toggleCareMode() end },
