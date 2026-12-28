@@ -1,5 +1,5 @@
 # Reference: KOReader patterns
-The plugin builds on KOReader's own APIs. These are the patterns it relies on. Rewrite ideas from other plugins; do not copy their code.
+The plugin builds on KOReader's own APIs. These are the patterns it relies on. Rewrite ideas from other authors' plugins; do not copy their code. Code adapted from the author's own RandomImage is allowed with a `Credit:` paragraph.
 ## Plugin menu and gesture
 It registers in the main menu with `sorting_hint = "tools"` through `self.ui.menu:registerToMainMenu(self)` and `addToMainMenu`. It also registers a `Dispatcher` action (`myfriendpet_open`, event `OpenMyFriendPet`) so the user can bind it to a gesture. Menu entries use `text_func` so translated text is read when the menu is drawn.
 ## Translation
@@ -10,12 +10,14 @@ English source text is the key. `mfp_i18n` parses `l10n/<lang>/koreader.po` (onl
 `init` wraps `dofile` once. When `screensaver_menu.lua` loads, the wrapper restores `dofile` and calls `mfp_menu_patch.inject` (in `pcall`) to add a radio item "MyFriend.PET" to the Wallpaper list. Selecting it saves `screensaver_type = "myfriendpet"` and flushes. Other items are not touched. On error or "not_found", log a `MyFriend.PET:` warning and return the menu unchanged. The idea is shared with RandomImage and WeatherLockscreen (credited in `mfp_menu_patch.lua`); the code is original.
 ## Screensaver.setup
 It wraps `Screensaver.setup` once (guarded by `Screensaver.myfriendpet`). When the effective `screensaver_type` is not `myfriendpet`, the wrapper calls the original and returns. Otherwise it calls the original through `callWithType` with `screensaver_type` temporarily set to the Harmless_Type `"disable"` (KOReader does not know our type), restores the previous value even on error, then replaces the screensaver with a "cover" type holding the monster image. RandomImage wraps `Screensaver.show`, not `setup`, so load order does not matter. Wrap the call in `pcall` and leave the original screen when anything fails. Free the previous image before replacing it.
-## WakeupMgr
-It registers a task with `Device.wakeup_mgr` (`addTask(seconds, callback)`, `removeTasks(nil, callback)`). Keep at most one pending task of this plugin. Schedule on `onSuspend`, cancel on `onResume`. Do not cancel inside the callback, because KOReader removes the current task afterwards.
-## Lock-screen refresh
-When the alarm fires, the callback redraws the monster in place inside the existing screensaver widget, calls `UIManager:setDirty(widget, "full")` and `forceRePaint()`, then schedules the next wake-up. It only acts if the plugin's own image is what is on screen.
+## WakeupMgr and scheduler
+Kindle only (`Device:isKindle()` and `Device.wakeup_mgr`). `mfp_scheduler` registers one stable callback with `Device.wakeup_mgr` (`addTask(seconds, callback)`, `removeTasks(nil, callback)`) and keeps at most one pending task or timer of this plugin. `mfp_wakeup.shouldSchedule` decides; `Scheduler:refresh()` is the only place that applies the decision. Refresh on `onSuspend`, `onCharging` and `onNotCharging`. Cancel on `onCloseWidget`, and on `onResume` when no cycle is pending and the device is not charging. Every KOReader object is injected and every call runs in `pcall`. The idea comes from `randomimage.koplugin` (same author) and from "Active Sleep" in WeatherLockscreen (credited in the new files); the code is adapted, not copied from other authors.
+## Wake cycle
+The RTC alarm callback only sets `cycle_pending` and calls `powerd:toggleSuspend()` to simulate the resume a Kindle needs. It never cancels, because KOReader removes the firing task afterwards. `onResume` consumes the flag, waits until `Device.screen_saver_mode` is false (poll every 1 s, at most 10 s), then runs `mfp_cycle.run`. The cycle runs in order: state, battery check, redraw, schedule, user check, suspend. Each step is guarded, and a failed redraw still schedules. The redraw builds a new monster image with `takePhoto`, shows it in the screensaver widget (or a fresh one), then calls `UIManager:setDirty(widget, "full")` and `forceRePaint()`. Before suspending, wait 5 s and suspend only if `screen_saver_mode` is true and the wallpaper is still ours.
+## Charging
+The RTC alarm does not fire while charging. When charging, the scheduler uses a `UIManager:scheduleIn` timer and sets `PluginShare.pause_auto_suspend = true` until the timer fires or is cancelled, then restores the previous value. The timer cycle runs without suspending and redraws only if the plugin's image is already on screen.
 ## Low battery
-It stops scheduling when `Device:getPowerDevice():getCapacity()` is below 20%.
+The threshold is `myfriendpet_min_battery` (0 to 100, default 20). No wake-up is scheduled when `Device:getPowerDevice():getCapacity()` is below it and the device is not charging. An unknown level never schedules.
 ## Persistence
 `LuaSettings:open(...)`, `saveSetting`, `flush`. Save state on `onFlushSettings`, `onSuspend` and `onCloseDocument`, and flush to disk after meaningful changes (treat earned, evolution, switch).
 ## Where the references live

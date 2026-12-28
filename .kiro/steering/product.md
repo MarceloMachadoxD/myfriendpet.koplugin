@@ -14,7 +14,7 @@ A KOReader reader on any supported device (Kobo, Kindle, PocketBook, Android) wh
 - Reading drives the game. 5 pages read give 1 treat. Flipping faster than 5 s per page, going back, or skipping pages does not count.
 - Two modes: reading mode (default, evolution by pages) and Care Mode (evolution by days and care). Do not mix their rules.
 - The monster never dies. In Care Mode it may leave after about 4 days without food, and the album keeps what was discovered.
-- Battery first. The lock-screen refresh wake-up (1, 2 or 4 h, default off) runs only while MyFriend.PET is the selected wallpaper. It stops when the battery is below 20%.
+- Battery first. The lock-screen refresh wake-up (Off, 1, 3, 6, 12 or 24 h, or a custom interval of 5 minutes or more; default off) runs only on a Kindle and only while MyFriend.PET is the selected wallpaper. It stops when the battery is below a configurable threshold (0 to 100%, default 20%). While charging, the threshold is ignored. An unknown battery level never schedules.
 - No network. The plugin never requires or enables Wi-Fi.
 - User monster files in `koreader/myfriendpet/` are never modified or deleted by the plugin.
 - If anything fails, log it in English and keep KOReader running. A failed sleep-screen render falls back to the normal sleep screen.

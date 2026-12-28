@@ -8,7 +8,10 @@ myfriendpet.koplugin/
   mfp_i18n.lua      pure translator: parses .po text, tr(source)
   mfp_format.lua    pure parser for the monster .txt format
   mfp_pages.lua     pure page counting rule
-  mfp_wakeup.lua    pure wake-up scheduling decision
+  mfp_wakeup.lua    pure wake-up decision (shouldSchedule with supported, selected, interval, battery, threshold, charging)
+  mfp_settings.lua  pure interval and battery threshold: validator, presets, checked option, typed get/set
+  mfp_cycle.lua     pure guarded wake cycle: state, battery, redraw, schedule, user check, suspend
+  mfp_scheduler.lua RTC task, charging timer and auto-suspend hold; KOReader objects injected, no KOReader require
   mfp_menu_patch.lua pure Wallpaper menu injection and screensaver_type decisions
   mfp_frame.lua     pure frame building, tone mapping and monster file choice
   mfp_monsters.lua  loads monsters from .txt (character drawing) and .png (frame strip), builds families; Blitbuffer and PNG decoding only
@@ -24,16 +27,16 @@ myfriendpet.koplugin/
   .kiro/steering/   product.md, tech.md, structure.md, reference.md, comments.md, commits.md
 ```
 ## Pure modules versus shell modules
-- Pure (no KOReader requires, tested with busted): `mfp_game`, `mfp_i18n`, `mfp_format`, `mfp_pages`, `mfp_wakeup`, `mfp_frame`, `mfp_menu_patch`.
+- Pure (no KOReader requires, tested with busted): `mfp_game`, `mfp_i18n`, `mfp_format`, `mfp_pages`, `mfp_wakeup`, `mfp_frame`, `mfp_menu_patch`, `mfp_settings`, `mfp_cycle`, `mfp_scheduler` (KOReader objects are injected).
 - Shell (touch KOReader, tested on emulator and device): `main`, `mfp_view`, `mfp_album`, `mfp_monsters`.
 - Keep decisions and rules in `mfp_game`. Keep widgets thin and make them call `mfp_game`.
 - `mfp_format` exists because `mfp_monsters` requires `Blitbuffer`. Keep parsing in `mfp_format`. Frame logic (blocks, tones, file choice) lives in `mfp_frame`.
-- `main` calls `mfp_pages`, `mfp_wakeup` and `mfp_menu_patch` for its decisions and applies the result.
+- `main` calls `mfp_pages`, `mfp_wakeup`, `mfp_menu_patch`, `mfp_settings`, `mfp_scheduler` and `mfp_cycle` for its decisions and applies the result. It builds the scheduler once and owns the redraw step and the menu.
 - Shell modules translate with `tr`. `mfp_game` returns English source strings marked with `N_`.
 ## Naming
 - Code identifiers, comments, constants, log messages and error messages are in English. Match the surrounding names.
 - Files of the plugin use the prefix `mfp_`, except `main.lua` and `_meta.lua`.
-- Settings keys in `G_reader_settings` use the prefix `myfriendpet_`: `myfriendpet_interval` (minutes, 0 = off), `myfriendpet_care_mode` (boolean).
+- Settings keys in `G_reader_settings` use the prefix `myfriendpet_`: `myfriendpet_interval` (minutes, 0 = off, otherwise a whole number of 5 or more), `myfriendpet_min_battery` (percent 0 to 100, default 20), `myfriendpet_care_mode` (boolean).
 - The plugin name is `myfriendpet`. The gesture action is `myfriendpet_open`, which fires the event `OpenMyFriendPet` (handler `onOpenMyFriendPet`).
 - Save state fields are English (`monster`, `fullness`, `happiness`, `energy`, `hygiene`, `treats`, `pages`, `progress`, `sleeping`, `notice`, and so on). `notice` is data `{ kind, from, to }`, formatted when shown.
 - Monster files: the file name is the monster id (`unicorn.txt` or `unicorn.png` becomes Unicorn). A `.txt` monster holds `name`, `evolves_to`, `evolves_with`, `evolves_days`, `evolves_bad` at the top, followed by the poses (`[normal]`, `[happy]`, `[sad]`, `[sleeping]`, `[eating]`; repeat a pose to animate). A PNG has no metadata, so a `.txt` with the same name and only those keys carries them. When both exist, the `.txt` drawing wins. Most bundled monsters are `.txt` drawings. `tuquito` (one frame), `tucanito` and `tucano` are bundled PNGs, each with a metadata-only `.txt`, and serve as the PNG examples. A pose without frames shows an icon from `Frame.ICONS`. Bundled ids and `name` values keep their original names.
