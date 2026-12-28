@@ -1,7 +1,7 @@
-nome: Tracinha
-evolui_para: casulo
-evolui_com: 30
-evolui_dias: 1
+name: Tracinha
+evolves_to: casulo
+evolves_with: 30
+evolves_days: 1
 
 [normal]
 ................
@@ -39,7 +39,7 @@ evolui_dias: 1
 ................
 ................
 
-[feliz]
+[happy]
 ................
 ................
 ................
@@ -57,7 +57,7 @@ evolui_dias: 1
 .##############.
 ................
 
-[dormindo]
+[sleeping]
 .............###
 ..............#.
 .............###
@@ -75,7 +75,7 @@ evolui_dias: 1
 .##############.
 ................
 
-[triste]
+[sad]
 ................
 ................
 ................

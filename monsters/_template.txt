@@ -1,0 +1,47 @@
+; COPY this file, drop the "_" from the name (e.g. unicorn.txt) and draw!
+; Lines starting with ";" are comments.
+;
+;   #  black          =  dark gray      -  light gray
+;   o  white          .  transparent
+;
+; Any size up to 64x64. Only [normal] is required.
+; Other poses: [happy] [sad] [sleeping] [eating]
+; Repeat a pose to animate it. A blank line ends the drawing.
+
+name: My Monster
+; Evolution line: file name (without .txt) of the next form.
+; evolves_with = pages read in this form. Without evolves_to (final form),
+; it is how many pages are left until a new monster shows up.
+; evolves_to: unicorn2
+; evolves_with: 80
+; Care Mode: age in days, and the form for a poorly cared-for monster
+; evolves_days: 3
+; evolves_bad: gosma
+
+[normal]
+................
+.....######.....
+...##------##...
+..#----------#..
+..#--#----#--#..
+..#--#----#--#..
+..#----------#..
+..#---####---#..
+..#----------#..
+...##########...
+....##....##....
+................
+
+[normal]
+................
+................
+.....######.....
+...##------##...
+..#----------#..
+..#--#----#--#..
+..#--#----#--#..
+..#----------#..
+..#---####---#..
+..#----------#..
+...##########...
+...###....###...
