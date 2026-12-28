@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Tests for mfp_scheduler with fake injected KOReader objects.
 local Scheduler = require("mfp_scheduler")
 local Wakeup = require("mfp_wakeup")
@@ -164,7 +164,7 @@ describe("mfp_scheduler", function()
             f.wm.fail_add = true
             assert.is_false(f.sched:refresh())
             assert.is_true(#f.logs > 0)
-            assert.truthy(f.logs[1]:find("MyFriend.PET:", 1, true))
+            assert.truthy(f.logs[1]:find("MyFriendPet:", 1, true))
         end)
         it("releases the hold when the timer cannot be scheduled", function()
             local f = build{ charging = true, pause = false }

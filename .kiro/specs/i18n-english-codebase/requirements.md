@@ -2,7 +2,7 @@
 
 ## Introduction
 
-MyFriend.PET is a KOReader plugin written in Lua. Its comments, identifiers, constants, log messages, error messages, test names, UI strings and README are in Brazilian Portuguese. Contributors who do not read Portuguese cannot follow the code.
+MyFriendPet is a KOReader plugin written in Lua. Its comments, identifiers, constants, log messages, error messages, test names, UI strings and README are in Brazilian Portuguese. Contributors who do not read Portuguese cannot follow the code.
 
 This feature makes English the language of the codebase and of the base UI text. Brazilian Portuguese stays available as a translation.
 
@@ -27,7 +27,7 @@ The sibling project `randomimage.koplugin` was read for the idea of a plugin-loc
 
 ## Glossary
 
-- **Plugin**: The MyFriend.PET KOReader plugin in `myfriendpet.koplugin`.
+- **Plugin**: The MyFriendPet KOReader plugin in `myfriendpet.koplugin`.
 - **Source_Files**: All `.lua` files, the bundled monster `.txt` files, `scripts/release.ps1`, `.busted` and the `spec/` files.
 - **Game_Module**: The pure game-rules module `mfp_game.lua`. It does not require KOReader.
 - **Shell_Modules**: `main.lua`, `mfp_view.lua`, `mfp_album.lua` and `mfp_monsters.lua`.
@@ -57,8 +57,8 @@ The sibling project `randomimage.koplugin` was read for the idea of a plugin-loc
 1. THE Source_Files SHALL contain comments written in English.
 2. THE Source_Files SHALL use English names for functions, variables, table fields, constants and modules.
 3. THE Source_Files SHALL emit log messages and error messages, including `assert` messages, in English.
-4. THE Source_Files SHALL keep the log message prefix `MyFriend.PET:`.
-5. THE Source_Files SHALL start each `.lua` file with the header lines `-- SPDX-License-Identifier: AGPL-3.0-only` and `-- Copyright (C) 2026 autores do MyFriend.PET`.
+4. THE Source_Files SHALL keep the log message prefix `MyFriendPet:`.
+5. THE Source_Files SHALL start each `.lua` file with the header lines `-- SPDX-License-Identifier: AGPL-3.0-only` and `-- Copyright (C) 2026 autores do MyFriendPet`.
 6. THE Game_Module SHALL keep an English comment on each public function that states what the function returns.
 7. WHEN an identifier is renamed, THE Source_Files SHALL rename every reference in the Shell_Modules, the Game_Module and `spec/`.
 
@@ -124,7 +124,7 @@ The sibling project `randomimage.koplugin` was read for the idea of a plugin-loc
 2. THE Plugin SHALL keep the save path `settings/myfriendpet.lua`, the key `pet` and the `LuaSettings` format.
 3. THE Plugin SHALL read and write the `G_reader_settings` keys `myfriendpet_sleep_screen` (boolean), `myfriendpet_interval` (minutes, 0 meaning off) and `myfriendpet_care_mode` (boolean).
 4. THE Plugin SHALL register the `Dispatcher` action under the id `myfriendpet_open`, fire the event `OpenMyFriendPet`, and handle it with `onOpenMyFriendPet`.
-5. THE Plugin SHALL keep the action title `MyFriend.PET` and the main-menu entry `MyFriend.PET` under Tools.
+5. THE Plugin SHALL keep the action title `MyFriendPet` and the main-menu entry `MyFriendPet` under Tools.
 
 ### Requirement 7: Monster files and loader
 

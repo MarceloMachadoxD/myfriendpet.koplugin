@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 autores do MyFriend.PET
+# Copyright (C) 2026 autores do MyFriendPet
 #
-# Tradução para português do Brasil do MyFriend.PET. Cada msgid é uma
+# Tradução para português do Brasil do MyFriendPet. Cada msgid é uma
 # Source_String em inglês usada por tr("...") ou N_("...").
 msgid ""
 msgstr ""
-"Project-Id-Version: MyFriend.PET\n"
+"Project-Id-Version: MyFriendPet\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -142,8 +142,8 @@ msgid "Care Mode (time and affection)"
 msgstr "Modo Cuidado (tempo e carinho)"
 
 #: main.lua
-msgid "MyFriend.PET"
-msgstr "MyFriend.PET"
+msgid "MyFriendPet"
+msgstr "MyFriendPet"
 
 #: main.lua
 msgid "Refresh while locked"

@@ -1,7 +1,7 @@
-# MyFriend.PET para KOReader
+# MyFriendPet para KOReader
 Read in English: [README.md](README.md)
 
-O MyFriend.PET é um monstrinho em pixel art que vive no seu leitor. Ele sente fome, sono e se suja com o tempo, e
+O MyFriendPet é um monstrinho em pixel art que vive no seu leitor. Ele sente fome, sono e se suja com o tempo, e
 você cuida dele: dá comida, brinca, limpa e coloca para dormir. Ele nunca morre. Ele cresce com as páginas que você
 lê ou, se preferir, com tempo e carinho. Os desenhos usam 4 tons de cinza, feitos para e-ink.
 
@@ -14,15 +14,15 @@ Copie a pasta `myfriendpet.koplugin` para `koreader/plugins/` e reinicie o KORea
 - Android: `/sdcard/koreader/plugins/`
 
 ## Jogar
-Abra em **menu superior → Ferramentas → MyFriend.PET** (pode estar na segunda página ou em "Mais ferramentas").
-Também dá para associar a um gesto (ação "MyFriend.PET").
+Abra em **menu superior → Ferramentas → MyFriendPet** (pode estar na segunda página ou em "Mais ferramentas").
+Também dá para associar a um gesto (ação "MyFriendPet").
 
 O monstrinho aparece com a bateria do aparelho no canto superior esquerdo (na tela de descanso, o valor é o da
 última atualização). Dali você dá comida, brinca, limpa e coloca para dormir, e abre o álbum de famílias.
 
 O jogo tem dois modos, e as regras deles nunca se misturam:
 - **Modo leitura** (padrão): o monstrinho cresce com as páginas que você lê.
-- **Modo Cuidado**: o monstrinho cresce com tempo e carinho. Ative em **MyFriend.PET → Modo Cuidado (tempo e
+- **Modo Cuidado**: o monstrinho cresce com tempo e carinho. Ative em **MyFriendPet → Modo Cuidado (tempo e
   carinho)**.
 
 ### Escolha seu primeiro monstrinho
@@ -31,19 +31,19 @@ tela "Escolha seu primeiro monstrinho", uma lista com todos os iniciais disponí
 com ele. Se fechar a lista sem escolher, nada é criado e a lista aparece de novo na próxima vez que abrir o plugin.
 
 ### Novo jogo
-**MyFriend.PET → Novo jogo** recomeça do zero. Depois de uma confirmação, apaga o álbum, o monstrinho atual, os
+**MyFriendPet → Novo jogo** recomeça do zero. Depois de uma confirmação, apaga o álbum, o monstrinho atual, os
 petiscos e as páginas, e deixa você escolher um novo inicial na mesma lista. O Modo Cuidado e as configurações de
 atualização mantêm seus valores. O item fica desativado enquanto não há monstrinho.
 
 ## Mostrar o monstrinho na tela de descanso
-Selecione **MyFriend.PET** em **Tela → Tela de descanso → Papel de parede** (em inglês: Screen → Sleep screen →
+Selecione **MyFriendPet** em **Tela → Tela de descanso → Papel de parede** (em inglês: Screen → Sleep screen →
 Wallpaper). Ao dormir, o aparelho mostra o monstrinho como ele está naquele momento (imagem parada, sem botões).
 Selecione outro papel de parede para voltar a ele.
 Funciona onde o KOReader controla a tela de descanso, como Kobo e Kindle sem anúncios.
-Também funciona com o plugin RandomImage instalado: o MyFriend.PET é mais uma escolha na mesma lista.
+Também funciona com o plugin RandomImage instalado: o MyFriendPet é mais uma escolha na mesma lista.
 
 ### Atualizar com a tela bloqueada
-Com o MyFriend.PET como papel de parede, **MyFriend.PET → Atualizar com a tela bloqueada** fica disponível. O
+Com o MyFriendPet como papel de parede, **MyFriendPet → Atualizar com a tela bloqueada** fica disponível. O
 aparelho acorda por um alarme, redesenha o monstrinho e volta a dormir. Cada atualização conta o tempo que passou,
 então um monstrinho com fome ou sujo aparece triste na tela de bloqueio. Opções:
 - Desligado (padrão)
@@ -79,13 +79,13 @@ A leitura move o jogo.
   para o álbum e aparece um monstrinho de outra família.
 
 ## Modo Cuidado
-Marque **MyFriend.PET → Modo Cuidado (tempo e carinho)**. Tempo e cuidado movem o jogo, não as páginas.
+Marque **MyFriendPet → Modo Cuidado (tempo e carinho)**. Tempo e cuidado movem o jogo, não as páginas.
 - A comida é à vontade.
 - Os prazos são 1, 3 e 3 dias (os dois últimos exigem bom cuidado para avançar).
 - A evolução depende da idade e do cuidado. Uma média de 50% ou mais, que cuidar uma vez por dia garante, dá a
   forma boa. Menos que isso dá a forma indicada em `evolves_bad`.
 - Ele vai embora depois de uns 4 dias sem comer, e o álbum guarda o que você descobriu. Ele só vai embora quando
-  você abre o MyFriend.PET, nunca durante uma atualização da tela de bloqueio.
+  você abre o MyFriendPet, nunca durante uma atualização da tela de bloqueio.
 
 Desmarque para voltar ao modo leitura.
 
@@ -175,9 +175,9 @@ pasta raiz `myfriendpet.koplugin`, mais um arquivo `.sha256`. O zip contém `_me
 ## Status para outros plugins
 Outros plugins do KOReader podem ler o monstrinho por `require("pluginshare").myfriendpet`. É um contrato público
 para desenvolvedores. É somente leitura: ler nunca altera o save, não grava arquivo e não usa a rede.
-Funciona com ou sem o MyFriend.PET como papel de parede selecionado.
+Funciona com ou sem o MyFriendPet como papel de parede selecionado.
 
-`Plugin_Share.myfriendpet` é uma tabela com `version` e `getStatus`. Ela só existe depois que o MyFriend.PET
+`Plugin_Share.myfriendpet` é uma tabela com `version` e `getStatus`. Ela só existe depois que o MyFriendPet
 iniciou, então uma entrada nula, um `getStatus` nulo e um resultado nulo significam "sem status". Confira se
 `version` é 1 e trate um valor maior como sem status. Chame de forma defensiva:
 
@@ -229,13 +229,13 @@ projetados para a hora atual. As páginas nunca são projetadas, porque só a le
 Adicionar um campo mantém `version`. Remover um campo, ou mudar o significado, o tipo ou a faixa de um campo, aumenta `version`.
 
 ## Licença
-MyFriend.PET usa a mesma licença do KOReader, a **GNU AGPL, versão 3** (`AGPL-3.0-only`). O texto completo
+MyFriendPet usa a mesma licença do KOReader, a **GNU AGPL, versão 3** (`AGPL-3.0-only`). O texto completo
 está no arquivo `COPYING`. Os monstrinhos que acompanham o plugin são desenhos originais, sob a mesma licença.
 Se for compartilhar o plugin com desenhos seus, evite personagens de jogos, animes ou filmes.
 
 ### Créditos
 O ciclo de despertar da tela bloqueada (agendador, ciclo e configuração do intervalo) é adaptado do
 [RandomImage](https://github.com/MarceloMachadoxD/randomimage.koplugin) (Marcelo Machado, AGPL-3.0-or-later).
-O autor detém os direitos autorais dos dois plugins, e o MyFriend.PET continua `AGPL-3.0-only`. A abordagem do
+O autor detém os direitos autorais dos dois plugins, e o MyFriendPet continua `AGPL-3.0-only`. A abordagem do
 RandomImage foi inspirada no "Active Sleep" do [WeatherLockscreen](https://github.com/loeffner/WeatherLockscreen),
 de Andreas Loesel (AGPL-3.0). Só essa ideia é reaproveitada, e o código não é copiado dele.

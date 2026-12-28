@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Wake-up scheduling decision. Pure: no KOReader requires, so it runs under busted.
 --
 -- Credit: the decision rule is adapted from the wake cycle of RandomImage

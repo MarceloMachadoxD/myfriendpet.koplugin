@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 
 local I18n = require("mfp_i18n")
 local G = require("spec.helpers.generator")
@@ -197,7 +197,7 @@ describe("mfp_i18n unit examples", function()
         assert.are.equal("Hi", t.tr("Hi"))
         assert.are.equal("Bye", t.tr("Bye"))
         assert.are.equal(1, #warnings)
-        assert.is_truthy(warnings[1]:find("MyFriend.PET:", 1, true))
+        assert.is_truthy(warnings[1]:find("MyFriendPet:", 1, true))
     end)
 
     it("reads no file for the value ../x", function()

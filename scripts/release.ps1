@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Builds the release zip of the MyFriend.PET plugin.
+  Builds the release zip of the MyFriendPet plugin.
 
 .DESCRIPTION
   Reads the version from _meta.lua, runs the busted tests (unless

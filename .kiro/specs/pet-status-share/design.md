@@ -138,7 +138,7 @@ Sprite rules:
   - `saved = pet or loadConfig():readSetting("pet")`. The in-memory state wins because it is newer than the disk. `LuaSettings:open` only reads.
   - `catalog` is used when loaded; otherwise `Monsters.load` fills it once and keeps it in the same module-level `catalog` variable, which also serves the game flow. `reload()` replaces it, so user edits to monsters are picked up the next time the player opens the pet or the album, as today. Cost note: the first call loads every `.txt` and decodes the PNGs; the manual checklist measures it on a Kindle.
   - Calls `Status.build{ saved, now = os.time(), care_mode = careMode(), catalog = catalog, translate = tr }`.
-  - Wrapped in `pcall`. On a raise, or on `nil, reason` for anything other than "no pet", logs `warn(...)` with the prefix `MyFriend.PET:` and returns nil.
+  - Wrapped in `pcall`. On a raise, or on `nil, reason` for anything other than "no pet", logs `warn(...)` with the prefix `MyFriendPet:` and returns nil.
   - Never calls `self:save`, `prepare`, `check`, `Game.complete`, `config:flush`, `saveSetting` or the scheduler.
 - `init`: in a `guard`, `Status.register(require("pluginshare"), getStatus)`; a `false, err` result is logged with `warn`.
 - `prepare()` is not used, because it runs `Game.complete` and `Game.update` on the real state.
@@ -147,7 +147,7 @@ Sprite rules:
 
 ```lua
 local share = require("pluginshare").myfriendpet
--- share is nil until MyFriend.PET has initialized (or when it is not installed)
+-- share is nil until MyFriendPet has initialized (or when it is not installed)
 local status = share and share.getStatus and share.getStatus()
 -- nil when there is no pet
 -- {
@@ -195,7 +195,7 @@ No new persistent data. The Saved_State is unchanged. The returned Status is bui
 | Situation | Result |
 | --- | --- |
 | Save nil, not a table, or no valid `monster` | returns nil, no warning |
-| Missing or wrong-typed need or `updated_at` of the wrong type | returns nil, warning `MyFriend.PET: status: ...` |
+| Missing or wrong-typed need or `updated_at` of the wrong type | returns nil, warning `MyFriendPet: status: ...` |
 | Any raise inside `build` (including the translator) | caught by `pcall`, returns nil, warning |
 | Frame build raises (bad character, too large) | `sprite = nil`, the rest of the Status is returned |
 | Icon build raises | `sprite.icon = nil`, the sprite and the rest of the Status are returned |
@@ -238,7 +238,7 @@ The steering rule (requirements 12.5 to 12.7) is text and is checked in review, 
 2. With no `pet` in `myfriendpet.lua`, it returns nil and the file is not created.
 3. Compare the file before and after several calls: modification time and `updated_at` do not change. Let two hours pass: the returned needs fall, the saved ones do not.
 4. With RandomImage as the wallpaper and `screensaver_type` not `myfriendpet`, the call still returns a Status.
-5. Pre-create `pluginshare.myfriendpet = { other = 1 }` in a test plugin loaded before MyFriend.PET: after init, `other` is still there and `version` and `getStatus` are set.
+5. Pre-create `pluginshare.myfriendpet = { other = 1 }` in a test plugin loaded before MyFriendPet: after init, `other` is still there and `version` and `getStatus` are set.
 6. Open a PNG-only monster (`tuquito`, `tucanito`, `tucano`): `sprite` is nil. Open `tucovo`: `sprite` is set and the blocks paint the same drawing as the monster view. Make `tucovo` hungry and sleep it: `sprite.icon` holds the `sad` and `sleeping` icons, as in the monster view. Open a monster with every pose drawn: `icon` is nil.
 7. In English and in Portuguese (Brazil): `phrase` is in the KOReader language.
 

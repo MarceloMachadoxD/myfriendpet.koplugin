@@ -2,13 +2,13 @@
 ## Language
 - Comments, identifiers, constants, log messages and error messages (including `assert` messages) are in English.
 - UI text is also written in English in the code. It goes through the translation layer (see `product.md`).
-- Keep the log prefix `MyFriend.PET:`.
+- Keep the log prefix `MyFriendPet:`.
 - Steering files are in English.
 ## Style
 - Start every Lua file with the two header lines:
   ```
   -- SPDX-License-Identifier: AGPL-3.0-only
-  -- Copyright (C) 2026 autores do MyFriend.PET
+  -- Copyright (C) 2026 autores do MyFriendPet
   ```
 - Put a one-line comment above each module's purpose, right after the header (for example `-- Game rules. No UI: numbers only.`).
 - State the rule in plain words. Comment the why: KOReader and device quirks, balance choices, and rules that are not obvious (for example why a page does not count).

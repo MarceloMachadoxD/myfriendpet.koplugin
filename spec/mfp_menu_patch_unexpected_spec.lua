@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Property tests for mfp_menu_patch.inject on unexpected menu structures.
 local MenuPatch = require("mfp_menu_patch")
 local G = require("spec.helpers.generator")
@@ -95,7 +95,7 @@ describe("mfp_menu_patch unexpected structures", function()
             else menu = cyclic(rng) end
 
             local before = copy(menu)
-            local item = { text = "MyFriend.PET", radio = true }
+            local item = { text = "MyFriendPet", radio = true }
             local ok, result = pcall(MenuPatch.inject, menu, item)
 
             assert.is_true(ok)

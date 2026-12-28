@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Scan: a monster is created only through one Game.start call in main.lua.
 
 local function readLines(path)

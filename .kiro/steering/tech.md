@@ -29,16 +29,16 @@
 - Run the tests on a PC from the plugin root with `busted`. Set `MFP_SEED=<number>` to repeat a failing run. A failed property prints its seed.
 - Pure modules take time (`os.time()` passed by the caller), the random source (`rand` in `mfp_game`), the file reader and the language as injected parameters.
 - Shell and UI modules (`main`, `mfp_view`, `mfp_album`, `mfp_starter`, `mfp_monsters` PNG loading) are tested on the KOReader emulator and on a real device. The RTC wake-up only works on a device.
-- Manual checklist for changes. Run `busted` first, then run it on the emulator once in English and once in Portuguese (Brazil): open the monster, open the album, switch monster, toggle Care Mode, select and deselect MyFriend.PET in Screen > Sleep screen > Wallpaper, add a `.txt` and a `.png` monster, then feed, play, clean and sleep. In English, no Portuguese text may show. In Portuguese, no English text may show except the plugin name, monster names and strings identical in both languages.
-- Page counting and wake-up on the emulator: open a book and flip forward by 1 and 2 pages at least 5 s apart (treats count). Flip faster, go back and skip pages (no count). Check that the wake-up is scheduled only with MyFriend.PET selected as wallpaper, a nonzero interval and a battery at or above the threshold (default 20%), and that only one task is pending. The RTC part needs a device.
-- Wake cycle on a real Kindle (the RTC part does not work on the emulator). Select MyFriend.PET as wallpaper and run these checks, reading `crash.log` or the KOReader log for `MyFriend.PET:` lines:
+- Manual checklist for changes. Run `busted` first, then run it on the emulator once in English and once in Portuguese (Brazil): open the monster, open the album, switch monster, toggle Care Mode, select and deselect MyFriendPet in Screen > Sleep screen > Wallpaper, add a `.txt` and a `.png` monster, then feed, play, clean and sleep. In English, no Portuguese text may show. In Portuguese, no English text may show except the plugin name, monster names and strings identical in both languages.
+- Page counting and wake-up on the emulator: open a book and flip forward by 1 and 2 pages at least 5 s apart (treats count). Flip faster, go back and skip pages (no count). Check that the wake-up is scheduled only with MyFriendPet selected as wallpaper, a nonzero interval and a battery at or above the threshold (default 20%), and that only one task is pending. The RTC part needs a device.
+- Wake cycle on a real Kindle (the RTC part does not work on the emulator). Select MyFriendPet as wallpaper and run these checks, reading `crash.log` or the KOReader log for `MyFriendPet:` lines:
   - Lock with a short custom interval (5 minutes), wait the interval and see the monster change, then see the Kindle go back to sleep.
   - Repeat while charging (timer path): the monster changes and the device stays awake.
   - Wake the device before the alarm and confirm it stays awake and the alarm does not suspend it.
   - Set the battery threshold above the battery level and confirm no wake-up happens. Confirm that charging ignores the threshold.
   - Switch to another wallpaper and confirm the pending alarm is cancelled and "Refresh while locked" is disabled.
   - Confirm that only one task is pending after several lock and unlock cycles.
-  - Log lines of one RTC wake cycle, in the order they appear (each starts with `MyFriend.PET: `; the text in parentheses varies):
+  - Log lines of one RTC wake cycle, in the order they appear (each starts with `MyFriendPet: `; the text in parentheses varies):
     1. `onSuspend` (the user locks the device)
     2. `refresh: supported=true selected=true interval=... -> schedule=true`
     3. `scheduling the next wake-up in N s (charging=false)`
@@ -54,13 +54,13 @@
     - Line 5 is last: the poll or the guard failed. Look for `onResume failed` or `runCycle failed`.
     - Line 6 is last: `runCycle` raised. Look for `runCycle failed: ...`.
     - Line 7 is last: a step raised outside the guards, or the log was cut by a crash.
-    - A `cycle: redraw failed: ...` line (shown as `MyFriend.PET: MyFriend.PET: cycle: ...`) means the image was not drawn. The cycle still schedules and suspends, so line 9 reads `shown=false`.
+    - A `cycle: redraw failed: ...` line (shown as `MyFriendPet: MyFriendPet: cycle: ...`) means the image was not drawn. The cycle still schedules and suspends, so line 9 reads `shown=false`.
     - Line 9 is last: the settle timer did not run or the device was suspended by another path.
     - `not suspending: the user is using the device` instead of line 10: the screen saver was closed during the 5 s wait, or the wallpaper changed. This is correct behavior.
     - `onResume: user wake-up, cancelling the pending alarm` instead of line 5: the user woke the device before the alarm. This is correct behavior.
   - Charging timer path: `scheduling the next wake-up in N s (charging=true)`, then `charging timer fired`, `wake cycle started (suspend=false)`, and either `charging timer: our image is not on screen, nothing to refresh` or the redraw, then `wake cycle finished: ... suspended=false`. There is no `suspending` line.
-- Wallpaper entry on the emulator and a device: select MyFriend.PET in the Wallpaper list with RandomImage installed and again without it, lock the device and check that the monster shows. Select another wallpaper (including the RandomImage one) and check that it behaves as usual, that "Refresh while locked" is disabled, and that no wake-up is queued. Check that `screensaver_type` goes back to its previous value after each lock (log has no `MyFriend.PET:` warning).
-- Monster loading on the emulator: add a `.txt` monster whose `evolves_to` or `evolves_bad` names a missing id and confirm the log has one `MyFriend.PET:` warning per broken link, and that KOReader keeps running.
+- Wallpaper entry on the emulator and a device: select MyFriendPet in the Wallpaper list with RandomImage installed and again without it, lock the device and check that the monster shows. Select another wallpaper (including the RandomImage one) and check that it behaves as usual, that "Refresh while locked" is disabled, and that no wake-up is queued. Check that `screensaver_type` goes back to its previous value after each lock (log has no `MyFriendPet:` warning).
+- Monster loading on the emulator: add a `.txt` monster whose `evolves_to` or `evolves_bad` names a missing id and confirm the log has one `MyFriendPet:` warning per broken link, and that KOReader keeps running.
 - Pose icons on the emulator: open `tucovo` (a `.txt` with only `[normal]`) or `tuquito` (a one-frame PNG), then feed, play, clean and sleep it. Confirm the eating, happy and sleeping icons show at the top right of the drawing, the sad icon shows when it is hungry or dirty, and that `tucano` (all poses drawn) shows no icon.
 - Starter screen and New game on the emulator (no monster is created automatically):
   - Delete `myfriendpet.lua`, open the monster: the starter screen lists every Starter. Back out: no file is written and the next open shows it again. Open the Album with no monster: the starter screen shows.
@@ -77,7 +77,7 @@
   2. With no `pet` in `myfriendpet.lua`, it returns nil and the file is not created.
   3. Compare the file before and after several calls: modification time and `updated_at` do not change. Let two hours pass: the returned needs fall, the saved ones do not.
   4. With RandomImage as the wallpaper and `screensaver_type` not `myfriendpet`, the call still returns a Status.
-  5. Pre-create `pluginshare.myfriendpet = { other = 1 }` in a test plugin loaded before MyFriend.PET: after init, `other` is still there and `version` and `getStatus` are set.
+  5. Pre-create `pluginshare.myfriendpet = { other = 1 }` in a test plugin loaded before MyFriendPet: after init, `other` is still there and `version` and `getStatus` are set.
   6. Open a PNG-only monster (`tuquito`, `tucanito`, `tucano`): `sprite` is nil. Open `tucovo`: `sprite` is set and its blocks paint the same drawing as the monster view. Make `tucovo` hungry and put it to sleep: `sprite.icon` holds the `sad` and `sleeping` icons, as in the monster view. Open a monster with every pose drawn: `icon` is nil.
   7. In English and in Portuguese (Brazil): `phrase` is in the KOReader language.
 - Release: `scripts/release.ps1` builds the zip (runs `busted` unless `-SkipTests`). Check that it holds both READMEs, `monsters/` and `l10n/`.

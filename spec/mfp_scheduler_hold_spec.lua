@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Property test for the auto-suspend hold of mfp_scheduler, with fake injected objects.
 local Scheduler = require("mfp_scheduler")
 local Wakeup = require("mfp_wakeup")

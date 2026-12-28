@@ -8,7 +8,7 @@ Audit the wake cycle against RandomImage and KOReader master, fix clear defects,
 
 - [x] 1. Audit the cycle and fix clear defects
   - [x] 1.1 Write `.kiro/specs/cycle-parity/audit.md`
-    - Table columns: difference, RandomImage behavior, MyFriend.PET behavior, risk (low/medium/high), recommended action
+    - Table columns: difference, RandomImage behavior, MyFriendPet behavior, risk (low/medium/high), recommended action
     - Cover every item of Requirement 1.2 and 1.3, line by line, and cite the KOReader master files checked
     - _Requirements: 1.1, 1.2, 1.3, 1.4_
 
@@ -39,12 +39,12 @@ Audit the wake cycle against RandomImage and KOReader master, fix clear defects,
 - [x] 4. Checkpoint
   - [x] 4.1 Run the checks and update the steering file
     - Run `busted`, `luajit -bl main.lua`, and `scripts/release.ps1 -SkipTests`
-    - Add the `MyFriend.PET:` log lines to look for to the manual Kindle checklist in `.kiro/steering/tech.md` (for example `wake cycle started`, `onResume: scheduled wake-up`, `old sleep screen closed after N s`, `suspending after the wake cycle`, `not suspending`, `wake cycle finished`)
+    - Add the `MyFriendPet:` log lines to look for to the manual Kindle checklist in `.kiro/steering/tech.md` (for example `wake cycle started`, `onResume: scheduled wake-up`, `old sleep screen closed after N s`, `suspending after the wake cycle`, `not suspending`, `wake cycle finished`)
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 3.2, 3.3_
 
-- [ ] 5. Commit locally
-  - [-] 5.1 Create local commits, no push
+- [x] 5. Commit locally
+  - [x] 5.1 Create local commits, no push
     - One logical change per commit, `module: imperative summary`: `docs` for `audit.md`, each fix by module, `main` for the light redraw, `spec` for the test, `steering` for `tech.md`
     - _Requirements: 3.2_
 

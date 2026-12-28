@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Typed access to the refresh interval and the battery threshold. Pure: no KOReader requires, so it runs under busted.
 --
 -- Credit: adapted from ri_settings.lua of RandomImage (author Marcelo Machado,
@@ -75,7 +75,7 @@ end
 
 function Settings:_warn(msg)
     if type(self.log) == "function" then
-        pcall(self.log, "MyFriend.PET: " .. tostring(msg))
+        pcall(self.log, "MyFriendPet: " .. tostring(msg))
     end
 end
 

@@ -8,7 +8,7 @@ This feature adds two things. When the player has no monster yet, the plugin sho
 
 ## Glossary
 
-- **Plugin**: the MyFriend.PET KOReader plugin.
+- **Plugin**: the MyFriendPet KOReader plugin.
 - **Save**: the `pet` state kept in `myfriendpet.lua`, holding the monster, its needs, treats, pages, progress and album.
 - **No_Monster_State**: the condition where the Save has no `pet` entry.
 - **Starter**: a monster id listed in `catalog.starters`, the first form of a family.
@@ -17,8 +17,8 @@ This feature adds two things. When the player has no monster yet, the plugin sho
 - **Confirmation_Dialog**: the dialog shown before New_Game, which warns that the album will be erased.
 - **Album**: the record of discovered monsters kept in the Save.
 - **Catalog**: the set of valid monsters loaded from the bundled and user monster files.
-- **Plugin_Menu**: the Tools > MyFriend.PET menu.
-- **Sleep_Screen**: the lock-screen image drawn by the Plugin when MyFriend.PET is the selected wallpaper.
+- **Plugin_Menu**: the Tools > MyFriendPet menu.
+- **Sleep_Screen**: the lock-screen image drawn by the Plugin when MyFriendPet is the selected wallpaper.
 
 ## Requirements
 
@@ -97,7 +97,7 @@ This feature adds two things. When the player has no monster yet, the plugin sho
 #### Acceptance Criteria
 
 1. IF the Catalog has no Starters, THEN THE Plugin SHALL show the existing "No valid monsters." message and SHALL NOT show the Starter_Screen.
-2. IF writing the Save to disk fails, THEN THE Plugin SHALL log a warning with the prefix `MyFriend.PET:` and keep KOReader running.
+2. IF writing the Save to disk fails, THEN THE Plugin SHALL log a warning with the prefix `MyFriendPet:` and keep KOReader running.
 3. THE Plugin SHALL NOT modify or delete user monster files in `koreader/myfriendpet/` during New_Game.
 4. THE Plugin SHALL NOT use the network during the Starter_Screen or New_Game.
 

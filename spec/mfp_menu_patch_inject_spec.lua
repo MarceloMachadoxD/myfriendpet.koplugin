@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 
 -- Property test for mfp_menu_patch.inject: adding one item touches nothing else.
 -- Feature: wallpaper-menu-entry, Property 2.
@@ -75,7 +75,7 @@ describe("mfp_menu_patch.inject property", function()
             local menu, list = buildMenu(rng)
             local before = snapshot(list)
             local count = #list
-            local item = { text = "MyFriend.PET", radio = true, callback = function() end }
+            local item = { text = "MyFriendPet", radio = true, callback = function() end }
 
             assert.are.equal("injected", MenuPatch.inject(menu, item))
 

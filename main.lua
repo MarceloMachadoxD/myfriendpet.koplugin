@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Plugin class: menu, gesture action, page counting, sleep screen and lock-screen wake-up.
 
 local ConfirmBox = require("ui/widget/confirmbox")
@@ -59,11 +59,11 @@ local CLOSE_POLL_LIMIT = 10
 
 -- Log helpers. A failing log call must never break the caller.
 local function info(msg)
-    pcall(function() logger.info("MyFriend.PET: " .. tostring(msg)) end)
+    pcall(function() logger.info("MyFriendPet: " .. tostring(msg)) end)
 end
 
 local function warn(msg)
-    pcall(function() logger.warn("MyFriend.PET: " .. tostring(msg)) end)
+    pcall(function() logger.warn("MyFriendPet: " .. tostring(msg)) end)
 end
 
 -- Runs fn(...) and logs a failure instead of raising it. Every event handler
@@ -123,7 +123,7 @@ local MyFriendPet = WidgetContainer:extend{
 -- Radio item for KOReader's Screen > Sleep screen > Wallpaper list.
 local function wallpaperItem()
     return {
-        text_func = function() return tr("MyFriend.PET") end,
+        text_func = function() return tr("MyFriendPet") end,
         radio = true,
         [MenuPatch.MARK] = true,
         checked_func = function()
@@ -132,7 +132,7 @@ local function wallpaperItem()
         callback = function()
             G_reader_settings:saveSetting("screensaver_type", MenuPatch.TYPE)
             local ok, err = pcall(function() G_reader_settings:flush() end)
-            if not ok then logger.warn("MyFriend.PET: failed to save the wallpaper choice", err) end
+            if not ok then logger.warn("MyFriendPet: failed to save the wallpaper choice", err) end
         end,
     }
 end
@@ -151,9 +151,9 @@ local function patchWallpaperMenu()
             if dofile == patched then dofile = originalDofile end
             local ok, status = pcall(MenuPatch.inject, results[1], wallpaperItem())
             if not ok then
-                logger.warn("MyFriend.PET: wallpaper menu patch failed", status)
+                logger.warn("MyFriendPet: wallpaper menu patch failed", status)
             elseif status == "not_found" then
-                logger.warn("MyFriend.PET: wallpaper menu patch failed: Wallpaper list not found")
+                logger.warn("MyFriendPet: wallpaper menu patch failed: Wallpaper list not found")
             end
         end
         return (unpack or table.unpack)(results, 1, results.n)
@@ -182,7 +182,7 @@ local function installSleepScreen(plugin)
         -- harmless one and the previous value is restored right after.
         local called, err = MenuPatch.callWithType(G_reader_settings, key,
             MenuPatch.HARMLESS_TYPE, original, screen, event, ...)
-        if not called then logger.warn("MyFriend.PET: original sleep screen setup failed", err) end
+        if not called then logger.warn("MyFriendPet: original sleep screen setup failed", err) end
         if not screen.ui then return end
         local ok, new = pcall(plugin.takePhoto, plugin)
         if ok and new then
@@ -192,7 +192,7 @@ local function installSleepScreen(plugin)
             screen.screensaver_type, screen.image, screen.image_file = "cover", photo, nil
             screen.screensaver_background, screen.show_message = "white", false
         elseif not ok then
-            logger.warn("MyFriend.PET: sleep screen failed", new)
+            logger.warn("MyFriendPet: sleep screen failed", new)
         end
     end
 end
@@ -374,7 +374,7 @@ function MyFriendPet:init()
             return text
         end,
         getLanguage = function() return G_reader_settings:readSetting("language") end,
-        warn = function(message) logger.warn("MyFriend.PET:", message) end,
+        warn = function(message) logger.warn("MyFriendPet:", message) end,
     }
     installSleepScreen(self)
     patchWallpaperMenu()
@@ -390,7 +390,7 @@ function MyFriendPet:init()
     end)
     lfs.mkdir(USER_FOLDER)
     Dispatcher:registerAction("myfriendpet_open",
-        { category = "none", event = "OpenMyFriendPet", title = "MyFriend.PET", general = true })
+        { category = "none", event = "OpenMyFriendPet", title = "MyFriendPet", general = true })
     self.ui.menu:registerToMainMenu(self)
 end
 
@@ -405,7 +405,7 @@ function MyFriendPet:save(changed)
     config:saveSetting("pet", pet)
     if changed == false then return end
     local ok, err = pcall(function() config:flush() end)
-    if not ok then logger.warn("MyFriend.PET: failed to save the state", err) end
+    if not ok then logger.warn("MyFriendPet: failed to save the state", err) end
 end
 
 -- Opens the settings file once and returns it.
@@ -571,7 +571,7 @@ function MyFriendPet:newGame()
             local cfg = loadConfig()
             cfg:delSetting("pet")
             local ok, err = pcall(function() cfg:flush() end)
-            if not ok then logger.warn("MyFriend.PET: failed to erase the saved game", err) end
+            if not ok then logger.warn("MyFriendPet: failed to erase the saved game", err) end
             pet = nil
             if scheduler then guard("refresh", function() scheduler:refresh() end) end
             self:chooseStarter(function() self:open() end)
@@ -713,7 +713,7 @@ end
 
 function MyFriendPet:addToMainMenu(menu_items)
     menu_items.myfriendpet = {
-        text = "MyFriend.PET",
+        text = "MyFriendPet",
         sorting_hint = "tools",
         sub_item_table = {
             { text_func = function() return tr("View my monster") end,

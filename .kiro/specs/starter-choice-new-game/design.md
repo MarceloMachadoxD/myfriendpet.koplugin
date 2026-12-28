@@ -97,7 +97,7 @@ OK button: `tr("Erase and start over")`. Cancel uses KOReader's own "Cancel".
 
 | Situation without a monster | Behavior |
 | --- | --- |
-| Lock with MyFriend.PET selected | `takePhoto()` returns nil, setup keeps "disable", log has no extra warning |
+| Lock with MyFriendPet selected | `takePhoto()` returns nil, setup keeps "disable", log has no extra warning |
 | Page turn | `prepare()` is false, nothing counted |
 | Alarm fires | cannot happen: `selected` is false, so nothing is scheduled; a stale alarm runs one cycle whose redraw fails, then `refresh()` cancels |
 
@@ -116,7 +116,7 @@ sleeping false, updated_at = born_at = now, plus the Care Mode fields from reset
 ## Error Handling
 
 - Empty Catalog (no Starters): existing "No valid monsters." message with the load errors; no Starter_Screen.
-- Flush failure on pick or New game: `pcall`, `logger.warn("MyFriend.PET: ...")`, KOReader keeps running. After a failed erase the in-memory state is already empty, so the player can pick; the old `pet` can reappear after a restart. This is logged.
+- Flush failure on pick or New game: `pcall`, `logger.warn("MyFriendPet: ...")`, KOReader keeps running. After a failed erase the in-memory state is already empty, so the player can pick; the old `pet` can reappear after a restart. This is logged.
 - `Game.start` with an unknown id returns `nil`; `chooseStarter` shows nothing and logs a warning (cannot happen from the list, only from a race with `reload()`).
 - `scheduler:refresh()` calls go through `guard`.
 - A damaged `pet` entry (not a table, or no `monster`) counts as No_Monster_State and the player is asked to pick. The unreadable entry is replaced on the next pick.

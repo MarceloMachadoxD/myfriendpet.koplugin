@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 
 -- Builds a small test Catalog without KOReader, the same shape mfp_monsters builds.
 local Catalog = {}

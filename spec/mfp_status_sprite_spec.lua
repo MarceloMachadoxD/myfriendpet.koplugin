@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Tests for mfp_status: the Sprite and its pose icon come from the monster rows.
 local Game = require("mfp_game")
 local Frame = require("mfp_frame")

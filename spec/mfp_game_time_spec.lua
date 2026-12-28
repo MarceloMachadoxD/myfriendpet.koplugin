@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Tests for the time-dependent rules of mfp_game: update, care, mood and resetCare.
 local Game = require("mfp_game")
 local G = require("helpers.generator")

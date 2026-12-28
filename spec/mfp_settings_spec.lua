@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 
 -- Tests for mfp_settings: interval validation, defaults and storage.
 local Settings = require("mfp_settings")
@@ -81,7 +81,7 @@ describe("mfp_settings", function()
         assert.is_true(s:setIntervalMinutes(60))
         assert.are.equal(60, s:getIntervalMinutes())
         assert.are.equal(1, #logs)
-        assert.is_truthy(logs[1]:find("^MyFriend%.PET:"))
+        assert.is_truthy(logs[1]:find("^MyFriendPet:"))
     end)
 
     it("flushes after an accepted value and not after a rejected one", function()

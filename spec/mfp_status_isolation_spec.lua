@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Tests for mfp_status isolation: the saved state is not modified (Property 5).
 -- Properties 6 and 10 are appended below as their own describe blocks.
 local Status = require("mfp_status")

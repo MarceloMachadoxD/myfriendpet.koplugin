@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 
 -- Album: one family per row; undiscovered monsters appear as shadows.
 local Blitbuffer = require("ffi/blitbuffer")

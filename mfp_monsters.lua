@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 
 -- Loads monsters from .txt (character drawing) and .png (frame strip) files.
 local Blitbuffer = require("ffi/blitbuffer")
@@ -128,14 +128,14 @@ function Monsters.load(folders)
         else
             local reason = tostring(m):gsub("^.*%.lua:%d+: ", "")
             table.insert(catalog.errors, id .. ": " .. reason)
-            logger.warn("MyFriend.PET: ignoring monster " .. id .. ": " .. reason)
+            logger.warn("MyFriendPet: ignoring monster " .. id .. ": " .. reason)
         end
     end
     table.sort(catalog.ids)
     catalog.starters = Monsters.starters(catalog)
     catalog.families = Monsters.families(catalog)
     for _, message in ipairs(Game.brokenLinks(catalog)) do
-        logger.warn("MyFriend.PET: " .. message)
+        logger.warn("MyFriendPet: " .. message)
     end
     return catalog
 end

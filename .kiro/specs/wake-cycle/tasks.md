@@ -47,7 +47,7 @@ Add the pure modules `mfp_settings`, `mfp_cycle` and `mfp_scheduler`, change `mf
 
 - [x] 3. Create the pure module `mfp_cycle.lua`
   - [x] 3.1 Implement `mfp_cycle.lua`
-    - `Cycle.run(deps)` with the order state, battery check, redraw, schedule, `user_woke`, suspend; every step through a local `guarded` using `pcall`; log lines with the `MyFriend.PET:` prefix; result `{ shown, rescheduled, suspended }` as booleans
+    - `Cycle.run(deps)` with the order state, battery check, redraw, schedule, `user_woke`, suspend; every step through a local `guarded` using `pcall`; log lines with the `MyFriendPet:` prefix; result `{ shown, rescheduled, suspended }` as booleans
     - Low battery only when battery and threshold are numbers, `battery < threshold` and `charging` is not true; a failing `user_woke` counts as false; a non-table `deps` counts as `{}`
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 6.3, 7.7, 8.1, 8.2, 8.3, 8.4_
 

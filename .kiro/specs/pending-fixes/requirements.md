@@ -2,13 +2,13 @@
 
 ## Introduction
 
-This spec closes six gaps between the MyFriend.PET steering files and the current code. The gaps are: the inconsistent abandon deadline in Care Mode, the missing automated tests, the non-deterministic game rules, the missing function comments in `mfp_game`, the missing repository hygiene files, and the missing disk flush after pet actions.
+This spec closes six gaps between the MyFriendPet steering files and the current code. The gaps are: the inconsistent abandon deadline in Care Mode, the missing automated tests, the non-deterministic game rules, the missing function comments in `mfp_game`, the missing repository hygiene files, and the missing disk flush after pet actions.
 
 Assumption: the documented value of "about 4 days" without food is correct, so the code is aligned to the documentation and not the other way around.
 
 ## Glossary
 
-- **Plugin**: the MyFriend.PET KOReader plugin in `myfriendpet.koplugin`.
+- **Plugin**: the MyFriendPet KOReader plugin in `myfriendpet.koplugin`.
 - **Game_Module**: the file `mfp_game.lua`, which holds the pure game rules.
 - **Shell**: the modules `main`, `mfp_view`, `mfp_album` and `mfp_monsters`, which touch KOReader.
 - **Pet_State**: the saved table `pet` that holds the stats, treats, pages, album and Care Mode fields.

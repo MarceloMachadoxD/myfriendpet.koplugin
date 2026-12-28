@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Consistency of the translation files with the tr()/N_() strings in the sources.
 
 local I18n = require("mfp_i18n")

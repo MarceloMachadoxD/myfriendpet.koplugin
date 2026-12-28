@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Module boundaries: pure modules stay free of KOReader requires and ship in the release.
 local PURE = { "mfp_game", "mfp_i18n", "mfp_format", "mfp_pages", "mfp_wakeup", "mfp_frame",
     "mfp_menu_patch", "mfp_settings", "mfp_cycle", "mfp_scheduler", "mfp_status" }

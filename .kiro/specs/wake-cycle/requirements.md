@@ -2,9 +2,9 @@
 
 ## Introduction
 
-MyFriend.PET refreshes the monster image on the lock screen with a wake-up in `main.lua` (`scheduleWakeUp`, `wakeUp`, `cancelWakeUp`) and the decision function `Wakeup.shouldSchedule`. Intervals are Off, 1 h, 2 h and 4 h. The alarm callback only redraws the widget in place and never suspends the device again. It does not simulate the resume that a Kindle needs after an RTC alarm, it does not wait for KOReader to close the old sleep screen, it uses no timer while charging (the RTC alarm never fires while charging), it does not check whether the user woke the device, and the battery limit is fixed.
+MyFriendPet refreshes the monster image on the lock screen with a wake-up in `main.lua` (`scheduleWakeUp`, `wakeUp`, `cancelWakeUp`) and the decision function `Wakeup.shouldSchedule`. Intervals are Off, 1 h, 2 h and 4 h. The alarm callback only redraws the widget in place and never suspends the device again. It does not simulate the resume that a Kindle needs after an RTC alarm, it does not wait for KOReader to close the old sleep screen, it uses no timer while charging (the RTC alarm never fires while charging), it does not check whether the user woke the device, and the battery limit is fixed.
 
-This feature replaces that implementation with the wake cycle of the author's own plugin RandomImage (`ri_scheduler.lua`, `ri_cycle.lua`, `ri_core.lua`, `ri_settings.lua`, `ri_menu.lua`, `main.lua`), adapted to MyFriend.PET names and rules. The author is the copyright holder of both plugins, so the code may be adapted. MyFriend.PET stays AGPL-3.0-only.
+This feature replaces that implementation with the wake cycle of the author's own plugin RandomImage (`ri_scheduler.lua`, `ri_cycle.lua`, `ri_core.lua`, `ri_settings.lua`, `ri_menu.lua`, `main.lua`), adapted to MyFriendPet names and rules. The author is the copyright holder of both plugins, so the code may be adapted. MyFriendPet stays AGPL-3.0-only.
 
 Dependency: this feature assumes the `wallpaper-menu-entry` spec is implemented first. That spec removes `myfriendpet_sleep_screen` and the "Show on sleep screen" item, and makes `screensaver_type == "myfriendpet"` the only switch for the sleep screen. This feature reads that switch and keeps every decision of that spec, except the fixed 20% battery limit in its Requirement 3.2, which becomes the configurable threshold below (default 20%).
 
@@ -16,7 +16,7 @@ Decisions taken by the author:
 
 ## Glossary
 
-- **Plugin**: the MyFriend.PET KOReader plugin.
+- **Plugin**: the MyFriendPet KOReader plugin.
 - **Plugin_Type**: the string `"myfriendpet"` stored in the KOReader setting `screensaver_type`.
 - **Plugin_Image**: the monster image the Plugin puts on the sleep screen, built by `View.photo` through `takePhoto`.
 - **Interval**: the refresh period in whole minutes, stored in `G_reader_settings` key `myfriendpet_interval`. The value 0 means off.
@@ -30,7 +30,7 @@ Decisions taken by the author:
 - **Charging_Timer**: a `UIManager` timer that replaces the RTC alarm while the device charges.
 - **Supported_Device**: a Kindle whose `Device.wakeup_mgr` exists.
 - **Pure_Module**: a module with no KOReader `require` (`mfp_wakeup`, `mfp_settings`, `mfp_cycle`, `mfp_scheduler`).
-- **Log_Prefix**: the English prefix `MyFriend.PET:` on every log line.
+- **Log_Prefix**: the English prefix `MyFriendPet:` on every log line.
 
 ## Requirements
 
@@ -151,7 +151,7 @@ Decisions taken by the author:
 1. THE Plugin SHALL give every new file that adapts RandomImage code (`mfp_scheduler.lua`, `mfp_cycle.lua`, `mfp_settings.lua`) a `Credit:` paragraph in its header comment.
 2. THE `Credit:` paragraph SHALL name RandomImage, the author Marcelo Machado, the original license AGPL-3.0-or-later, the URL https://github.com/MarceloMachadoxD/randomimage.koplugin, and state that the code is adapted by the same author.
 3. THE `Credit:` paragraph SHALL state that the approach in RandomImage was inspired by "Active Sleep" in WeatherLockscreen by Andreas Loesel (AGPL-3.0, https://github.com/loeffner/WeatherLockscreen), and that only the idea is reused.
-4. THE Plugin SHALL keep the SPDX header `AGPL-3.0-only` and the line `Copyright (C) 2026 autores do MyFriend.PET` in every new file, and SHALL declare in the README license section that the author holds the copyright of both plugins.
+4. THE Plugin SHALL keep the SPDX header `AGPL-3.0-only` and the line `Copyright (C) 2026 autores do MyFriendPet` in every new file, and SHALL declare in the README license section that the author holds the copyright of both plugins.
 5. THE steering file `comments.md` SHALL replace the rule "The code is original" and the line "If code is ever copied..." with a rule that code adapted from the author's own RandomImage carries the `Credit:` paragraph, and that code from other authors keeps its original notice.
 6. THE steering file `tech.md` SHALL replace "Write original code" with a text that allows adapted code from the author's own projects and keeps the original monster art rule.
 7. THE steering file `reference.md` SHALL describe the WakeupMgr, Lock-screen refresh and Low battery sections with the new flow, and credit RandomImage and WeatherLockscreen.

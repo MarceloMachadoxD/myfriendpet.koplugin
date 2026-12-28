@@ -48,7 +48,7 @@ Add `Game.start` and `Game.hasSave` to `mfp_game`, a Starter_Screen in a new she
   - [x] 4.2 Add `chooseStarter(after)` and use it in `open()` and `openAlbum()`
     - When `#catalog.starters == 0` show the existing "No valid monsters." message
     - When `needsStarter()` call `Starter.show`; on pick set `pet = Game.start(...)`, `self:save(true)`, `scheduler:refresh()` inside `guard`, then call `after()`
-    - An unknown id from `Game.start` logs a `MyFriend.PET:` warning and shows nothing
+    - An unknown id from `Game.start` logs a `MyFriendPet:` warning and shows nothing
     - _Requirements: 1.1, 1.2, 1.5, 1.6, 1.7, 1.9, 1.10, 6.1, 6.2_
   - [x] 4.3 Add `newGame()` and the "New game" menu entry
     - `ConfirmBox` with the text from the design, OK text `tr("Erase and start over")`

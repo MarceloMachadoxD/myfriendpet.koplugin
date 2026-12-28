@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Property and example tests of Game.start (starter choice, new game). No KOReader.
 local Game = require("mfp_game")
 local G = require("helpers.generator")

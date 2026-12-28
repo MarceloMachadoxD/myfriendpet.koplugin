@@ -2,13 +2,13 @@
 
 ## Introduction
 
-Other KOReader plugins cannot read the pet today. The first consumer is `randomimage.koplugin`, which will be the wallpaper instead of MyFriend.PET and will draw a strip over its image with four need bars, the battery and a small sprite of the pet.
+Other KOReader plugins cannot read the pet today. The first consumer is `randomimage.koplugin`, which will be the wallpaper instead of MyFriendPet and will draw a strip over its image with four need bars, the battery and a small sprite of the pet.
 
-This feature makes the Plugin publish a read-only status through KOReader's `pluginshare` table. A consumer calls one function and gets a plain table with the monster, its four needs projected up to now, its pose, its mood phrase and a small sprite. Reading the status never changes the saved game, never touches the network or the scheduler, and works whether or not MyFriend.PET is the selected wallpaper.
+This feature makes the Plugin publish a read-only status through KOReader's `pluginshare` table. A consumer calls one function and gets a plain table with the monster, its four needs projected up to now, its pose, its mood phrase and a small sprite. Reading the status never changes the saved game, never touches the network or the scheduler, and works whether or not MyFriendPet is the selected wallpaper.
 
 ## Glossary
 
-- **Plugin**: the MyFriend.PET KOReader plugin.
+- **Plugin**: the MyFriendPet KOReader plugin.
 - **Plugin_Share**: the table returned by `require("pluginshare")`, shared by all KOReader plugins.
 - **Status_API**: the entry `Plugin_Share.myfriendpet`, a table with the fields `version` and `getStatus`.
 - **Status_Getter**: the function `Status_API.getStatus`.
@@ -40,7 +40,7 @@ This feature makes the Plugin publish a read-only status through KOReader's `plu
 
 ### Requirement 1: Publishing the Status_API
 
-**User Story:** As a developer of another plugin, I want a stable entry in `pluginshare`, so that I can find the pet status without depending on MyFriend.PET internals.
+**User Story:** As a developer of another plugin, I want a stable entry in `pluginshare`, so that I can find the pet status without depending on MyFriendPet internals.
 
 #### Acceptance Criteria
 
@@ -49,7 +49,7 @@ This feature makes the Plugin publish a read-only status through KOReader's `plu
 3. WHEN `Plugin_Share.myfriendpet` already holds a table, THE Plugin SHALL set only the fields `version` and `getStatus` on that table.
 4. WHEN `Plugin_Share.myfriendpet` already holds a table, THE Plugin SHALL keep that same table object and every other field in it.
 5. WHEN the Plugin initializes more than once, THE Plugin SHALL leave a single Status_API in Plugin_Share.
-6. IF setting the Status_API raises an error, THEN THE Plugin SHALL log a warning with the prefix `MyFriend.PET:` and keep KOReader running.
+6. IF setting the Status_API raises an error, THEN THE Plugin SHALL log a warning with the prefix `MyFriendPet:` and keep KOReader running.
 
 ### Requirement 2: Status when there is no pet
 
@@ -60,8 +60,8 @@ This feature makes the Plugin publish a read-only status through KOReader's `plu
 1. WHEN the Save is nil, THE Status_Getter SHALL return nil.
 2. WHEN the Save is not a table, THE Status_Getter SHALL return nil.
 3. WHEN the Save is a table whose `monster` is missing, not a string or empty, THE Status_Getter SHALL return nil.
-4. IF the Saved_State cannot be projected because a required field is missing or has the wrong type, THEN THE Status_Getter SHALL return nil and log a warning with the prefix `MyFriend.PET:`.
-5. IF any step of the Status_Getter raises an error, THEN THE Status_Getter SHALL return nil and log a warning with the prefix `MyFriend.PET:`.
+4. IF the Saved_State cannot be projected because a required field is missing or has the wrong type, THEN THE Status_Getter SHALL return nil and log a warning with the prefix `MyFriendPet:`.
+5. IF any step of the Status_Getter raises an error, THEN THE Status_Getter SHALL return nil and log a warning with the prefix `MyFriendPet:`.
 6. THE Status_Getter SHALL NOT raise an error to its caller.
 
 ### Requirement 3: Status fields
@@ -115,7 +115,7 @@ This feature makes the Plugin publish a read-only status through KOReader's `plu
 
 ### Requirement 6: Independence from the wallpaper
 
-**User Story:** As a Consumer that is itself the wallpaper, I want the status to work when MyFriend.PET is not selected, so that I do not depend on the player's wallpaper choice.
+**User Story:** As a Consumer that is itself the wallpaper, I want the status to work when MyFriendPet is not selected, so that I do not depend on the player's wallpaper choice.
 
 #### Acceptance Criteria
 

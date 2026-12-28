@@ -43,8 +43,8 @@ Add the pure module `mfp_menu_patch.lua` with its tests, wire it into `main.lua`
 
 - [x] 3. Wire the feature into `main.lua`
   - [x] 3.1 Add the Wallpaper radio item and the one-time `dofile` patch
-    - Build `wallpaperItem()` (text through `tr("MyFriend.PET")`, radio, mark, `checked_func`, callback saving `screensaver_type` and flushing inside `pcall`)
-    - Wrap `dofile` once in `init`, restore it after `screensaver_menu.lua` loads, `pcall` the injection, log `MyFriend.PET:` warnings in English for errors and "not_found", always return the original result
+    - Build `wallpaperItem()` (text through `tr("MyFriendPet")`, radio, mark, `checked_func`, callback saving `screensaver_type` and flushing inside `pcall`)
+    - Wrap `dofile` once in `init`, restore it after `screensaver_menu.lua` loads, `pcall` the injection, log `MyFriendPet:` warnings in English for errors and "not_found", always return the original result
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 4.1, 4.2_
 
   - [x] 3.2 Make the setup wrapper and wake-up depend on the type
@@ -67,11 +67,11 @@ Add the pure module `mfp_menu_patch.lua` with its tests, wire it into `main.lua`
     - _Requirements: 5.1, 5.2_
 
   - [x] 4.2 Update `README.md` and `README.pt-BR.md`
-    - Describe selecting MyFriend.PET under Screen > Sleep screen > Wallpaper, working with RandomImage installed, and remove the old toggle text
+    - Describe selecting MyFriendPet under Screen > Sleep screen > Wallpaper, working with RandomImage installed, and remove the old toggle text
     - _Requirements: 5.2, 5.5_
 
   - [x] 4.3 Update steering files
-    - `product.md`, `reference.md` (Wallpaper entry via `dofile` patch, setup wrapper and temporary Harmless_Type), `structure.md` (new module, remove the old key, add `mfp_menu_patch` to the pure list), `tech.md` (settings keys, spec list, coverage line, manual checklist: select MyFriend.PET in the Wallpaper list with and without RandomImage installed, lock the device, check the monster shows; select another wallpaper and check normal behavior)
+    - `product.md`, `reference.md` (Wallpaper entry via `dofile` patch, setup wrapper and temporary Harmless_Type), `structure.md` (new module, remove the old key, add `mfp_menu_patch` to the pure list), `tech.md` (settings keys, spec list, coverage line, manual checklist: select MyFriendPet in the Wallpaper list with and without RandomImage installed, lock the device, check the monster shows; select another wallpaper and check normal behavior)
     - _Requirements: 5.2, 5.4_
 
 - [x] 5. Final checkpoint - Verify and commit

@@ -8,7 +8,7 @@ The plugin has never been released, so every rename is direct, with no migration
 
 - [x] 1. Add the Translator module
   - [x] 1.1 Create `mfp_i18n.lua`
-    - Header: `-- SPDX-License-Identifier: AGPL-3.0-only`, `-- Copyright (C) 2026 autores do MyFriend.PET`, one-line purpose comment
+    - Header: `-- SPDX-License-Identifier: AGPL-3.0-only`, `-- Copyright (C) 2026 autores do MyFriendPet`, one-line purpose comment
     - Header `Credit:` paragraph: idea from the project `randomimage.koplugin`, author Marcelo Machado, license AGPL-3.0-or-later, URL https://github.com/MarceloMachadoxD/randomimage.koplugin; only the idea (an `l10n` folder with `.po` files and a small i18n module) is reused and the code is original
     - Implement `parsePo`, `normalizeLanguage`, `placeholders`, `new`, `configure` and `tr` as in the design
     - Decode escapes in one `gsub` pass; skip header, `fuzzy`, empty `msgstr`, `msgctxt` and malformed lines
@@ -80,7 +80,7 @@ The plugin has never been released, so every rename is direct, with no migration
 - [x] 5. Convert the Shell_Modules
   - [x] 5.1 Update `mfp_monsters.lua`
     - English names and comments; call `Format.parseTxt(io.lines(path))`; keep `Monsters.buildFrame`, the id rule, `_` prefix skip, PNG frame order and 64 px side
-    - Catalog `{ by_id, ids, errors, starters, families }`; failure logs `MyFriend.PET: ignoring monster <id>: <error>`; never modify user files
+    - Catalog `{ by_id, ids, errors, starters, families }`; failure logs `MyFriendPet: ignoring monster <id>: <error>`; never modify user files
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 7.5, 7.6, 7.7, 14.3_
 
   - [x] 5.2 Update `mfp_view.lua`
@@ -93,7 +93,7 @@ The plugin has never been released, so every rename is direct, with no migration
 
   - [x] 5.4 Update `main.lua`
     - English names; call `I18n.configure` in `init` with the plugin path, an `io.open` reader, `G_reader_settings:readSetting("language")` and `logger.warn`
-    - Settings keys `myfriendpet_sleep_screen`, `myfriendpet_interval`, `myfriendpet_care_mode`; action `myfriendpet_open`, event `OpenMyFriendPet`, handler `onOpenMyFriendPet`; keep title and Tools entry `MyFriend.PET`
+    - Settings keys `myfriendpet_sleep_screen`, `myfriendpet_interval`, `myfriendpet_care_mode`; action `myfriendpet_open`, event `OpenMyFriendPet`, handler `onOpenMyFriendPet`; keep title and Tools entry `MyFriendPet`
     - Menu entries use `text_func`; build notice sentences with `describeNotice`, `tr` and catalog names (id when the monster is gone), then clear the notice
     - Sleep-screen image and lock-screen refresh use the same translator; keep the `pcall` fallback, the single `Screensaver.setup` wrapper, page counting rules and save-on-action flushes
     - "How to create monsters" message points to `monsters/_template.txt` and `koreader/myfriendpet/`

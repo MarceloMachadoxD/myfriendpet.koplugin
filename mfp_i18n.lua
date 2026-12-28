@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Translator: reads .po files and answers tr("English text"). No KOReader requires.
 --
 -- Credit: the idea of a plugin-local `l10n` folder with `.po` files and a small
@@ -134,7 +134,7 @@ function I18n.new(opts)
             err = text
         end
         -- One warning per language: the empty table is cached below.
-        warn("MyFriend.PET: could not load translation " .. path .. ": " .. tostring(err))
+        warn("MyFriendPet: could not load translation " .. path .. ": " .. tostring(err))
         return {}
     end
 

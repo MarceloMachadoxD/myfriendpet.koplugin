@@ -104,7 +104,7 @@ Order of work: tests and fixes for `mfp_game` first, then the three new pure mod
 
   - [x] 5.3 Use `mfp_frame` and `Game.brokenLinks` in `mfp_monsters.lua`
     - `Monsters.buildFrame` becomes `function(rows) return Frame.buildFrame(rows, COLORS) end`. `pixelToChar` calls `Frame.toneChar`. `loadOne` calls `Frame.needsPng`. `Monsters.load` builds `listings` with `lfs.dir` and calls `Frame.pickFiles`, keeping the `pcall(loadOne, ...)` loop.
-    - After `catalog.families`, log each message of `Game.brokenLinks(catalog)` with `logger.warn("MyFriend.PET: ...")`.
+    - After `catalog.families`, log each message of `Game.brokenLinks(catalog)` with `logger.warn("MyFriendPet: ...")`.
     - Keep only Blitbuffer and PNG decoding code in the file otherwise.
     - _Requirements: 3.3, 7.7_
 

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 
 -- Property 3 for mfp_menu_patch: injection is idempotent.
 local MenuPatch = require("mfp_menu_patch")
@@ -43,7 +43,7 @@ local function buildMenu(rng)
 end
 
 local function newItem(rng)
-    return { text = "MyFriend.PET", radio = true, id = rng(1000) }
+    return { text = "MyFriendPet", radio = true, id = rng(1000) }
 end
 
 describe("mfp_menu_patch idempotence", function()

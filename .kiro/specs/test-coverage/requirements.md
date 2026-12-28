@@ -2,7 +2,7 @@
 
 ## Introduction
 
-MyFriend.PET is unreleased and has 62 busted tests. This feature raises test coverage and bug-finding power before the plugin runs on a real device. It adds missing `mfp_game` tests, extracts the pure logic of `main.lua` and `mfp_monsters.lua` into new pure modules, measures coverage with luacov, and sets quality rules for the new tests. The plugin is unreleased, so no backward compatibility is needed. Shell behavior must not change.
+MyFriendPet is unreleased and has 62 busted tests. This feature raises test coverage and bug-finding power before the plugin runs on a real device. It adds missing `mfp_game` tests, extracts the pure logic of `main.lua` and `mfp_monsters.lua` into new pure modules, measures coverage with luacov, and sets quality rules for the new tests. The plugin is unreleased, so no backward compatibility is needed. Shell behavior must not change.
 
 ## Glossary
 
@@ -55,7 +55,7 @@ MyFriend.PET is unreleased and has 62 busted tests. This feature raises test cov
 
 1. WHILE Care Mode is on, WHEN a Final_Form reaches its days threshold with care below `GOOD_CARE_MIN`, THE Game SHALL leave the state unchanged and attract no new monster, and THE Test_Suite SHALL document this with a test (see Open Question 1).
 2. IF `evolves_to` or the applicable `evolves_bad` names an id missing from the Catalog, THEN THE Game SHALL skip that evolution without raising and without changing the state, and THE Game SHALL treat the monster as stuck only until the Catalog is fixed.
-3. IF `evolves_to` names an id missing from the Catalog, THEN THE Shell_Module SHALL log one warning in English with the prefix `MyFriend.PET:` when the Catalog is built.
+3. IF `evolves_to` names an id missing from the Catalog, THEN THE Shell_Module SHALL log one warning in English with the prefix `MyFriendPet:` when the Catalog is built.
 4. IF the Catalog has no starters, THEN THE Game SHALL return without raising from `Game.check` and `Game.draw` shall return nil, and THE Game SHALL leave the state unchanged.
 5. IF `Game.draw` returns an id missing from `catalog.by_id`, THEN THE Game SHALL leave the state unchanged and return nil from `Game.check`.
 6. THE Test_Suite SHALL include one test per criterion 3.1 to 3.5, and THE Test_Suite SHALL run them with `rand` injected.

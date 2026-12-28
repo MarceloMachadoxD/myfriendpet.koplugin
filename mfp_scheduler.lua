@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- RTC alarm, charging timer and auto-suspend hold. No KOReader requires: every KOReader object is injected.
 --
 -- Credit: adapted by the same author from ri_scheduler.lua in RandomImage
@@ -61,7 +61,7 @@ function Scheduler:_call(what, fn, ...)
     if type(fn) ~= "function" then return false end
     local ok, value = pcall(fn, ...)
     if not ok then
-        self:_log("MyFriend.PET: " .. what .. " failed: " .. tostring(value))
+        self:_log("MyFriendPet: " .. what .. " failed: " .. tostring(value))
         return false
     end
     return true, value

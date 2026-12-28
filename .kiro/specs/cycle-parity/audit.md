@@ -1,9 +1,9 @@
-# Audit: MyFriend.PET wake cycle against RandomImage and KOReader master
+# Audit: MyFriendPet wake cycle against RandomImage and KOReader master
 
 Files read in full:
 
 - RandomImage (`f:\projetos\randomimage.koplugin`): `main.lua`, `ri_scheduler.lua`, `ri_cycle.lua`, `ri_screensaver.lua`, `ri_core.lua` (only `shouldSchedule`).
-- MyFriend.PET: `main.lua`, `mfp_scheduler.lua`, `mfp_cycle.lua`, `mfp_wakeup.lua`, `mfp_settings.lua`.
+- MyFriendPet: `main.lua`, `mfp_scheduler.lua`, `mfp_cycle.lua`, `mfp_wakeup.lua`, `mfp_settings.lua`.
 - KOReader master (raw GitHub):
   - `frontend/ui/screensaver.lua` (`setup`, `show`, `close`, `close_widget`, `cleanup`, `modeExpectsPortrait`)
   - `frontend/ui/widget/screensaverwidget.lua` (`init`, `onClose`, `onCloseWidget`)
@@ -24,7 +24,7 @@ No high-risk row was found. The call order, polling, settle delay, alarm callbac
 
 ## Table
 
-| # | Difference | RandomImage behavior | MyFriend.PET behavior | Risk | Recommended action |
+| # | Difference | RandomImage behavior | MyFriendPet behavior | Risk | Recommended action |
 |---|-----------|----------------------|-----------------------|------|--------------------|
 | 1 | Call order of the cycle | `ri_cycle.run`: state, low-battery check, pick, show, schedule, user check, suspend. Each step in `pcall`. A failed show still schedules. | `mfp_cycle.run`: state, low-battery check, redraw, schedule, user check, suspend. Each step in `pcall`. A failed redraw still schedules. The low-battery rule needs a numeric level and threshold and no charging, same as RandomImage. | low | None. Same order and same guards. |
 | 2 | What `schedule` does inside the cycle | Calls `scheduler:schedule(minutes)` with the interval from `cycleState`. It does not re-evaluate the decision. | Calls `scheduler:refresh()`, which re-reads state, runs `Wakeup.shouldSchedule`, then `schedule` or `cancel`. | low | None. Stricter than RandomImage (for example a vanished battery level cancels instead of scheduling). |
@@ -38,7 +38,7 @@ No high-risk row was found. The call order, polling, settle delay, alarm callbac
 | 10 | Alarm callback | `onAlarm`: sets `cycle_pending = true`, then `toggleSuspend` in `pcall`. Never cancels or schedules. | Same (`mfp_scheduler.onAlarm`). `toggleSuspend` runs through `_call`. Matches `WakeupMgr:wakeupAction`, which removes the task after the callback returns. | low | None. |
 | 11 | `onResume`: consume pending or cancel | `consumeCyclePending()` then `runCycleWhenClosed`; else, when not charging, `cancel()` so the alarm cannot suspend a device in use. | Same branches and same log lines (`onResume: scheduled wake-up`, `onResume: user wake-up, cancelling the pending alarm`). | low | None. |
 | 12 | Charging timer path | `schedule` while charging: `cancel`, hold `PluginShare.pause_auto_suspend`, `ui:scheduleIn(seconds, timer_callback)`. `onTimer` clears the flag, releases the hold, calls `on_timer`. | Same, plus a failed `scheduleIn` releases the hold and returns false. Previous value of `pause_auto_suspend` saved once and restored. | low | None. |
-| 13 | Timer cycle when our image is not on screen | `on_timer` calls `runCycle(false)`, and `showRandom` builds a new sleep-screen widget even while the user may be reading. | `redrawLockScreen(plugin, false)` returns early with a log line when `photoOnScreen()` is nil, so nothing is drawn over a book. | low | None. MyFriend.PET is safer. Note for the user: RandomImage can draw over the reader while charging. |
+| 13 | Timer cycle when our image is not on screen | `on_timer` calls `runCycle(false)`, and `showRandom` builds a new sleep-screen widget even while the user may be reading. | `redrawLockScreen(plugin, false)` returns early with a log line when `photoOnScreen()` is nil, so nothing is drawn over a book. | low | None. MyFriendPet is safer. Note for the user: RandomImage can draw over the reader while charging. |
 | 14 | Scheduler refresh on events | Refresh in `init`, `onSuspend`; cancel on `onResume` (user wake), `onCloseWidget` (only the active instance); `onCharging` and `onNotCharging` call `refresh`. | Same set and same owner rule (`active == self`). `onSuspend` runs `self:save(true)` before the guarded refresh. | low | Optional: put `save` inside the guard so a raise cannot skip the refresh (fix in 1.2, one line). `save` already `pcall`s the flush, so the risk is small. |
 | 15 | Guards for events | Every handler is in `guard`; each returns early when `shared` is nil. | Every handler is in `guard`, except the `save` call above and `init` parts before the guard (`installSleepScreen`, `patchWallpaperMenu`, `Dispatcher`, `registerToMainMenu`). `scheduler` is a module upvalue, nil only if `build()` failed; the call then raises inside `guard` and is logged. | low | Same as row 14. No other change. |
 | 16 | Which module wraps what | `Screensaver.show` is replaced entirely when the type is ours. Other types call the original. | `Screensaver.setup` is wrapped. The original `setup` runs with the harmless type `"disable"`, then the wrapper sets `screensaver_type = "cover"`, `image = photo`, `image_file = nil`, `screensaver_background = "white"`, `show_message = false`. KOReader's own `show()` then builds the widget. | low | None. See rows 17 and 18 for what KOReader's `show()` adds. |
@@ -63,7 +63,7 @@ None of the rows above is a clear defect that breaks the cycle. Rows 14 and 15 a
 
 | Row | Change | Decision |
 |-----|--------|----------|
-| 14, 15 | Move the `self:save(true)` call in `onSuspend` inside the `guard`, so a failure cannot skip the scheduler refresh. | Done in task 1.2 (`guard("onSuspend save", ...)` logs a `MyFriend.PET:` warning). No other row is a clear defect. Rows 6, 8 and 22 stay with the user, as listed below. |
+| 14, 15 | Move the `self:save(true)` call in `onSuspend` inside the `guard`, so a failure cannot skip the scheduler refresh. | Done in task 1.2 (`guard("onSuspend save", ...)` logs a `MyFriendPet:` warning). No other row is a clear defect. Rows 6, 8 and 22 stay with the user, as listed below. |
 
 ## Left to the user
 

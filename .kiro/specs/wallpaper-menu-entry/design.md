@@ -20,7 +20,7 @@ Credit: wrapping `dofile` once while `screensaver_menu.lua` loads to add a radio
 flowchart TD
     A[KOReader loads screensaver_menu.lua] --> B[dofile wrapper, once]
     B --> C[pcall MenuPatch.inject]
-    C -->|found| D[insert MyFriend.PET radio item]
+    C -->|found| D[insert MyFriendPet radio item]
     C -->|not found / error| E[log warning, menu unchanged]
     F[Screensaver.setup wrapper] --> G{effective type == myfriendpet?}
     G -->|no| H[original setup, return]
@@ -61,8 +61,8 @@ function M.callWithType(store, key, temp, fn, ...) end
 
 ### main.lua (shell)
 
-- `patchWallpaperMenu()`: called from `init`. Wraps `dofile` once. When the path ends with `screensaver_menu.lua`, restore `dofile`, then `pcall(MenuPatch.inject, result, item)`. Log `MyFriend.PET: wallpaper menu patch failed` on error or `not_found`. Always return `result`.
-- `wallpaperItem()`: `{ text_func = tr("MyFriend.PET"), radio = true, [MenuPatch.MARK] = true, checked_func = type == TYPE, callback = saveSetting + flush }`. The flush is in `pcall`.
+- `patchWallpaperMenu()`: called from `init`. Wraps `dofile` once. When the path ends with `screensaver_menu.lua`, restore `dofile`, then `pcall(MenuPatch.inject, result, item)`. Log `MyFriendPet: wallpaper menu patch failed` on error or `not_found`. Always return `result`.
+- `wallpaperItem()`: `{ text_func = tr("MyFriendPet"), radio = true, [MenuPatch.MARK] = true, checked_func = type == TYPE, callback = saveSetting + flush }`. The flush is in `pcall`.
 - `installSleepScreen`: the wrapper computes `active` from `MenuPatch.effectiveType` before the call. Not active: `return original(...)`. Active: `MenuPatch.callWithType(G_reader_settings, key, HARMLESS_TYPE, original, screen, ...)`, log on failure, then the existing photo code with its `pcall` fallback. `key` is the prefixed key when it exists.
 - `scheduleWakeUp`: `option_on = MenuPatch.isSelected(G_reader_settings:readSetting("screensaver_type"))`.
 - Remove `KEY_SLEEP_SCREEN` and the "Show on sleep screen" menu item. "Refresh while locked" `enabled_func` uses the type check.
@@ -74,7 +74,7 @@ function M.callWithType(store, key, temp, fn, ...) end
 
 ## Error Handling
 
-- Every KOReader-facing call in the patch and the wrapper runs inside `pcall`. Warnings use the prefix `MyFriend.PET:` in English.
+- Every KOReader-facing call in the patch and the wrapper runs inside `pcall`. Warnings use the prefix `MyFriendPet:` in English.
 - `callWithType` restores the previous value even when the original setup raises. If the previous value was nil, the key is deleted.
 - A failed photo keeps the sleep screen produced by the original setup with the Harmless_Type.
 - A failed flush logs a warning and the plugin keeps running.

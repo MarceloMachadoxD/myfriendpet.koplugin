@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Wake cycle sequence run after a wake-up. Pure: no KOReader requires, so it runs under busted.
 --
 -- Credit: adapted from ri_cycle.lua of randomimage.koplugin (author Marcelo Machado,
@@ -14,14 +14,14 @@ local Cycle = {}
 local function guarded(log, name, fn, ...)
     if type(fn) ~= "function" then
         if type(log) == "function" then
-            pcall(log, "MyFriend.PET: cycle: " .. name .. " failed: missing function")
+            pcall(log, "MyFriendPet: cycle: " .. name .. " failed: missing function")
         end
         return false, nil
     end
     local ok, value = pcall(fn, ...)
     if not ok then
         if type(log) == "function" then
-            pcall(log, "MyFriend.PET: cycle: " .. name .. " failed: " .. tostring(value))
+            pcall(log, "MyFriendPet: cycle: " .. name .. " failed: " .. tostring(value))
         end
         return false, nil
     end

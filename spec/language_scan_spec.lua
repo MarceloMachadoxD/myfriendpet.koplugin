@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Language scan: no Portuguese outside the allowed places, no old identifiers.
 
 local windows = package.config:sub(1, 1) == "\\"
@@ -42,7 +42,7 @@ for _, path in ipairs(textFiles) do
     if path:match("%.lua$") then luaFiles[#luaFiles + 1] = path end
 end
 
-local COPYRIGHT = "-- Copyright (C) 2026 autores do MyFriend.PET"
+local COPYRIGHT = "-- Copyright (C) 2026 autores do MyFriendPet"
 
 -- Words that are Portuguese and not English (whole-word match, lowercase).
 local WORDS = {}

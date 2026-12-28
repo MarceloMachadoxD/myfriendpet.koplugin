@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Wallpaper menu decisions: where to insert the radio item and how to run a call
 -- with a temporary sleep-screen type. Pure: no KOReader requires, so it runs under busted.
 --

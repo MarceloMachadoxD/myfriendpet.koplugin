@@ -35,11 +35,11 @@ No new data. The light path reads `catalog` and `pet` and changes only the in-me
 
 ## Audit method
 
-For each item of Requirement 1, read the RandomImage code and the MyFriend.PET code, and for KOReader-dependent items read the master source on GitHub. Write one table row per difference in `audit.md`. Fix a row only when it is a clear defect or an unexplained deviation, and keep each fix small and in its own commit.
+For each item of Requirement 1, read the RandomImage code and the MyFriendPet code, and for KOReader-dependent items read the master source on GitHub. Write one table row per difference in `audit.md`. Fix a row only when it is a clear defect or an unexplained deviation, and keep each fix small and in its own commit.
 
 ## Error handling
 
-Light path errors are raised to `Cycle.run`. The log prefix is `MyFriend.PET:`.
+Light path errors are raised to `Cycle.run`. The log prefix is `MyFriendPet:`.
 
 ## Testing Strategy
 

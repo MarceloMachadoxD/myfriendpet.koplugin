@@ -116,7 +116,7 @@ Pose names are `normal`, `happy`, `sleeping`, `sad` and `eating`. Painted glyphs
 
 ### `mfp_monsters.lua` (shell)
 
-Keeps folder scanning, PNG decoding, the `Blitbuffer` color map and catalog building. It calls `Format.parseTxt(io.lines(path))`. `Monsters.buildFrame(rows)` turns rows into `{ w, h, blocks }`, and the PNG path produces rows and uses it too. The catalog is `{ by_id, ids, errors, starters, families }`. Failures log `MyFriend.PET: ignoring monster <id>: <error>`.
+Keeps folder scanning, PNG decoding, the `Blitbuffer` color map and catalog building. It calls `Format.parseTxt(io.lines(path))`. `Monsters.buildFrame(rows)` turns rows into `{ w, h, blocks }`, and the PNG path produces rows and uses it too. The catalog is `{ by_id, ids, errors, starters, families }`. Failures log `MyFriendPet: ignoring monster <id>: <error>`.
 
 ### `mfp_game.lua` (pure)
 
@@ -302,5 +302,5 @@ Run once in English and once in Portuguese (Brazil), after `busted` passes:
 3. Add a `.txt` and a `.png` monster in `koreader/myfriendpet/`.
 4. Feed, play, clean and sleep.
 5. Save-on-action: kill the emulator after an accepted action and check `myfriendpet.lua`; a rejected action must not flush; a read-only settings file must only log a warning.
-6. Bind the gesture `MyFriend.PET` and confirm it opens the monster.
+6. Bind the gesture `MyFriendPet` and confirm it opens the monster.
 7. Run `scripts/release.ps1` and check that the zip holds both READMEs, `monsters/` and `l10n/`.

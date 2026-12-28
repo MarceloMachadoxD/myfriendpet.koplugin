@@ -2,7 +2,7 @@
 
 ## Overview
 
-This feature adds tests and three small pure modules so that more of MyFriend.PET can run under busted on a PC. The approach:
+This feature adds tests and three small pure modules so that more of MyFriendPet can run under busted on a PC. The approach:
 
 - Extract decisions from `main.lua` and `mfp_monsters.lua` into `mfp_pages`, `mfp_wakeup` and `mfp_frame`. The shell modules keep only KOReader calls and call the pure modules.
 - Fix three crash or trap cases in `Game.check` and `Game.draw` (requirement 3) and add `Game.brokenLinks`.
@@ -128,7 +128,7 @@ local function scheduleWakeUp()
     } then return end
     Device.wakeup_mgr:addTask(interval(), wakeUp)
     pending = true
-    logger.info("MyFriend.PET: next wake-up in", interval(), "s")
+    logger.info("MyFriendPet: next wake-up in", interval(), "s")
 end
 
 local function cancelWakeUp()
@@ -386,7 +386,7 @@ For any list of folder listings, `Frame.pickFiles` equals a reference model wher
 ## Error Handling
 
 - `Game.check` and `Game.draw` no longer raise on an empty starter list or an unknown drawn id. They return nil and leave the state unchanged.
-- `Game.brokenLinks` only returns messages. The shell logs them in English with the prefix `MyFriend.PET:`. A broken link never stops the plugin.
+- `Game.brokenLinks` only returns messages. The shell logs them in English with the prefix `MyFriendPet:`. A broken link never stops the plugin.
 - `Frame.buildFrame` raises with English messages. `Monsters.load` already catches this with `pcall` and lists the monster under `catalog.errors`.
 - `Pages.evaluate` and `Wakeup.shouldSchedule` do not raise. Missing or invalid inputs give "not counted" and "do not schedule".
 - In the shell, a failing `getCapacity()` is caught with `pcall` and treated as an unknown battery.

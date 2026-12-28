@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 autores do MyFriend.PET
+# Copyright (C) 2026 autores do MyFriendPet
 #
-# Translation template for MyFriend.PET. Every msgid is an English Source_String
+# Translation template for MyFriendPet. Every msgid is an English Source_String
 # used by tr("...") or N_("...") in main.lua, mfp_view.lua, mfp_album.lua and
 # mfp_game.lua.
 msgid ""
 msgstr ""
-"Project-Id-Version: MyFriend.PET\n"
+"Project-Id-Version: MyFriendPet\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -133,7 +133,7 @@ msgid "Care Mode (time and affection)"
 msgstr ""
 
 #: main.lua
-msgid "MyFriend.PET"
+msgid "MyFriendPet"
 msgstr ""
 
 #: main.lua

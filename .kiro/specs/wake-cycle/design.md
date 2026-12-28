@@ -2,7 +2,7 @@
 
 ## Overview
 
-The old lock-screen refresh (`scheduleWakeUp`, `wakeUp`, `cancelWakeUp`, `Wakeup.afterFire`) is replaced by the wake cycle of RandomImage, adapted to MyFriend.PET names and rules. The work splits into four pure modules and a shell layer in `main.lua`:
+The old lock-screen refresh (`scheduleWakeUp`, `wakeUp`, `cancelWakeUp`, `Wakeup.afterFire`) is replaced by the wake cycle of RandomImage, adapted to MyFriendPet names and rules. The work splits into four pure modules and a shell layer in `main.lua`:
 
 - `mfp_settings.lua` (new, pure): typed access to the interval and the battery threshold, the Interval_Validator, the preset list and the "which option is checked" rule.
 - `mfp_wakeup.lua` (changed, pure): `Wakeup.shouldSchedule` with a new input table. `afterFire` and `MIN_BATTERY` are removed.
@@ -24,7 +24,7 @@ Sources read for this design (author's own code, adapted, not copied verbatim): 
 
 Differences from RandomImage:
 
-| Topic | RandomImage | MyFriend.PET |
+| Topic | RandomImage | MyFriendPet |
 |---|---|---|
 | Selection switch | `screensaver_type == "randomimage"` | `screensaver_type == "myfriendpet"` |
 | Enabled flag and folder | `enabled`, `folder` in the decision | none; interval 0 is "off" |
@@ -115,7 +115,7 @@ function Settings:getMinBattery() end               -- stored value when valid, 
 function Settings:setMinBattery(percent) end        -- true when stored; false keeps the old value
 ```
 
-- Setters save, then flush inside `pcall`. A flush failure calls `log("MyFriend.PET: failed to flush settings ...")` and the setter still returns true, because the in-memory value changed.
+- Setters save, then flush inside `pcall`. A flush failure calls `log("MyFriendPet: failed to flush settings ...")` and the setter still returns true, because the in-memory value changed.
 - Setters never save a rejected value.
 
 ### mfp_wakeup.lua (pure, changed)
@@ -152,7 +152,7 @@ function Cycle.run(deps) end
 
 Behavior:
 
-1. Every call to a dependency goes through a local `guarded(name, fn, ...)` using `pcall`. A missing function or a raised error logs `MyFriend.PET: cycle: <name> failed: <error>` and counts as failure. `log` itself runs in `pcall`.
+1. Every call to a dependency goes through a local `guarded(name, fn, ...)` using `pcall`. A missing function or a raised error logs `MyFriendPet: cycle: <name> failed: <error>` and counts as failure. `log` itself runs in `pcall`.
 2. `low_battery` is true only when `state.battery` and `state.threshold` are numbers, `battery < threshold` and `state.charging` is not true.
 3. When not low: `redraw` runs (`shown = ok and value ~= nil and value ~= false`), then `schedule` runs even if `redraw` failed (`rescheduled` = ok and truthy value).
 4. `user_woke` runs. When it returns true, the function returns without suspending. A failing `user_woke` counts as false (suspend continues), as in RandomImage.
@@ -277,7 +277,7 @@ function MyFriendPet:onNotCharging()  -- scheduler:onNotCharging()
 function MyFriendPet:onCloseWidget()  -- if active == self then scheduler:cancel(); active = nil end
 ```
 
-Each runs through `guard(name, fn)`, which calls `pcall` and logs `MyFriend.PET: <name> failed: <error>`. `init` sets `active = self` and calls `scheduler:refresh()` once. The existing `onFlushSettings` and `onCloseDocument` stay.
+Each runs through `guard(name, fn)`, which calls `pcall` and logs `MyFriendPet: <name> failed: <error>`. `init` sets `active = self` and calls `scheduler:refresh()` once. The existing `onFlushSettings` and `onCloseDocument` stay.
 
 ### Menu (main.lua)
 
@@ -301,7 +301,7 @@ New strings (English source, all through `tr`): "1 hour", "3 hours", "6 hours", 
 
 ### Logging
 
-`info` writes `logger.info("MyFriend.PET: " .. msg)`. `warn` writes `logger.warn("MyFriend.PET: " .. msg)`. Both run in `pcall`. Events: `onSuspend`, each decision with inputs and result (in `refresh`), scheduling with seconds and charging state (in `schedule`), alarm callback, timer fired, `onResume` case, wait for sleep screen with seconds, cycle start, cycle end (`shown`, `rescheduled`, `suspended`), suspend decision.
+`info` writes `logger.info("MyFriendPet: " .. msg)`. `warn` writes `logger.warn("MyFriendPet: " .. msg)`. Both run in `pcall`. Events: `onSuspend`, each decision with inputs and result (in `refresh`), scheduling with seconds and charging state (in `schedule`), alarm callback, timer fired, `onResume` case, wait for sleep screen with seconds, cycle start, cycle end (`shown`, `rescheduled`, `suspended`), suspend decision.
 
 ## Data Models
 
@@ -390,7 +390,7 @@ For any prior state, `onAlarm` sets the pending flag and calls `toggleSuspend` o
 
 ## Error Handling
 
-- Every KOReader call in the Scheduler and every dependency in the Cycle runs in `pcall`. Failures log `MyFriend.PET: ...` in English and the flow continues.
+- Every KOReader call in the Scheduler and every dependency in the Cycle runs in `pcall`. Failures log `MyFriendPet: ...` in English and the flow continues.
 - A failed redraw leaves the previous sleep screen. The cycle still schedules the next wake-up and suspends unless the user is active.
 - A failed `addTask` returns false from `schedule`, leaves no pending flag, and logs a warning. `onSuspend` of the next lock tries again.
 - A failed flush of a setting logs a warning and keeps the in-memory value.

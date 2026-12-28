@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
--- Copyright (C) 2026 autores do MyFriend.PET
+-- Copyright (C) 2026 autores do MyFriendPet
 -- Text scans of the shared status code: no writes, no wallpaper, no Game.check.
 
 local function read(path)
@@ -38,7 +38,7 @@ describe("mfp_status.lua text scan", function()
     it("starts with the SPDX header and the copyright line", function()
         local first, second = source:match("^([^\r\n]*)\r?\n([^\r\n]*)")
         assert.are.equal("-- SPDX-License-Identifier: AGPL-3.0-only", first)
-        assert.are.equal("-- Copyright (C) 2026 autores do MyFriend.PET", second)
+        assert.are.equal("-- Copyright (C) 2026 autores do MyFriendPet", second)
     end)
 end)
 

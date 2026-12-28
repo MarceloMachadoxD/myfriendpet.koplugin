@@ -1,7 +1,7 @@
-# MyFriend.PET for KOReader
+# MyFriendPet for KOReader
 Leia em português: [README.pt-BR.md](README.pt-BR.md)
 
-MyFriend.PET is a pixel-art monster that lives in your reader. It gets hungry, sleepy and dirty as time passes,
+MyFriendPet is a pixel-art monster that lives in your reader. It gets hungry, sleepy and dirty as time passes,
 and you look after it: feed it, play with it, clean it and put it to sleep. It never dies. It grows with the pages
 you read, or with time and affection if you prefer. The drawings use 4 gray tones, made for e-ink.
 
@@ -14,15 +14,15 @@ Copy the `myfriendpet.koplugin` folder to `koreader/plugins/` and restart KORead
 - Android: `/sdcard/koreader/plugins/`
 
 ## How to play
-Open it from **top menu → Tools → MyFriend.PET** (it may be on the second page or under "More tools").
-You can also bind it to a gesture (action "MyFriend.PET").
+Open it from **top menu → Tools → MyFriendPet** (it may be on the second page or under "More tools").
+You can also bind it to a gesture (action "MyFriendPet").
 
 The monster shows with the device battery in the top left corner (on the rest screen, the value is from the last
 update). From there you feed, play, clean and put it to sleep, and open the family album.
 
 The game has two modes, and their rules are never mixed:
 - **Reading mode** (default): the monster grows with the pages you read.
-- **Care Mode**: the monster grows with time and affection. Turn it on under **MyFriend.PET → Care Mode (time and
+- **Care Mode**: the monster grows with time and affection. Turn it on under **MyFriendPet → Care Mode (time and
   affection)**.
 
 ### Choose your first monster
@@ -31,18 +31,18 @@ When there is no monster yet (the first time you open the plugin), the game does
 If you close the list without picking, nothing is created and the list shows again the next time you open the plugin.
 
 ### New game
-**MyFriend.PET → New game** starts over. After a confirmation, it erases the album, the current monster, the treats
+**MyFriendPet → New game** starts over. After a confirmation, it erases the album, the current monster, the treats
 and the pages, and then lets you pick a new starter from the same list. Care Mode and the refresh settings keep their
 values. The entry is disabled while there is no monster.
 
 ## Show the monster on the sleep screen
-Select **MyFriend.PET** under **Screen → Sleep screen → Wallpaper**. When the device sleeps, it shows the monster
+Select **MyFriendPet** under **Screen → Sleep screen → Wallpaper**. When the device sleeps, it shows the monster
 as it is at that moment (a still image, no buttons). Select any other wallpaper to go back to it.
 It works where KOReader controls the sleep screen, such as Kobo and Kindle without ads.
-It also works with the RandomImage plugin installed: MyFriend.PET is one more choice in the same list.
+It also works with the RandomImage plugin installed: MyFriendPet is one more choice in the same list.
 
 ### Refresh while locked
-Once MyFriend.PET is the wallpaper, **MyFriend.PET → Refresh while locked** becomes available. The device wakes
+Once MyFriendPet is the wallpaper, **MyFriendPet → Refresh while locked** becomes available. The device wakes
 up on a timer, redraws the monster and goes back to sleep. Each refresh counts the time that has passed, so a
 hungry or dirty monster looks sad on the lock screen. Options:
 - Off (default)
@@ -76,13 +76,13 @@ Reading drives the game.
   goes to the album and a monster from another family shows up.
 
 ## Care Mode
-Check **MyFriend.PET → Care Mode (time and affection)**. Time and care drive the game, not pages.
+Check **MyFriendPet → Care Mode (time and affection)**. Time and care drive the game, not pages.
 - Food is unlimited.
 - The waiting times are 1, 3 and 3 days (the last two need good care to advance).
 - Evolution depends on age and care. An average of 50% or more, which caring once a day guarantees, gives the
   good form. Less than that gives the form named in `evolves_bad`.
 - The monster leaves after about 4 days without eating, and the album keeps what you discovered. It only leaves
-  when you open MyFriend.PET, never during a refresh of the lock screen.
+  when you open MyFriendPet, never during a refresh of the lock screen.
 
 Uncheck it to go back to reading mode.
 
@@ -171,9 +171,9 @@ folder `myfriendpet.koplugin`, plus a `.sha256` file. The zip holds `_meta.lua`,
 ## Status for other plugins
 Other KOReader plugins can read the pet through `require("pluginshare").myfriendpet`. This is a public contract
 for developers. It is read-only: reading never changes the save, never writes a file and never uses the network.
-It works whether or not MyFriend.PET is the selected wallpaper.
+It works whether or not MyFriendPet is the selected wallpaper.
 
-`Plugin_Share.myfriendpet` is a table with `version` and `getStatus`. It exists only after MyFriend.PET has
+`Plugin_Share.myfriendpet` is a table with `version` and `getStatus`. It exists only after MyFriendPet has
 initialized, so a nil entry, a nil `getStatus` and a nil result all mean "no status". Check that `version` is 1 and
 treat a greater value as no status. Call it defensively:
 
@@ -224,13 +224,13 @@ time. Pages are never projected, because only reading advances them.
 Adding a field keeps `version`. Removing a field, or changing the meaning, type or range of a field, raises it.
 
 ## License
-MyFriend.PET uses the same license as KOReader, the **GNU AGPL, version 3** (`AGPL-3.0-only`). The full text
+MyFriendPet uses the same license as KOReader, the **GNU AGPL, version 3** (`AGPL-3.0-only`). The full text
 is in the `COPYING` file. The monsters that ship with the plugin are original drawings under the same license.
 If you share the plugin with your own drawings, avoid characters from games, anime or movies.
 
 ### Credits
 The lock-screen wake cycle (scheduler, cycle and interval settings) is adapted from
 [RandomImage](https://github.com/MarceloMachadoxD/randomimage.koplugin) (Marcelo Machado, AGPL-3.0-or-later).
-The author holds the copyright of both plugins, and MyFriend.PET stays `AGPL-3.0-only`. The approach in
+The author holds the copyright of both plugins, and MyFriendPet stays `AGPL-3.0-only`. The approach in
 RandomImage was inspired by "Active Sleep" in [WeatherLockscreen](https://github.com/loeffner/WeatherLockscreen)
 by Andreas Loesel (AGPL-3.0). Only that idea is reused, and the code is not copied from it.
