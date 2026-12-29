@@ -75,6 +75,12 @@ describe("mfp_menu_patch.inject property", function()
             local menu, list = buildMenu(rng)
             local before = snapshot(list)
             local count = #list
+            -- The divider moves only when the last radio item of the run has one.
+            local run0 = 0
+            for _, snap in ipairs(before) do
+                if snap.ref.radio == true then run0 = run0 + 1 else break end
+            end
+            local moved = before[run0].fields.separator == true
             local item = { text = "MyFriendPet", radio = true, callback = function() end }
 
             assert.are.equal("injected", MenuPatch.inject(menu, item))
@@ -96,23 +102,33 @@ describe("mfp_menu_patch.inject property", function()
             assert.are.equal(item, newItems[1])
             assert.is_true(item[MenuPatch.MARK])
 
-            -- Every earlier item is the same table with the same fields, in order.
-            local j = 0
-            for _, entry in ipairs(list) do
-                if entry ~= item then
-                    j = j + 1
-                    assert.are.equal(before[j].ref, entry)
-                    assert.is_true(sameFields(before[j].fields, entry))
-                end
-            end
-            assert.are.equal(count, j)
-
             -- The new item sits right after the leading radio run.
             local run = 0
             for _, snap in ipairs(before) do
                 if snap.ref.radio == true then run = run + 1 else break end
             end
             assert.are.equal(item, list[run + 1])
+
+            -- Every earlier item is the same table with the same fields, in
+            -- order. Only the divider of the last radio item moves to the new one.
+            local j = 0
+            for _, entry in ipairs(list) do
+                if entry ~= item then
+                    j = j + 1
+                    assert.are.equal(before[j].ref, entry)
+                    if j == run and moved then
+                        before[j].fields.separator = nil
+                    end
+                    assert.is_true(sameFields(before[j].fields, entry))
+                end
+            end
+            assert.are.equal(count, j)
+            if moved then
+                assert.is_true(item.separator)
+                assert.is_nil(list[run].separator)
+            else
+                assert.is_nil(item.separator)
+            end
         end)
     end)
 end)

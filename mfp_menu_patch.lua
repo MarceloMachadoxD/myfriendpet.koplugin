@@ -87,9 +87,11 @@ local function hasMark(list)
 end
 
 -- Inserts `item` after the last radio item of the leading run of radio items.
+-- KOReader draws a divider under that last item ("Leave screen as-is"), so the
+-- divider moves to `item` and the new entry stays inside the wallpaper group.
 -- Returns "injected", "already" (a plugin item exists) or "not_found" (no
--- Wallpaper list, or `item` is not a table). Other items are never modified.
--- Never raises.
+-- Wallpaper list, or `item` is not a table). The only field changed on another
+-- item is that `separator`. Never raises.
 function MenuPatch.inject(menu, item)
     local ok, result = pcall(function()
         if type(item) ~= "table" then return "not_found" end
@@ -102,6 +104,11 @@ function MenuPatch.inject(menu, item)
             last = i
         end
         item[MenuPatch.MARK] = true
+        local previous = list[last]
+        if previous and previous.separator and item.separator == nil then
+            previous.separator = nil
+            item.separator = true
+        end
         table.insert(list, last + 1, item)
         return "injected"
     end)
