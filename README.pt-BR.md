@@ -98,6 +98,11 @@ Desmarque para voltar ao modo leitura.
 ## Álbum de famílias
 Há seis famílias de três formas, mais a Gosma. O álbum mostra uma família por linha. O que ainda não foi descoberto
 aparece como sombra. Famílias que você criar entram no sorteio (veja "Criar um monstrinho").
+<p align="center">
+  <img src="docs/images/album.png" width="360" alt="A tela de album do MyFriendPet no Kindle: exibindo na tela um monstro conhecido com detalhes e os desconhecidos como sombra">
+  <br>
+  <em>A tela de album: apenas um monstro encontrado.</em>
+</p>
 
 ## Criar um monstrinho
 Coloque o arquivo em `koreader/myfriendpet/` (criada no primeiro uso; sobrevive a atualizações do plugin).

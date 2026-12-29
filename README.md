@@ -95,6 +95,11 @@ Uncheck it to go back to reading mode.
 ## Family album
 There are six families of three forms, plus Gosma. The album shows one family per row. Monsters you have not
 found yet show as shadows. Families you create join the draw (see "Create a monster").
+<p align="center">
+  <img src="docs/images/album.png" width="360" alt="The MyFriendPet album screen on a Kindle: showing the album screeen with one discovered pet with details and the undiscovered as shadow">
+  <br>
+  <em>The album screen: just a monster, found.</em>
+</p>
 
 ## Create a monster
 Put the file in `koreader/myfriendpet/` (created on first use; it survives plugin updates).
