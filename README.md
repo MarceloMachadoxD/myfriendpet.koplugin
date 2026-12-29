@@ -237,6 +237,11 @@ time. Pages are never projected, because only reading advances them.
 ### Versioning
 Adding a field keeps `version`. Removing a field, or changing the meaning, type or range of a field, raises it.
 
+## Portability
+The plugin runs no shell commands and touches no device-specific paths. It uses only KOReader's own APIs: `Device`,
+`UIManager`, `Screensaver`, `Device.wakeup_mgr`, `lfs` and `LuaSettings`. That keeps it independent of the device
+model. The only device-specific feature is the lock-screen refresh, which is Kindle only and stays off elsewhere.
+
 ## License
 MyFriendPet uses the same license as KOReader, the **GNU AGPL, version 3** (`AGPL-3.0-only`). The full text
 is in the [`COPYING`](COPYING) file. The monsters that ship with the plugin are original drawings under the same license.

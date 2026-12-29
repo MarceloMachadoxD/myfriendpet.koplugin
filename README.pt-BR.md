@@ -242,6 +242,12 @@ projetados para a hora atual. As páginas nunca são projetadas, porque só a le
 ### Versão
 Adicionar um campo mantém `version`. Remover um campo, ou mudar o significado, o tipo ou a faixa de um campo, aumenta `version`.
 
+## Portabilidade
+O plugin não executa comandos de shell nem usa caminhos específicos de um aparelho. Ele usa somente as APIs do
+próprio KOReader: `Device`, `UIManager`, `Screensaver`, `Device.wakeup_mgr`, `lfs` e `LuaSettings`. Assim ele não
+depende do modelo do aparelho. O único recurso específico é a atualização com a tela bloqueada, que é somente para
+Kindle e fica desligada nos outros aparelhos.
+
 ## Licença
 MyFriendPet usa a mesma licença do KOReader, a **GNU AGPL, versão 3** (`AGPL-3.0-only`). O texto completo
 está no arquivo [`COPYING`](COPYING). Os monstrinhos que acompanham o plugin são desenhos originais, sob a mesma licença.
