@@ -61,7 +61,7 @@ function M.callWithType(store, key, temp, fn, ...) end
 
 ### main.lua (shell)
 
-- `patchWallpaperMenu()`: called from `init`. Wraps `dofile` once. When the path ends with `screensaver_menu.lua`, restore `dofile`, then `pcall(MenuPatch.inject, result, item)`. Log `MyFriendPet: wallpaper menu patch failed` on error or `not_found`. Always return `result`.
+- `patchWallpaperMenu()`: called from `init`. Wraps `dofile` once. When the path ends with `screensaver_menu.lua`, keep the wrapper installed (KOReader reloads the file for each menu), then `pcall(MenuPatch.inject, result, item)`. Log `MyFriendPet: wallpaper menu patch failed` on error or `not_found`. Always return `result`.
 - `wallpaperItem()`: `{ text_func = tr("MyFriendPet"), radio = true, [MenuPatch.MARK] = true, checked_func = type == TYPE, callback = saveSetting + flush }`. The flush is in `pcall`.
 - `installSleepScreen`: the wrapper computes `active` from `MenuPatch.effectiveType` before the call. Not active: `return original(...)`. Active: `MenuPatch.callWithType(G_reader_settings, key, HARMLESS_TYPE, original, screen, ...)`, log on failure, then the existing photo code with its `pcall` fallback. `key` is the prefixed key when it exists.
 - `scheduleWakeUp`: `option_on = MenuPatch.isSelected(G_reader_settings:readSetting("screensaver_type"))`.

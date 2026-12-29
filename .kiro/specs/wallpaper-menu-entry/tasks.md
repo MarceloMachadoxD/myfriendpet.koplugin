@@ -44,7 +44,7 @@ Add the pure module `mfp_menu_patch.lua` with its tests, wire it into `main.lua`
 - [x] 3. Wire the feature into `main.lua`
   - [x] 3.1 Add the Wallpaper radio item and the one-time `dofile` patch
     - Build `wallpaperItem()` (text through `tr("MyFriendPet")`, radio, mark, `checked_func`, callback saving `screensaver_type` and flushing inside `pcall`)
-    - Wrap `dofile` once in `init`, restore it after `screensaver_menu.lua` loads, `pcall` the injection, log `MyFriendPet:` warnings in English for errors and "not_found", always return the original result
+    - Wrap `dofile` once in `init`, keep it for the session, `pcall` the injection, log `MyFriendPet:` warnings in English for errors and "not_found", always return the original result
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 4.1, 4.2_
 
   - [x] 3.2 Make the setup wrapper and wake-up depend on the type

@@ -138,27 +138,14 @@ local function wallpaperItem()
 end
 
 -- Adds our item to the Wallpaper list when KOReader loads screensaver_menu.lua.
--- dofile is wrapped once and restored right after that file loads. The loaded
--- menu table is always returned, patched or not.
+-- dofile is wrapped once and stays wrapped for the whole session: KOReader
+-- reloads screensaver_menu.lua for each new reader or library menu, and each
+-- load needs our item. The flag keeps wrappers from stacking.
 local dofilePatched = false
 local function patchWallpaperMenu()
     if dofilePatched then return end
     dofilePatched = true
-    local originalDofile = dofile
-    local function patched(path, ...)
-        local results = table.pack(originalDofile(path, ...))
-        if type(path) == "string" and path:match("screensaver_menu%.lua$") then
-            if dofile == patched then dofile = originalDofile end
-            local ok, status = pcall(MenuPatch.inject, results[1], wallpaperItem())
-            if not ok then
-                logger.warn("MyFriendPet: wallpaper menu patch failed", status)
-            elseif status == "not_found" then
-                logger.warn("MyFriendPet: wallpaper menu patch failed: Wallpaper list not found")
-            end
-        end
-        return (unpack or table.unpack)(results, 1, results.n)
-    end
-    dofile = patched
+    dofile = MenuPatch.wrapDofile(dofile, wallpaperItem, function(...) logger.warn(...) end)
 end
 
 -- Replaces what the sleep screen would show with the monster "photo".

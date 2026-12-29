@@ -60,7 +60,7 @@ MyFriendPet currently turns on its sleep screen with a "Show on sleep screen" to
 
 #### Acceptance Criteria
 
-1. THE Menu_Patch SHALL wrap `dofile` once and restore the original `dofile` after `screensaver_menu.lua` has loaded.
+1. THE Menu_Patch SHALL wrap `dofile` once and keep the wrapper for the whole session, adding the Plugin item at every load of `screensaver_menu.lua`.
 2. IF the Menu_Patch raises an error, THEN THE Menu_Patch SHALL log an English warning with the prefix "MyFriendPet:" and return the unmodified menu table to KOReader.
 3. WHEN the Menu_Patch_Module receives a menu table with a Wallpaper_List, THE Menu_Patch_Module SHALL insert one Plugin item and report success.
 4. IF the menu table has no Wallpaper_List, THEN THE Menu_Patch_Module SHALL leave the table unchanged and report "not found".

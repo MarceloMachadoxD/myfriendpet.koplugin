@@ -128,4 +128,25 @@ function MenuPatch.callWithType(store, key, temp, fn, ...)
     return restore(pcall(fn, ...))
 end
 
+-- Returns a `dofile` replacement that calls `original` and, for every load of
+-- screensaver_menu.lua, injects `makeItem()` into the result. KOReader reloads
+-- that file for each new reader or library menu, so the wrapper must stay
+-- installed for the whole session. inject is idempotent. `warn(msg, err)` logs
+-- failures. The loaded values are always returned unchanged in count.
+function MenuPatch.wrapDofile(original, makeItem, warn)
+    local unpack_ = unpack or table.unpack
+    return function(path, ...)
+        local results = table.pack(original(path, ...))
+        if type(path) == "string" and path:match("screensaver_menu%.lua$") then
+            local ok, status = pcall(function() return MenuPatch.inject(results[1], makeItem()) end)
+            if not ok then
+                pcall(warn, "MyFriendPet: wallpaper menu patch failed", status)
+            elseif status == "not_found" then
+                pcall(warn, "MyFriendPet: wallpaper menu patch failed: Wallpaper list not found")
+            end
+        end
+        return unpack_(results, 1, results.n)
+    end
+end
+
 return MenuPatch
