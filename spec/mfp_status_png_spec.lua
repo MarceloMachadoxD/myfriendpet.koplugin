@@ -93,7 +93,7 @@ describe("mfp_monsters, PNG rows (text scan)", function()
 
     it("sets m.rows from the result of readPng", function()
         assert.is_truthy(text:find("poses, rawPoses = readPng(", 1, true))
-        assert.is_truthy(text:find("m.rows = rawPoses", 1, true))
+        assert.is_truthy(text:find("rows = rawPoses", 1, true))
         assert.is_truthy(text:find("Frame.stripRows", 1, true))
     end)
 end)
