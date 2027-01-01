@@ -29,7 +29,8 @@ myfriendpet.koplugin/
   monsters/         bundled monsters (.txt drawings with metadata, plus PNG drawings with a metadata .txt) and _template.txt
   l10n/             templates/koreader.pot and pt_BR/koreader.po
   spec/             busted tests; helpers/generator.lua is the seeded generator
-  scripts/          release.ps1
+  scripts/          release.ps1, convert_monster.py (developer tool, Python + Pillow, turns a GIF or PNG into a monster .txt; not packed in the release zip)
+  scripts/tests/    pytest tests of convert_monster.py (test_convert_monster.py)
   COPYING           AGPL-3.0 license text
   README.md         user documentation (English)
   README.pt-BR.md   user documentation (pt-BR)
