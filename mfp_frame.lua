@@ -68,6 +68,32 @@ function Frame.poseIcon(poses, pose)
     if poses[pose] and #poses[pose] > 0 then return nil end
     return Frame.ICONS[pose]
 end
+-- Returns { pose = { rows, ... } } from a horizontal strip of square frames.
+-- charAt(x, y) gives the drawing character of pixel x, y (0-based) and side is
+-- the frame size. Frame i goes to order[i]; frames past #order are ignored and
+-- a frame whose characters are all "." is skipped. Each rows is a list of
+-- side strings of side characters.
+function Frame.stripRows(width, side, charAt, order)
+    local poses = {}
+    for i = 1, math.min(width / side, #order) do
+        local rows, empty = {}, true
+        for y = 0, side - 1 do
+            local chars = {}
+            for x = 0, side - 1 do
+                chars[x + 1] = charAt((i - 1) * side + x, y)
+                if chars[x + 1] ~= "." then empty = false end
+            end
+            rows[y + 1] = table.concat(chars)
+        end
+        if not empty then
+            local pose = order[i]
+            poses[pose] = poses[pose] or {}
+            table.insert(poses[pose], rows)
+        end
+    end
+    return poses
+end
+
 -- Returns true when the PNG must be read: the .txt gave no poses and a PNG
 -- exists. poses is the table read from the .txt (empty when there is no .txt).
 function Frame.needsPng(poses, files)
