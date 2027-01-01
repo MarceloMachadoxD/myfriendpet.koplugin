@@ -1,0 +1,540 @@
+{
+  "pbtResults": {
+    "5.6 Write property test for enlarged art": {
+      "status": "passed",
+      "lastRunTimestamp": 1798846287560
+    },
+    "5.5 Write property test for format acceptance": {
+      "status": "passed",
+      "lastRunTimestamp": 1798846296621
+    },
+    "5.3 Write property test for rectangular output": {
+      "status": "passed",
+      "lastRunTimestamp": 1798846299462
+    },
+    "5.8 Write property test for background removal": {
+      "status": "passed",
+      "lastRunTimestamp": 1798846381494
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `scripts/convert_monster.py` with the constants and pure helpers": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845772761
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845784782
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845809285
+      }
+    ],
+    "1.2 Update `.gitignore`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845772896
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845785833
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845809628
+      }
+    ],
+    "2.1 Implement `clean`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845773008
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845815845
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845851144
+      }
+    ],
+    "2.2 Implement `detect_scale`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845773107
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845817817
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845851280
+      }
+    ],
+    "2.3 Implement `common_box`, `reduce_size` and `frame_rows`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845773208
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845820827
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845851489
+      }
+    ],
+    "2.4 Implement `load_frames`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845773298
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845858029
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845893259
+      }
+    ],
+    "3.1 Implement `build_text`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845773397
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845823418
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845852154
+      }
+    ],
+    "3.2 Implement `write_output`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845773505
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845825916
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845852519
+      }
+    ],
+    "3.3 Implement `convert`, option validation, `main` and the help text": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845773611
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845902351
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846042666
+      }
+    ],
+    "4. Checkpoint": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845773700
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846046524
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846090984
+      }
+    ],
+    "5.1 Create the test module and shared builders": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845773790
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846099031
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846213716
+      }
+    ],
+    "5.2 Write property test for tone mapping": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845773892
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846222283
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846308667
+      }
+    ],
+    "5.3 Write property test for rectangular output": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845773989
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846224506
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846309541
+      }
+    ],
+    "5.4 Write property test for the size limit": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845774090
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846228023
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846309884
+      }
+    ],
+    "5.5 Write property test for format acceptance": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845774181
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846231007
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846311708
+      }
+    ],
+    "5.6 Write property test for enlarged art": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845774271
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846233227
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846312161
+      }
+    ],
+    "5.7 Write property test for the common crop box": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845774372
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846318540
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846413066
+      }
+    ],
+    "5.8 Write property test for background removal": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845774472
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846321542
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846415068
+      }
+    ],
+    "5.9 Write property test for frame count and pose order": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845774580
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846324526
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846415179
+      }
+    ],
+    "5.10 Write property test for rejected inputs": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845774684
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846328269
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846415378
+      }
+    ],
+    "5.11 Write the example and edge tests": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845774785
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846333403
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846415913
+      }
+    ],
+    "6.1 Add the Golden_File test and generate the fixture": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845774886
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846423004
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846555994
+      }
+    ],
+    "6.2 Write `spec/monster_converter_spec.lua`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845774987
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846562622
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846640705
+      }
+    ],
+    "6.3 Add the Python files to `spec/language_scan_spec.lua`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845775088
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846102378
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846214666
+      }
+    ],
+    "7.1 Add \"Way 3: convert an image or GIF\" to `README.md`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845775188
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846106605
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846215022
+      }
+    ],
+    "7.2 Add the same section to `README.pt-BR.md`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845775277
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846108889
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846215721
+      }
+    ],
+    "7.3 Update `.kiro/steering/structure.md` and `tech.md`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845775382
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846111190
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846216064
+      }
+    ],
+    "8. Final checkpoint": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845775490
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846645153
+      },
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846706165
+      }
+    ],
+    "1. Create the Converter skeleton": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845809729
+      }
+    ],
+    "2. Implement the image functions": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798845893458
+      }
+    ],
+    "3. Implement text building, output and the command line": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846042774
+      }
+    ],
+    "7. Update the documentation and steering": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846216191
+      }
+    ],
+    "5. Write the Python tests in `scripts/tests/test_convert_monster.py`": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846416040
+      }
+    ],
+    "6. Tie the Converter to the Lua side": [
+      {
+        "executionId": "c7693e77-3a74-41b8-ba37-10538c0cefe3",
+        "chatSessionId": "sess_dd78cb80-1b21-44b0-96af-f43e5801fe1a",
+        "timestamp": 1798846640816
+      }
+    ]
+  }
+}
