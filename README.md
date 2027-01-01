@@ -106,8 +106,8 @@ Put the file in `koreader/myfriendpet/` (created on first use; it survives plugi
 It joins the album as a shadow and can show up as a new monster. The plugin never modifies or deletes
 files in this folder.
 
-The file name becomes the monster id (`unicorn.png` or `unicorn.txt` → Unicorn). You can draw it in two ways, a PNG
-or a text file, and both are converted to 4 tones (black, dark gray, light gray, white). The largest side is 64 pixels.
+The file name becomes the monster id (`unicorn.png` or `unicorn.txt` → Unicorn). You can make it in three ways, a PNG,
+a text file, or a converted GIF (see "Way 3: convert an image or GIF"), and all are converted to 4 tones (black, dark gray, light gray, white). The largest side is 64 pixels.
 A pose without a drawing shows a small icon next to the monster.
 
 ### Name and evolution
@@ -154,6 +154,45 @@ Repeat a pose to animate it. A blank line ends a drawing. See `monsters/tucovo.t
 An unknown key, an unknown pose, an invalid character or a frame larger than 64x64 makes the monster
 fail to load. The error is logged and listed under "Monsters with errors:", and the plugin keeps running.
 
+### Way 3: convert an image or GIF
+`scripts/convert_monster.py` turns an animated GIF, or 2 to 6 PNG files, into a `.txt` monster file. It is a
+developer tool for the computer where you make the monster. It does not run in KOReader and is not part of the
+plugin zip. It needs Python 3 and Pillow:
+
+    pip install pillow
+
+From an animated GIF (two distinct frames are kept as the `normal` pose):
+
+    python scripts/convert_monster.py critter.gif --id critter --name Critter
+
+From several PNG files, one per pose, in the order normal, normal, happy, sleeping, sad, eating
+(2 to 6 files, all with the same size):
+
+    python scripts/convert_monster.py n1.png n2.png happy.png sleep.png --id critter \
+        --evolves-to bigcritter --evolves-bad gosma --out monsters
+
+Options:
+
+| Option | Meaning |
+|---|---|
+| `--id ID` | Required. Monster id, used as the file name (letters, digits, `_` and `-`, starting with a letter or digit) |
+| `--name NAME` | Display name. Default: the id capitalized |
+| `--evolves-to ID` | Id of the next form. Default: none |
+| `--evolves-bad ID` | Id of the form taken by a poorly cared-for monster. Default: none |
+| `--pages N` | Pages needed to evolve (`evolves_with`). Default: 80 |
+| `--days N` | Days needed to evolve in Care Mode (`evolves_days`). Default: 3 |
+| `--max N` | Longest side in pixels, from 1 to 64. Default: 32 |
+| `--out DIR` | Output folder. Default: the current folder |
+| `--force` | Replace an existing file. Without it the tool refuses |
+
+The tool removes a solid background (or keeps existing transparency), detects pixel art that was enlarged and
+shrinks it back to its real size, crops all frames to the same box, reduces the drawing to the longest side set by
+`--max`, and maps each pixel to one of the 4 tones. It validates everything before writing, so a failure leaves no
+file behind.
+
+Copy the resulting `.txt` into `koreader/myfriendpet/`. The plugin never modifies that folder. Do not draw or
+convert characters from games, anime or movies. Use only your own art.
+
 ## Language and translation
 The plugin follows the language set in KOReader. English is the base language. Brazilian Portuguese (pt-BR) is
 included as a translation. For any other language the plugin shows English. Changing the KOReader language
@@ -178,6 +217,9 @@ Hunger and sleep speed, dirt rate and pages per treat are in `mfp_game.lua`.
 `scripts/release.ps1` runs the tests (`busted`, unless `-SkipTests` is given) and builds a zip with one root
 folder `myfriendpet.koplugin`, plus a `.sha256` file. The zip holds `_meta.lua`, `main.lua`, `COPYING`,
 `README.md`, `README.pt-BR.md`, every `mfp_*.lua`, `monsters/` and `l10n/`. Tests, scripts and steering files are left out.
+
+`scripts/convert_monster.py` converts a GIF or PNG files into a monster `.txt`. See "Way 3: convert an image or GIF".
+It is a developer tool and is not part of the plugin zip.
 
 ## Status for other plugins
 Other KOReader plugins can read the pet through `require("pluginshare").myfriendpet`. This is a public contract

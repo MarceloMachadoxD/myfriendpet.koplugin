@@ -109,8 +109,8 @@ Coloque o arquivo em `koreader/myfriendpet/` (criada no primeiro uso; sobrevive 
 Ele entra no álbum como sombra e pode aparecer como novo monstrinho. O plugin nunca modifica nem apaga
 arquivos dessa pasta.
 
-O nome do arquivo vira o id do monstro (`unicornio.png` ou `unicornio.txt` → Unicornio). Dá para desenhar de dois
-jeitos, em PNG ou em texto, e os dois são convertidos em 4 tons (preto, cinza escuro, cinza claro, branco). O maior
+O nome do arquivo vira o id do monstro (`unicornio.png` ou `unicornio.txt` → Unicornio). Dá para criar de três
+jeitos, em PNG, em texto ou com um GIF convertido (veja "Jeito 3: converter uma imagem ou GIF"), e todos são convertidos em 4 tons (preto, cinza escuro, cinza claro, branco). O maior
 lado é 64 pixels. Uma pose sem desenho mostra um ícone pequeno ao lado do monstro.
 
 ### Nome e evolução
@@ -158,6 +158,44 @@ desenho. Veja `monsters/tucovo.txt`, que desenha só `[normal]`.
 Uma chave desconhecida, uma pose desconhecida, um caractere inválido ou um quadro maior que 64x64 faz o
 monstrinho não carregar. O erro vai para o log e aparece em "Monstrinhos com erro:", e o plugin continua funcionando.
 
+### Jeito 3: converter uma imagem ou GIF
+`scripts/convert_monster.py` transforma um GIF animado, ou 2 a 6 arquivos PNG, em um arquivo `.txt` de monstrinho. É uma
+ferramenta de desenvolvedor, para o computador onde você cria o monstrinho. Ela não roda no KOReader e não faz parte do
+zip do plugin. Precisa de Python 3 e Pillow:
+
+    pip install pillow
+
+A partir de um GIF animado (dois quadros distintos são mantidos como a pose `normal`):
+
+    python scripts/convert_monster.py critter.gif --id critter --name Critter
+
+A partir de vários PNG, um por pose, na ordem normal, normal, feliz, dormindo, triste, comendo
+(2 a 6 arquivos, todos do mesmo tamanho):
+
+    python scripts/convert_monster.py n1.png n2.png happy.png sleep.png --id critter \
+        --evolves-to bigcritter --evolves-bad gosma --out monsters
+
+Opções:
+
+| Opção | Significado |
+|---|---|
+| `--id ID` | Obrigatória. Id do monstrinho, usado como nome do arquivo (letras, dígitos, `_` e `-`, começando por letra ou dígito) |
+| `--name NAME` | Nome de exibição. Padrão: o id com a inicial maiúscula |
+| `--evolves-to ID` | Id da próxima forma. Padrão: nenhuma |
+| `--evolves-bad ID` | Id da forma que o monstrinho mal cuidado assume. Padrão: nenhuma |
+| `--pages N` | Páginas necessárias para evoluir (`evolves_with`). Padrão: 80 |
+| `--days N` | Dias necessários para evoluir no Modo Cuidado (`evolves_days`). Padrão: 3 |
+| `--max N` | Maior lado em pixels, de 1 a 64. Padrão: 32 |
+| `--out DIR` | Pasta de saída. Padrão: a pasta atual |
+| `--force` | Substitui um arquivo existente. Sem ela a ferramenta se recusa |
+
+A ferramenta remove um fundo sólido (ou mantém a transparência existente), detecta pixel art que foi ampliada e a
+reduz ao tamanho real, corta todos os quadros na mesma caixa, reduz o desenho ao maior lado definido por `--max` e
+mapeia cada pixel para um dos 4 tons. Ela valida tudo antes de gravar, então uma falha não deixa nenhum arquivo.
+
+Copie o `.txt` gerado para `koreader/myfriendpet/`. O plugin nunca modifica essa pasta. Não desenhe nem converta
+personagens de jogos, animes ou filmes. Use apenas arte sua.
+
 ## Idioma e tradução
 O plugin segue o idioma configurado no KOReader. O inglês é o idioma base. O português do Brasil (pt-BR) vem
 incluído como tradução. Para qualquer outro idioma o plugin mostra inglês. Trocar o idioma do KOReader vale
@@ -182,6 +220,9 @@ A velocidade da fome, do sono, da sujeira e as páginas por petisco ficam em `mf
 `scripts/release.ps1` roda os testes (`busted`, a menos que se passe `-SkipTests`) e monta um zip com uma
 pasta raiz `myfriendpet.koplugin`, mais um arquivo `.sha256`. O zip contém `_meta.lua`, `main.lua`, `COPYING`,
 `README.md`, `README.pt-BR.md`, todos os `mfp_*.lua`, `monsters/` e `l10n/`. Testes, scripts e arquivos de steering ficam de fora.
+
+`scripts/convert_monster.py` converte um GIF ou arquivos PNG em um `.txt` de monstrinho. Veja "Jeito 3: converter uma imagem ou GIF".
+É uma ferramenta de desenvolvedor e não faz parte do zip do plugin.
 
 ## Status para outros plugins
 Outros plugins do KOReader podem ler o monstrinho por `require("pluginshare").myfriendpet`. É um contrato público
