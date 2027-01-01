@@ -30,7 +30,10 @@ end
 -- This spec lists Portuguese words on purpose, so it does not scan itself.
 local SELF = "spec/language_scan_spec.lua"
 
-local textFiles = { "README.md", "scripts/release.ps1", ".busted" }
+local textFiles = {
+    "README.md", "scripts/release.ps1", ".busted",
+    "scripts/convert_monster.py", "scripts/tests/test_convert_monster.py",
+}
 append(textFiles, list(".", "*.lua"))
 append(textFiles, list("spec", "*.lua"))
 append(textFiles, list("spec/helpers", "*.lua"))

@@ -1,0 +1,14 @@
+name: Converted Sample
+evolves_to: something
+evolves_with: 80
+evolves_days: 3
+
+[normal]
+..oooooo..
+.o------o.
+o--====--o
+o-=####=-o
+o-=#..#=-o
+o-=####=-o
+.o-====-o.
+..oooooo..
