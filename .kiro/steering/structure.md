@@ -22,7 +22,7 @@ myfriendpet.koplugin/
   mfp_menu_patch.lua pure Wallpaper menu injection and screensaver_type decisions
   mfp_frame.lua     pure frame building, tone mapping, monster file choice, pose icons and `Frame.stripRows` (rows of a PNG strip)
   mfp_status.lua    pure read-only pet status for other plugins: Status.build, Status.register, Status.FIELDS
-  mfp_monsters.lua  loads monsters from .txt (character drawing) and .png (frame strip), builds families; Blitbuffer and PNG decoding only. Each monster, whether drawn in .txt or PNG, keeps its raw drawing as `m.rows` (`{ pose = { frame, ... } }`, each frame a list of row strings). PNG rows come from `Frame.stripRows`
+  mfp_monsters.lua  loads monsters from .txt (character drawing) and .png (frame strip), builds families; Blitbuffer and PNG decoding only. The load keeps only metadata: a `.txt` is parsed and checked, a PNG is checked by its header, and the drawing fields (`poses`, `rows`, `w`, `h`) are decoded on first read through a metatable and kept in a small cache (64 drawings, oldest out first, one cache per `Monsters.load`). A drawing that fails later logs a `MyFriendPet:` warning and shows a 1-pixel placeholder. Each monster, whether drawn in .txt or PNG, keeps its raw drawing as `m.rows` (`{ pose = { frame, ... } }`, each frame a list of row strings). PNG rows come from `Frame.stripRows`
   mfp_starter.lua   starter chooser screen (Menu listing every Starter; calls on_pick only on a tap)
   mfp_view.lua      full-screen monster widget
   mfp_album.lua     album widget (one family per row, shadows for undiscovered)
