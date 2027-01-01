@@ -6,3 +6,6 @@ Thumbs.db
 dist/
 luacov.report.out
 luacov.stats.out
+__pycache__/
+.pytest_cache/
+.hypothesis/
