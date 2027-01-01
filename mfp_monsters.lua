@@ -52,31 +52,24 @@ local function readPng(path)
     local bb = RenderImage:renderImageFile(path)
     assert(bb, "could not open the PNG")
     local side, width = bb:getHeight(), bb:getWidth()
-    local ok, poses = pcall(function()
+    local ok, poses, rawPoses = pcall(function()
         assert(side <= MAX_SIDE, "PNG too tall: export without scaling (max. " .. MAX_SIDE .. " px)")
         assert(width % side == 0, "the width must be a multiple of the height")
+        local rawPoses = Frame.stripRows(width, side, function(x, y)
+            return pixelToChar(bb:getPixel(x, y))
+        end, PNG_ORDER)
         local poses = {}
-        for i = 1, math.min(width / side, #PNG_ORDER) do
-            local rows, empty = {}, true
-            for y = 0, side - 1 do
-                local chars = {}
-                for x = 0, side - 1 do
-                    chars[x + 1] = pixelToChar(bb:getPixel((i - 1) * side + x, y))
-                    if chars[x + 1] ~= "." then empty = false end
-                end
-                rows[y + 1] = table.concat(chars)
-            end
-            if not empty then
-                local pose = PNG_ORDER[i]
-                poses[pose] = poses[pose] or {}
+        for pose, list in pairs(rawPoses) do
+            poses[pose] = {}
+            for _, rows in ipairs(list) do
                 table.insert(poses[pose], buildFrame(rows))
             end
         end
-        return poses
+        return poses, rawPoses
     end)
     bb:free()
     assert(ok, poses)
-    return poses
+    return poses, rawPoses
 end
 
 -- Returns one monster built from its files ({ txt = path, png = path }).
@@ -85,7 +78,7 @@ local function loadOne(id, files)
     local meta, poses, rawPoses = {}, {}, nil
     if files.txt then meta, poses, rawPoses = readTxt(files.txt) end
     local fromPng = Frame.needsPng(poses, files)
-    if fromPng then poses = readPng(files.png) end
+    if fromPng then poses, rawPoses = readPng(files.png) end
     assert(poses.normal, "missing the [normal] pose")
     local m = {
         id = id,
@@ -96,8 +89,8 @@ local function loadOne(id, files)
         evolves_days = tonumber(meta.evolves_days) or 3,
         poses = poses, w = 1, h = 1,
     }
-    -- rows feeds the shared pet status (sprite). PNG-drawn monsters have none.
-    if not fromPng then m.rows = rawPoses end
+    -- rows feed the sprite of the shared pet status.
+    m.rows = rawPoses
     for _, frames in pairs(poses) do
         for _, f in ipairs(frames) do
             m.w, m.h = math.max(m.w, f.w), math.max(m.h, f.h)

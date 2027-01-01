@@ -41,8 +41,7 @@ local function whole(n)
 end
 
 -- Returns a Sprite from the first frame of the pose (else of "normal"), or nil.
--- The icon has its own pcall: a bad icon must not cost the Sprite. PNG-only
--- monsters have no rows, so they have no Sprite in this first cut.
+-- The icon has its own pcall: a bad icon must not cost the Sprite.
 local function buildSprite(m, pose)
     if not m or type(m.rows) ~= "table" then return nil end
     local frames = m.rows[pose]

@@ -230,9 +230,8 @@ pet yet or the state cannot be read. Ignore fields you do not know.
   - `icon`: present only when the monster has no drawing for the pose and a small icon exists for it (`sleeping`,
     `sad` or `happy`). It has `w`, `h` and `blocks` in the same format. Draw it near the sprite, for example at
     the top right, as the monster view does. It is nil for `normal` and for monsters that draw every pose.
-  - `blocks`, `h`, `w`: described above. `sprite` is nil for PNG-only monsters (the bundled `tuquito`,
-    `tucanito` and `tucano`), a monster with no `normal` frame, an unknown monster, or when the frame fails
-    to build.
+  - `blocks`, `h`, `w`: described above. `sprite` is nil for a monster with no `normal` frame, an unknown
+    monster, or when the frame fails to build.
 
 ### Freshness
 While the plugin has the pet in memory (it counted a page or you opened the pet in this session), the status uses

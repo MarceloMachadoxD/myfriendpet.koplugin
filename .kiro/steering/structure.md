@@ -20,9 +20,9 @@ myfriendpet.koplugin/
   mfp_cycle.lua     pure guarded wake cycle: state, battery, redraw, schedule, user check, suspend
   mfp_scheduler.lua RTC task, charging timer and auto-suspend hold; KOReader objects injected, no KOReader require
   mfp_menu_patch.lua pure Wallpaper menu injection and screensaver_type decisions
-  mfp_frame.lua     pure frame building, tone mapping, monster file choice and pose icons
+  mfp_frame.lua     pure frame building, tone mapping, monster file choice, pose icons and `Frame.stripRows` (rows of a PNG strip)
   mfp_status.lua    pure read-only pet status for other plugins: Status.build, Status.register, Status.FIELDS
-  mfp_monsters.lua  loads monsters from .txt (character drawing) and .png (frame strip), builds families; Blitbuffer and PNG decoding only. Each .txt-drawn monster keeps its raw drawing as `m.rows` (`{ pose = { frame, ... } }`, each frame a list of row strings); PNG-drawn monsters have `rows = nil`
+  mfp_monsters.lua  loads monsters from .txt (character drawing) and .png (frame strip), builds families; Blitbuffer and PNG decoding only. Each monster, whether drawn in .txt or PNG, keeps its raw drawing as `m.rows` (`{ pose = { frame, ... } }`, each frame a list of row strings). PNG rows come from `Frame.stripRows`
   mfp_starter.lua   starter chooser screen (Menu listing every Starter; calls on_pick only on a tap)
   mfp_view.lua      full-screen monster widget
   mfp_album.lua     album widget (one family per row, shadows for undiscovered)

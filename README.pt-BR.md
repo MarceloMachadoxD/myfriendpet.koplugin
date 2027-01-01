@@ -235,9 +235,8 @@ não há monstrinho ou o estado não pode ser lido. Ignore campos que você não
   - `icon`: só existe quando o monstrinho não tem desenho para a pose e há um ícone pequeno para ela (`sleeping`,
     `sad` ou `happy`). Tem `w`, `h` e `blocks` no mesmo formato. Desenhe perto do sprite, por exemplo no
     canto superior direito, como faz a tela do monstrinho. É nil em `normal` e em monstrinhos que desenham todas as poses.
-  - `blocks`, `h`, `w`: descritos acima. `sprite` é nil para monstrinhos só com PNG (os incluídos `tuquito`,
-    `tucanito` e `tucano`), monstrinho sem quadro `normal`, monstrinho desconhecido, ou quando o quadro
-    falha ao ser montado.
+  - `blocks`, `h`, `w`: descritos acima. `sprite` é nil para monstrinho sem quadro `normal`, monstrinho
+    desconhecido, ou quando o quadro falha ao ser montado.
 
 ### Atualidade
 Enquanto o plugin tem o monstrinho na memória (contou uma página ou você abriu o monstrinho nesta sessão), o

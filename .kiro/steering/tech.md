@@ -40,9 +40,11 @@ inclusion: always
   - `mfp_wakeup_spec.lua`: the wake-up scheduling decision.
   - `mfp_settings_spec.lua`, `mfp_cycle_spec.lua`, `mfp_scheduler_spec.lua`: interval and threshold rules, the wake cycle, and the scheduler with fake injected KOReader objects.
   - `mfp_frame_spec.lua`: frame building, tone mapping, file choice and pose icons.
+  - `mfp_frame_strip_spec.lua`: `Frame.stripRows`, the rows of a PNG strip.
   - `mfp_menu_patch_*_spec.lua`: Wallpaper list lookup, injection (one item, idempotent, other items untouched), unexpected structures, temporary `screensaver_type` restore.
   - `mfp_wakeup_gate_spec.lua`: the wake-up gate follows the type. `removed_identifiers_spec.lua`: the old toggle is gone.
   - `mfp_status_*_spec.lua` (base, invalid, isolation, register, sprite, scan): the shared Status (projection, invalid saves, read-only and isolation, registration in `pluginshare`, sprite and pose icon, text scans of `mfp_status.lua` and `main.lua`).
+  - `mfp_status_png_spec.lua`: the Status of PNG-only monsters, and a scan of `mfp_monsters.lua`.
   - `mfp_status_contract_spec.lua`: `Status.FIELDS` against a generated Status and both README sections.
   - `pure_modules_spec.lua`: pure modules have no KOReader `require` and carry the header, the release script keeps the `mfp_*.lua` glob, new specs are ASCII.
   - Helpers: `helpers/generator.lua` (seeded generator), `helpers/catalog.lua` (test Catalog builder), `helpers/frame_painter.lua` (paints frame blocks back into rows).
@@ -73,7 +75,7 @@ Run `busted` first. Then check on the emulator, once in English and once in Port
   3. The file's modification time and `updated_at` do not change across calls. After two hours the returned needs fall and the saved ones do not.
   4. With RandomImage as wallpaper (`screensaver_type` not `myfriendpet`) it still returns a Status.
   5. If a test plugin loaded earlier sets `pluginshare.myfriendpet = { other = 1 }`, `other` survives init and `version` and `getStatus` are set.
-  6. PNG-only monsters (`tuquito`, `tucanito`, `tucano`): `sprite` is nil. `tucovo`: `sprite` is set and paints the same drawing as the monster view. Hungry and sleeping `tucovo`: `sprite.icon` holds the `sad` and `sleeping` icons. A monster with every pose drawn: `icon` is nil.
+  6. PNG-only monsters (`tuquito`, `tucanito`, `tucano`) and `tucovo`: `sprite` is set and paints the same drawing as the monster view. Hungry and sleeping `tuquito` (one frame) and `tucovo`: `sprite.icon` holds the `sad` and `sleeping` icons. A monster with every pose drawn: `icon` is nil.
   7. `phrase` is in the KOReader language.
 
 ## Wake cycle on a real Kindle
