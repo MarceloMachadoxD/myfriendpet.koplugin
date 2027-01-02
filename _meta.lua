@@ -3,6 +3,6 @@
 
 return {
     fullname = "MyFriendPet",
-    version = "1.0.3",
+    version = "1.0.4",
     description = "A pixel-art monster that grows with the pages you read.",
 }
